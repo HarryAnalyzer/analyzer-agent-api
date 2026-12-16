@@ -3,6 +3,5 @@
   "market": "binance_futures",
   "symbol": "BTC/USDT",
   "timeframe": "5m",
-  "pattern_id": "RSI Oversold",
-  "max_age_seconds": 3600
+  "pattern_id": "RSI Oversold"
 }

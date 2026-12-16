@@ -1,0 +1,37 @@
+{
+  "name": "finance.analyzer.agent-sales",
+  "title": "Analyzer Finance Agent API",
+  "version": "1.1.0",
+  "description": "Closed-candle crypto technical pattern signals ($0.02/event), inline-rule backtests ($0.02/day), and shared TP/SL optimization ($0.20/day) over Base USDC x402 v2.",
+  "protocolVersion": "2025-06-18",
+  "supportedProtocolVersions": [
+    "2025-11-25",
+    "2025-06-18",
+    "2025-03-26",
+    "2024-11-05"
+  ],
+  "transports": [
+    {
+      "type": "streamable-http",
+      "url": "https://analyzer.finance/api/v1/agent-sales/mcp"
+    }
+  ],
+  "capabilities": {
+    "tools": true,
+    "resources": false,
+    "prompts": false
+  },
+  "authentication": {
+    "required": false,
+    "schemes": [
+      "none",
+      "x402",
+      "orderToken",
+      "apiKey"
+    ]
+  },
+  "documentationUrl": "https://analyzer.finance/agents/docs/",
+  "repositoryUrl": "https://github.com/HarryAnalyzer/analyzer-agent-api",
+  "openApiUrl": "https://analyzer.finance/api/v1/agent-sales/openapi.json",
+  "agentCardUrl": "https://analyzer.finance/.well-known/agent-card.json"
+}

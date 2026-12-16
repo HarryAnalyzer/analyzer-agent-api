@@ -1,58 +1,175 @@
 {
   "name": "Analyzer Finance Agent API",
-  "description": "Permissionless Base USDC (x402 v2) and MCP API for closed-candle crypto technical pattern signals ($0.02/event), historical strategy backtesting ($0.02/day), and shared TP/SL parameter grid optimization ($0.20/day, up to 250 combinations). No account, API key, or custom x402 adapter required.",
-  "url": "https://analyzer.finance/agents/",
-  "repository": "https://github.com/HarryAnalyzer/analyzer-agent-api",
+  "description": "Permissionless Base USDC (x402 v2), MCP, and A2A trading analysis service for closed-candle Binance USDT-M futures technical pattern signals ($0.02/event), deterministic historical strategy backtests ($0.02/day), and shared TP/SL parameter grid optimization ($0.20/day, up to 250 combinations). No account or API key required.",
   "version": "2.0.0",
+  "protocolVersion": "0.3.0",
+  "url": "https://analyzer.finance/api/v1/agent-sales/a2a",
+  "preferredTransport": "JSONRPC",
+  "supportedInterfaces": [
+    {
+      "url": "https://analyzer.finance/api/v1/agent-sales/a2a",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "1.0"
+    },
+    {
+      "url": "https://analyzer.finance/api/v1/agent-sales/a2a",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "0.3.0"
+    }
+  ],
+  "provider": {
+    "organization": "Analyzer Finance",
+    "url": "https://analyzer.finance"
+  },
+  "iconUrl": "https://analyzer.finance/landing-logo.png",
   "documentationUrl": "https://analyzer.finance/agents/docs/",
-  "examplesUrl": "https://analyzer.finance/agents/examples/",
-  "openApiUrl": "https://analyzer.finance/api/v1/agent-sales/openapi.json",
-  "catalogUrl": "https://analyzer.finance/api/v1/agent-sales/catalog",
-  "samplesUrl": "https://analyzer.finance/api/v1/agent-sales/samples",
-  "mcpEndpoint": "https://analyzer.finance/api/v1/agent-sales/mcp",
-  "authentication": {
-    "required": false,
-    "schemes": ["none", "x402", "orderToken", "apiKey"]
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false,
+    "extendedAgentCard": false,
+    "extensions": [
+      {
+        "uri": "https://x402.org/spec/v2",
+        "description": "Permissionless Base mainnet (eip155:8453) USDC exact EIP-3009 payments via standard PAYMENT-REQUIRED / PAYMENT-SIGNATURE / PAYMENT-RESPONSE headers.",
+        "required": false,
+        "params": {
+          "protocol": "x402",
+          "version": 2,
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "USDC",
+          "tokenAddress": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "standardRandomNonceSupported": true,
+          "finalSale": true,
+          "repository": "https://github.com/HarryAnalyzer/analyzer-agent-api",
+          "endpoints": {
+            "signal": "https://analyzer.finance/api/v1/agent-sales/x402/signal",
+            "backtest": "https://analyzer.finance/api/v1/agent-sales/x402/backtest",
+            "optimization": "https://analyzer.finance/api/v1/agent-sales/x402/optimization",
+            "preflight": "https://analyzer.finance/api/v1/agent-sales/preflight",
+            "strategyPreflight": "https://analyzer.finance/api/v1/agent-sales/strategy-preflight",
+            "catalog": "https://analyzer.finance/api/v1/agent-sales/catalog",
+            "samples": "https://analyzer.finance/api/v1/agent-sales/samples",
+            "openApi": "https://analyzer.finance/api/v1/agent-sales/openapi.json"
+          }
+        }
+      },
+      {
+        "uri": "https://modelcontextprotocol.io/specification/2025-06-18",
+        "description": "Companion stateless Streamable HTTP MCP server exposing discovery, validation, order lifecycle, and 1-step x402 purchase tools.",
+        "required": false,
+        "params": {
+          "transport": "streamable-http",
+          "url": "https://analyzer.finance/api/v1/agent-sales/mcp",
+          "serverCard": "https://analyzer.finance/.well-known/mcp/server-card.json"
+        }
+      }
+    ]
   },
-  "payment": {
-    "protocol": "x402",
-    "version": 2,
-    "scheme": "exact",
-    "network": "eip155:8453",
-    "asset": "USDC",
-    "tokenAddress": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-    "standardRandomNonceSupported": true,
-    "finalSale": true
-  },
-  "endpoints": {
-    "x402SignalGet": "https://analyzer.finance/api/v1/agent-sales/x402/signal",
-    "x402SignalPost": "https://analyzer.finance/api/v1/agent-sales/x402/signal",
-    "x402BacktestPost": "https://analyzer.finance/api/v1/agent-sales/x402/backtest",
-    "x402OptimizationPost": "https://analyzer.finance/api/v1/agent-sales/x402/optimization",
-    "preflight": "https://analyzer.finance/api/v1/agent-sales/preflight",
-    "strategyPreflight": "https://analyzer.finance/api/v1/agent-sales/strategy-preflight"
-  },
+  "defaultInputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "application/json",
+    "text/plain"
+  ],
   "skills": [
+    {
+      "id": "discover-catalog-and-samples",
+      "name": "Catalog, Free Samples & Strategy Validation",
+      "description": "Inspect live Binance USDT-M futures closed-candle signal inventory, terms, SHA-256 verified historical samples, USDC pricing preflight, and inline strategy candle-coverage validation at zero cost.",
+      "tags": [
+        "crypto",
+        "trading",
+        "discovery",
+        "catalog",
+        "preflight",
+        "free"
+      ],
+      "examples": [
+        "List current Analyzer Finance offers, pricing, and recent closed-candle signals.",
+        "{\"action\":\"catalog\"}",
+        "{\"action\":\"samples\"}"
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ]
+    },
     {
       "id": "closed-candle-technical-signals",
       "name": "Closed-Candle Technical Pattern Signals",
-      "description": "Verified closed Binance USDT-M futures technical pattern detections with instant x402 settlement.",
-      "priceUsd": "0.02",
-      "unit": "event"
+      "description": "Verified latest closed-candle Binance USDT-M futures technical pattern detections ($0.02 USDC/event) with instant Base mainnet x402 v2 settlement. Evaluated strictly on the latest finalized closed candle of the requested timeframe (no max_age_seconds); supports symbol+pattern, symbol-only (all fired patterns), pattern-only (all matching symbols), and boolean AND/OR/()/NOT pattern_expression.",
+      "tags": [
+        "crypto",
+        "signals",
+        "technical-analysis",
+        "binance-futures",
+        "x402",
+        "usdc"
+      ],
+      "examples": [
+        "{\"action\":\"buy_signal\",\"symbol\":\"BTC/USDT\",\"timeframe\":\"5m\",\"pattern_id\":\"RSI Oversold\"}",
+        "{\"action\":\"buy_signal\",\"symbol\":\"BTC/USDT\",\"timeframe\":\"15m\"}",
+        "{\"action\":\"buy_signal\",\"timeframe\":\"15m\",\"pattern_expression\":\"RSI Oversold AND (MACD Bullish Crossover OR Bullish Engulfing) AND NOT RSI Overbought\"}"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
     },
     {
       "id": "historical-strategy-backtest",
       "name": "Historical Strategy Backtest",
-      "description": "Deterministic backtest of declarative inline strategy rules over finalized Binance futures candles (1 day to 2 years).",
-      "priceUsd": "0.02",
-      "unit": "day"
+      "description": "Deterministic backtest of declarative inline strategy rules (single pattern or boolean AND/OR/()/NOT pattern combinations) over finalized Binance USDT-M futures candles from 1 day to 2 calendar years ($0.02 USDC/day via x402 v2).",
+      "tags": [
+        "crypto",
+        "backtest",
+        "quantitative",
+        "strategy",
+        "binance-futures",
+        "x402"
+      ],
+      "examples": [
+        "{\"action\":\"strategy_preflight\",\"product_input\":{\"product\":\"backtest\",\"run\":{...}}}",
+        "{\"action\":\"buy_backtest\",\"run\":{...}}"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
     },
     {
       "id": "shared-tpsl-grid-optimization",
       "name": "Shared TP/SL Parameter Grid Optimization",
-      "description": "In-sample grid optimization (2 to 250 combinations) with shared long/short TP, SL, and limit offset axes.",
-      "priceUsd": "0.20",
-      "unit": "day"
+      "description": "In-sample parameter grid optimization (2 to 250 combinations) with shared long/short TP, SL, and limit offset axes ($0.20 USDC/day via x402 v2).",
+      "tags": [
+        "crypto",
+        "optimization",
+        "grid-search",
+        "backtest",
+        "strategy",
+        "x402"
+      ],
+      "examples": [
+        "{\"action\":\"buy_optimization\",\"run\":{...},\"objective\":\"SHARPE\",\"constraints\":{},\"param_ranges\":[...]}"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
     }
   ]
 }

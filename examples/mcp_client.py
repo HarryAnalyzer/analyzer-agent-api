@@ -1,4 +1,7 @@
-"""Zero-dependency Python client for Analyzer Finance Streamable HTTP MCP (2025-06-18).
+"""Zero-dependency Python client for Analyzer Finance Streamable HTTP MCP.
+
+Negotiates MCP protocol version (2025-11-25, 2025-06-18, 2025-03-26, 2024-11-05)
+and inspects all 17 tools including 1-step x402 purchase tools.
 
 Usage:
     python examples/mcp_client.py
@@ -7,6 +10,7 @@ import json
 import urllib.request
 
 MCP_URL = "https://analyzer.finance/api/v1/agent-sales/mcp"
+PROTOCOL_VERSION = "2025-06-18"
 
 
 def rpc(method: str, params: dict | None = None, req_id: int | None = 1):
@@ -18,7 +22,10 @@ def rpc(method: str, params: dict | None = None, req_id: int | None = 1):
     req = urllib.request.Request(
         MCP_URL,
         data=json.dumps(body).encode(),
-        headers={"Content-Type": "application/json"},
+        headers={
+            "Content-Type": "application/json",
+            "MCP-Protocol-Version": PROTOCOL_VERSION,
+        },
         method="POST",
     )
     with urllib.request.urlopen(req, timeout=20) as resp:
@@ -30,13 +37,13 @@ def main():
     st, init = rpc(
         "initialize",
         {
-            "protocolVersion": "2025-06-18",
-            "clientInfo": {"name": "analyzer-mcp-demo", "version": "1.0.0"},
+            "protocolVersion": PROTOCOL_VERSION,
+            "clientInfo": {"name": "analyzer-mcp-demo", "version": "1.1.0"},
             "capabilities": {},
         },
         req_id=1,
     )
-    print("1. initialize:", st, init["result"]["serverInfo"])
+    print("1. initialize:", st, init["result"]["protocolVersion"], init["result"]["serverInfo"])
 
     st_n, _ = rpc("notifications/initialized", req_id=None)
     print("2. notifications/initialized:", st_n)

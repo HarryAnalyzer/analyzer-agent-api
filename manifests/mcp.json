@@ -1,16 +1,44 @@
 {
   "name": "analyzer-agent-sales",
   "title": "Analyzer Finance Agent API",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "protocolVersion": "2025-06-18",
-  "repository": "https://github.com/HarryAnalyzer/analyzer-agent-api",
-  "description": "Closed-candle crypto technical pattern signals ($0.02/event), inline-rule historical backtests ($0.02/day), and shared TP/SL parameter grid optimization ($0.20/day). Permissionless Base USDC x402 v2 payments with no account required.",
+  "supportedProtocolVersions": [
+    "2025-11-25",
+    "2025-06-18",
+    "2025-03-26",
+    "2024-11-05"
+  ],
+  "description": "Latest closed-candle crypto technical pattern signals ($0.02/event, supporting symbol, pattern, and boolean AND/OR/()/NOT combinations), inline-rule historical backtests ($0.02/day), and shared TP/SL parameter grid optimization ($0.20/day). Permissionless Base USDC x402 v2 payments with no account required.",
   "transport": {
     "type": "streamable-http",
     "url": "https://analyzer.finance/api/v1/agent-sales/mcp"
   },
+  "transports": [
+    {
+      "type": "streamable-http",
+      "url": "https://analyzer.finance/api/v1/agent-sales/mcp"
+    }
+  ],
+  "capabilities": {
+    "tools": true,
+    "resources": false,
+    "prompts": false
+  },
+  "authentication": {
+    "required": false,
+    "schemes": [
+      "none",
+      "x402",
+      "orderToken",
+      "apiKey"
+    ]
+  },
   "documentation": "https://analyzer.finance/agents/docs/",
+  "repository": "https://github.com/HarryAnalyzer/analyzer-agent-api",
   "openApi": "https://analyzer.finance/api/v1/agent-sales/openapi.json",
+  "a2aEndpoint": "https://analyzer.finance/api/v1/agent-sales/a2a",
+  "agentCard": "https://analyzer.finance/.well-known/agent-card.json",
   "x402Endpoints": [
     "https://analyzer.finance/api/v1/agent-sales/x402/signal",
     "https://analyzer.finance/api/v1/agent-sales/x402/backtest",
@@ -22,12 +50,15 @@
     "get_sample",
     "validate_input",
     "validate_strategy",
+    "buy_signal",
+    "buy_backtest",
+    "buy_optimization",
     "create_quote",
     "accept_quote",
     "purchase",
     "get_status",
-    "get_receipt",
     "get_result",
+    "get_receipt",
     "get_outcome",
     "cancel_order",
     "dispute"

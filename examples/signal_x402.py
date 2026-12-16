@@ -98,7 +98,6 @@ def main():
         "symbol": item["symbol"],
         "timeframe": item["timeframe"],
         "pattern_id": item["pattern_id"],
-        "max_age_seconds": 3600,
     }
 
     status, headers, body = request_json("POST", "/x402/signal", payload)
