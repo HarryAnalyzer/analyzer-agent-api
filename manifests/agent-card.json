@@ -1,6 +1,6 @@
 {
   "name": "Analyzer Finance Agent API",
-  "description": "Permissionless Base USDC (x402 v2), MCP, and A2A trading analysis service for closed-candle Binance USDT-M futures technical pattern signals ($0.02/event), deterministic historical strategy backtests ($0.02/day), and shared TP/SL parameter grid optimization ($0.20/day, up to 250 combinations). No account or API key required.",
+  "description": "Permissionless multi-network x402 v2 (Base, Solana, BNB Smart Chain, Arbitrum, Polygon, and Avalanche), MCP, and A2A trading analysis service for closed-candle Binance USDT-M futures technical pattern signals ($0.02/event), deterministic historical strategy backtests ($0.02/day), and shared TP/SL parameter grid optimization ($0.20/day, up to 250 combinations). No account or API key required.",
   "version": "2.0.0",
   "protocolVersion": "0.3.0",
   "url": "https://analyzer.finance/api/v1/agent-sales/a2a",
@@ -31,15 +31,35 @@
     "extensions": [
       {
         "uri": "https://x402.org/spec/v2",
-        "description": "Permissionless Base mainnet (eip155:8453) USDC exact EIP-3009 payments via standard PAYMENT-REQUIRED / PAYMENT-SIGNATURE / PAYMENT-RESPONSE headers.",
+        "description": "Permissionless multi-network exact x402 v2 payments across Base (eip155:8453), Solana (solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp), BNB Smart Chain (eip155:56 — USDT/USDC Permit2 & USD1 EIP-3009), Arbitrum (eip155:42161), Polygon (eip155:137), and Avalanche (eip155:43114) via standard PAYMENT-REQUIRED / PAYMENT-SIGNATURE / PAYMENT-RESPONSE headers.",
         "required": false,
         "params": {
           "protocol": "x402",
           "version": 2,
           "scheme": "exact",
           "network": "eip155:8453",
+          "networks": [
+            "eip155:8453",
+            "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+            "eip155:56",
+            "eip155:42161",
+            "eip155:137",
+            "eip155:43114"
+          ],
           "asset": "USDC",
           "tokenAddress": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "tokensByNetwork": {
+            "eip155:8453": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+            "eip155:56": {
+              "USDT": "0x55d398326f99059fF775485246999027B3197955",
+              "USDC": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+              "USD1": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d"
+            },
+            "eip155:42161": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+            "eip155:137": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+            "eip155:43114": "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E"
+          },
           "standardRandomNonceSupported": true,
           "finalSale": true,
           "repository": "https://github.com/HarryAnalyzer/analyzer-agent-api",
@@ -105,7 +125,7 @@
     {
       "id": "closed-candle-technical-signals",
       "name": "Closed-Candle Technical Pattern Signals",
-      "description": "Verified latest closed-candle Binance USDT-M futures technical pattern detections ($0.02 USDC/event) with instant Base mainnet x402 v2 settlement. Evaluated strictly on the latest finalized closed candle of the requested timeframe (no max_age_seconds); supports symbol+pattern, symbol-only (all fired patterns), pattern-only (all matching symbols), and boolean AND/OR/()/NOT pattern_expression.",
+      "description": "Verified latest closed-candle Binance USDT-M futures technical pattern detections ($0.02/event) with instant multi-network x402 v2 settlement (Base, Solana, BNB Smart Chain, Arbitrum, Polygon, Avalanche). Evaluated strictly on the latest finalized closed candle of the requested timeframe (no max_age_seconds); supports symbol+pattern, symbol-only (all fired patterns), pattern-only (all matching symbols), and boolean AND/OR/()/NOT pattern_expression.",
       "tags": [
         "crypto",
         "signals",

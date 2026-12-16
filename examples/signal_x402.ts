@@ -1,11 +1,13 @@
 /**
- * Minimal standard x402 v2 client example using @x402/fetch + viem on Base mainnet.
+ * Minimal standard x402 v2 client example using @x402/fetch across EVM chains
+ * (Base, BNB Smart Chain, Arbitrum, Polygon, Avalanche) and optionally Solana via @x402/svm.
  *
  * Install:
  *   npm install @x402/fetch @x402/evm viem
+ *   # Optional for Solana: npm install @x402/svm @solana/kit
  *
  * Run:
- *   BASE_PRIVATE_KEY=0x... npx tsx examples/signal_x402.ts
+ *   EVM_PRIVATE_KEY=0x... npx tsx examples/signal_x402.ts
  */
 import { wrapFetchWithPayment, x402Client } from "@x402/fetch";
 import { registerExactEvmScheme } from "@x402/evm/exact/client";
@@ -14,11 +16,12 @@ import { privateKeyToAccount } from "viem/accounts";
 const BASE = "https://analyzer.finance/api/v1/agent-sales";
 
 async function main() {
-  const key = process.env.BASE_PRIVATE_KEY as `0x${string}` | undefined;
-  if (!key) throw new Error("Set BASE_PRIVATE_KEY (Base mainnet wallet with >= $0.02 USDC).");
+  const key = (process.env.EVM_PRIVATE_KEY || process.env.BASE_PRIVATE_KEY) as `0x${string}` | undefined;
+  if (!key) throw new Error("Set EVM_PRIVATE_KEY (or BASE_PRIVATE_KEY) with >= $0.02 USDC.");
 
   const account = privateKeyToAccount(key);
   const client = new x402Client();
+  // Automatically supports Base, BSC (Permit2/EIP-3009), Arbitrum, Polygon, and Avalanche from accepts[]
   registerExactEvmScheme(client, { signer: account });
   const fetchWithPayment = wrapFetchWithPayment(fetch, client);
 
@@ -26,7 +29,7 @@ async function main() {
   const catalog = await fetch(`${BASE}/catalog`).then((r) => r.json());
   const item = catalog.inventory[0];
 
-  // 2. Pay $0.02 Base USDC automatically in 1 standard x402 call
+  // 2. Pay $0.02 USDC automatically in 1 standard x402 call
   const res = await fetchWithPayment(`${BASE}/x402/signal`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },

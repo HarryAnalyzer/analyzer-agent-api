@@ -4,7 +4,9 @@ Requirements:
     pip install eth-account
 
 Usage:
-    export BASE_PRIVATE_KEY=0x...   # Base mainnet wallet with >= $0.25 USDC
+    export EVM_PRIVATE_KEY=0x...         # Wallet with >= $0.25 stablecoin (or BASE_PRIVATE_KEY)
+    export X402_NETWORK=eip155:8453      # Optional: eip155:8453, eip155:56, eip155:42161, eip155:137, eip155:43114
+    export X402_ASSET=0x...              # Optional token address for multi-asset chains (e.g. BSC USDT/USDC/USD1)
     python examples/backtest_and_optimize_x402.py
 """
 import base64
@@ -13,21 +15,21 @@ import os
 import time
 from datetime import UTC, datetime, timedelta
 
-from signal_x402 import request_json, sign_eip3009
+from signal_x402 import DEFAULT_NETWORK, request_json, select_evm_option, sign_evm_payment
 
 
-def pay_x402(path: str, body: dict, private_key: str, extra_headers: dict | None = None) -> dict:
+def pay_x402(path: str, body: dict, private_key: str, network: str, asset: str = "", extra_headers: dict | None = None) -> dict:
     status, headers, resp = request_json("POST", path, body, extra_headers)
     if status != 402:
         raise SystemExit(f"{path}: expected 402, got {status}: {resp}")
     pr = headers.get("PAYMENT-REQUIRED") or headers.get("payment-required")
     challenge = json.loads(base64.b64decode(pr))
-    accepted = challenge["accepts"][0]
+    accepted = select_evm_option(challenge, network, asset)
     x402_payload = {
         "x402Version": 2,
         "resource": challenge["resource"],
         "accepted": accepted,
-        "payload": sign_eip3009(private_key, accepted),
+        "payload": sign_evm_payment(private_key, accepted),
     }
     encoded = base64.b64encode(json.dumps(x402_payload, separators=(",", ":")).encode()).decode()
     status2, _, paid = request_json("POST", path, body, {**(extra_headers or {}), "PAYMENT-SIGNATURE": encoded})
@@ -58,9 +60,11 @@ def poll_result(order_id: str, order_token: str) -> dict:
 
 
 def main():
-    private_key = os.environ.get("BASE_PRIVATE_KEY", "").strip()
+    private_key = (os.environ.get("EVM_PRIVATE_KEY") or os.environ.get("BASE_PRIVATE_KEY") or "").strip()
     if not private_key:
-        raise SystemExit("Set BASE_PRIVATE_KEY (Base mainnet wallet with >= $0.25 USDC).")
+        raise SystemExit("Set EVM_PRIVATE_KEY (or BASE_PRIVATE_KEY) with >= $0.25 USDC.")
+    target_network = os.environ.get("X402_NETWORK", DEFAULT_NETWORK).strip() or DEFAULT_NETWORK
+    target_asset = os.environ.get("X402_ASSET", "").strip()
 
     end_dt = datetime.now(UTC).replace(hour=0, minute=0, second=0, microsecond=0) - timedelta(days=1)
     start_dt = end_dt - timedelta(days=1)
@@ -103,8 +107,8 @@ def main():
     print("Free preflight:", st_pre, "usd:", pre.get("usd"), "bars:", pre.get("coverage", {}).get("bars"))
 
     # 2. Paid 1-step backtest ($0.02 for 1 day)
-    bt_order = pay_x402("/x402/backtest", bt_input, private_key)
-    print("Backtest submitted:", bt_order["order_id"], "tx:", bt_order.get("settlement_tx"))
+    bt_order = pay_x402("/x402/backtest", bt_input, private_key, target_network, target_asset)
+    print("Backtest submitted:", bt_order["order_id"], "network:", bt_order.get("network"), "tx:", bt_order.get("settlement_tx"))
     bt_result = poll_result(bt_order["order_id"], bt_order["order_token"])
     print("Backtest metrics:", json.dumps(bt_result["trials"][0]["metrics"], indent=2))
 
@@ -124,6 +128,8 @@ def main():
         "/x402/optimization",
         opt_input,
         private_key,
+        target_network,
+        target_asset,
         extra_headers={"X-Order-Token": bt_order["order_token"]},
     )
     print("Optimization submitted:", opt_order["order_id"], "tx:", opt_order.get("settlement_tx"))

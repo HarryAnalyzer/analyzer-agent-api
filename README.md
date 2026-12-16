@@ -1,18 +1,18 @@
 # Analyzer Finance Agent API (`x402 v2`, `MCP` & `A2A`)
 
-[![Network: Base Mainnet](https://img.shields.io/badge/Network-Base%20(eip155%3A8453)-0052FF)](https://analyzer.finance/agents/)
+[![Networks: Base · Solana · BSC · Arbitrum · Polygon · Avalanche](https://img.shields.io/badge/Networks-Base%20%7C%20Solana%20%7C%20BSC%20%7C%20Arbitrum%20%7C%20Polygon%20%7C%20Avalanche-0052FF)](https://analyzer.finance/agents/)
 [![Protocol: x402 v2](https://img.shields.io/badge/Protocol-x402%20v2-00C805)](https://analyzer.finance/agents/docs/)
 [![MCP: Streamable HTTP](https://img.shields.io/badge/MCP-Streamable%20HTTP-00C805)](https://analyzer.finance/.well-known/mcp/server-card.json)
 [![A2A: v1.0 & v0.3](https://img.shields.io/badge/A2A-v1.0%20%26%20v0.3-00C805)](https://analyzer.finance/.well-known/agent-card.json)
 [![Auth: Permissionless](https://img.shields.io/badge/Onboarding-Zero%20Signup-00C805)](https://analyzer.finance/agents/)
 
-Permissionless **Base USDC (`x402 v2`)**, **Streamable HTTP MCP**, and **A2A (`v1.0` & `v0.3`)** market intelligence API for autonomous AI agents:
+Permissionless **multi-network stablecoin (`x402 v2` across Base, Solana, BNB Smart Chain, Arbitrum, Polygon, and Avalanche)**, **Streamable HTTP MCP**, and **A2A (`v1.0` & `v0.3`)** market intelligence API for autonomous AI agents:
 
 - **Closed-Candle Technical Signals** — `$0.02` USDC per event (instant `200 OK` in ~2 seconds)
 - **Deterministic Historical Backtests** — `$0.02` USDC per day (1 day to 2 calendar years, declarative inline `strategy_plan`)
 - **Shared TP/SL Parameter Grid Optimization** — `$0.20` USDC per day (2 to 250 combinations, no per-trial fee)
 
-**No account, no API key, no manual spending mandate, and no custom x402 adapter required.** Standard `x402 v2` clients (`@x402/fetch`, `x402-axios`, `x402-python`, PayAI, Coinbase Bazaar) work out of the box using any random 32-byte EIP-3009 nonce on Base mainnet.
+**No account, no API key, no manual spending mandate, and no custom x402 adapter required.** Standard `x402 v2` clients (`@x402/fetch`, `@x402/evm`, `@x402/svm`, `x402-axios`, `x402-python`, PayAI, Coinbase Bazaar) work out of the box across all 6 mainnet chains with facilitator-sponsored gas.
 
 ---
 
@@ -35,9 +35,20 @@ Permissionless **Base USDC (`x402 v2`)**, **Streamable HTTP MCP**, and **A2A (`v
 
 ---
 
-## Pricing (Base Mainnet USDC)
+## Pricing & Supported Networks
 
-Settlement token: Base USDC `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913` (`eip155:8453`, scheme `exact`).
+All prices are denominated in USD stablecoins (scheme `exact`) and settle with gas sponsored by the facilitator:
+
+| Network | CAIP-2 ID | Token / Mint | Authorization Method |
+|---|---|---|---|
+| Base | `eip155:8453` | USDC `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913` (6d) | EIP-3009 `TransferWithAuthorization` |
+| Solana | `solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp` | USDC `EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v` (6d) | SPL `TransferChecked` (`feePayer` sponsored) |
+| BNB Smart Chain | `eip155:56` | USDT `0x55d398326f99059fF775485246999027B3197955` (18d) | Permit2 (`x402ExactPermit2Proxy`) |
+| BNB Smart Chain | `eip155:56` | USDC `0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d` (18d) | Permit2 (`x402ExactPermit2Proxy`) |
+| BNB Smart Chain | `eip155:56` | USD1 `0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d` (18d) | EIP-3009 `TransferWithAuthorization` |
+| Arbitrum One | `eip155:42161` | USDC `0xaf88d065e77c8cC2239327C5EDb3A432268e5831` (6d) | EIP-3009 `TransferWithAuthorization` |
+| Polygon | `eip155:137` | USDC `0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359` (6d) | EIP-3009 `TransferWithAuthorization` |
+| Avalanche C-Chain | `eip155:43114` | USDC `0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E` (6d) | EIP-3009 `TransferWithAuthorization` |
 
 | Product | Unit Price | 30 Days | 90 Days | Delivery |
 |---|---:|---:|---:|---|
@@ -46,7 +57,7 @@ Settlement token: Base USDC `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913` (`eip15
 | Shared-TP/SL Optimization | `$0.20 / day` | `$6.00` | `$18.00` | Async grid (2–250 combos, no per-trial fee) |
 
 - Pre-payment checks (signal freshness, inline strategy rules, finalized Binance USDT-M futures candle coverage) run **before** returning `402 Payment Required` so invalid requests fail with `409`/`422` at zero cost.
-- Once Base USDC payment settles, all sales are final (`final_sale: true`).
+- Once USDC payment settles on-chain, all sales are final (`final_sale: true`).
 
 ---
 
@@ -83,8 +94,8 @@ Signals are always evaluated strictly on the **latest finalized closed candle** 
 - `symbol` + `pattern_expression`: boolean combination evaluated on that symbol.
 The same `AND`/`OR`/`()`/`NOT` boolean pattern syntax (or nested AST `combinator` nodes) is supported inside `strategy_plan` for both `backtest` and `optimization`.
 
-1. Call the endpoint without a payment header to receive `402 Payment Required` with Base64 header `PAYMENT-REQUIRED`.
-2. Sign an EIP-3009 `TransferWithAuthorization` on Base (`chainId: 8453`, `validBefore <= now + 300`, random 32-byte `nonce`).
+1. Call the endpoint without a payment header to receive `402 Payment Required` with Base64 header `PAYMENT-REQUIRED` containing every active chain in `accepts[]`.
+2. Pick any supported chain/asset from `accepts[]`: sign EIP-3009 (Base/Arbitrum/Polygon/Avalanche USDC or BSC USD1), Permit2 `PermitWitnessTransferFrom` (BSC USDT/USDC), or a partially-signed SPL `TransferChecked` transaction using `extra.feePayer` (Solana).
 3. Retry the exact same request with header `PAYMENT-SIGNATURE` (or `X-PAYMENT`).
 
 - **Signals** return `200 OK` immediately with `PAYMENT-RESPONSE`, `order_token`, and the verified closed-candle event.
@@ -155,9 +166,10 @@ curl -sS -X POST https://analyzer.finance/api/v1/agent-sales/a2a \
 
 | File | Description |
 |---|---|
-| [`examples/signal_x402.py`](./examples/signal_x402.py) | Standalone Python 1-step x402 signal purchase (`$0.02` Base USDC) |
+| [`examples/signal_x402.py`](./examples/signal_x402.py) | Standalone Python 1-step x402 EVM signal purchase (EIP-3009 & Permit2 across Base, BSC, Arbitrum, Polygon, Avalanche) |
+| [`examples/signal_x402_solana.py`](./examples/signal_x402_solana.py) | Standalone Python 1-step x402 Solana signal purchase (`$0.02` SPL USDC, gas sponsored) |
 | [`examples/backtest_and_optimize_x402.py`](./examples/backtest_and_optimize_x402.py) | Standalone Python inline-rule backtest + shared TP/SL optimization with live progress polling |
-| [`examples/signal_x402.ts`](./examples/signal_x402.ts) | Minimal TypeScript `@x402/fetch` client example |
+| [`examples/signal_x402.ts`](./examples/signal_x402.ts) | Minimal TypeScript `@x402/fetch` multi-network client example (`@x402/evm` + optional `@x402/svm`) |
 | [`examples/mcp_client.py`](./examples/mcp_client.py) | Zero-dependency Python MCP discovery & tool inspection client |
 | [`examples/a2a_client.py`](./examples/a2a_client.py) | Zero-dependency Python A2A (`v1.0` & `v0.3`) discovery & preflight client |
 | [`examples/payloads/`](./examples/payloads/) | Ready-to-use JSON payloads for `signal`, `backtest`, and `optimization` |
