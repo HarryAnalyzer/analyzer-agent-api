@@ -1,0 +1,58 @@
+{
+  "name": "Analyzer Finance Agent API",
+  "description": "Permissionless Base USDC (x402 v2) and MCP API for closed-candle crypto technical pattern signals ($0.02/event), historical strategy backtesting ($0.02/day), and shared TP/SL parameter grid optimization ($0.20/day, up to 250 combinations). No account, API key, or custom x402 adapter required.",
+  "url": "https://analyzer.finance/agents/",
+  "repository": "https://github.com/HarryAnalyzer/analyzer-agent-api",
+  "version": "2.0.0",
+  "documentationUrl": "https://analyzer.finance/agents/docs/",
+  "examplesUrl": "https://analyzer.finance/agents/examples/",
+  "openApiUrl": "https://analyzer.finance/api/v1/agent-sales/openapi.json",
+  "catalogUrl": "https://analyzer.finance/api/v1/agent-sales/catalog",
+  "samplesUrl": "https://analyzer.finance/api/v1/agent-sales/samples",
+  "mcpEndpoint": "https://analyzer.finance/api/v1/agent-sales/mcp",
+  "authentication": {
+    "required": false,
+    "schemes": ["none", "x402", "orderToken", "apiKey"]
+  },
+  "payment": {
+    "protocol": "x402",
+    "version": 2,
+    "scheme": "exact",
+    "network": "eip155:8453",
+    "asset": "USDC",
+    "tokenAddress": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "standardRandomNonceSupported": true,
+    "finalSale": true
+  },
+  "endpoints": {
+    "x402SignalGet": "https://analyzer.finance/api/v1/agent-sales/x402/signal",
+    "x402SignalPost": "https://analyzer.finance/api/v1/agent-sales/x402/signal",
+    "x402BacktestPost": "https://analyzer.finance/api/v1/agent-sales/x402/backtest",
+    "x402OptimizationPost": "https://analyzer.finance/api/v1/agent-sales/x402/optimization",
+    "preflight": "https://analyzer.finance/api/v1/agent-sales/preflight",
+    "strategyPreflight": "https://analyzer.finance/api/v1/agent-sales/strategy-preflight"
+  },
+  "skills": [
+    {
+      "id": "closed-candle-technical-signals",
+      "name": "Closed-Candle Technical Pattern Signals",
+      "description": "Verified closed Binance USDT-M futures technical pattern detections with instant x402 settlement.",
+      "priceUsd": "0.02",
+      "unit": "event"
+    },
+    {
+      "id": "historical-strategy-backtest",
+      "name": "Historical Strategy Backtest",
+      "description": "Deterministic backtest of declarative inline strategy rules over finalized Binance futures candles (1 day to 2 years).",
+      "priceUsd": "0.02",
+      "unit": "day"
+    },
+    {
+      "id": "shared-tpsl-grid-optimization",
+      "name": "Shared TP/SL Parameter Grid Optimization",
+      "description": "In-sample grid optimization (2 to 250 combinations) with shared long/short TP, SL, and limit offset axes.",
+      "priceUsd": "0.20",
+      "unit": "day"
+    }
+  ]
+}

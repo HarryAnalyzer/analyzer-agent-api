@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "analyzer-agent-sales": {
+      "url": "https://analyzer.finance/api/v1/agent-sales/mcp"
+    }
+  }
+}
