@@ -7,6 +7,8 @@
 [![Auth: Permissionless](https://img.shields.io/badge/Onboarding-Zero%20Signup-00C805)](https://analyzer.finance/agents/)
 [![mcptry](https://mcptry.com/badge/io.github.HarryAnalyzer/analyzer-agent-api)](https://mcptry.com/servers/io.github.HarryAnalyzer/analyzer-agent-api)
 [![Analyzer Finance Agent API MCP connector](https://glama.ai/mcp/connectors/io.github.HarryAnalyzer/analyzer-agent-api/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.HarryAnalyzer/analyzer-agent-api)
+[![npm](https://img.shields.io/npm/v/analyzer-agent-mcp?label=npm%20MCP)](https://www.npmjs.com/package/analyzer-agent-mcp)
+[![PyPI](https://img.shields.io/pypi/v/analyzer-agent-api?label=PyPI%20Client)](https://pypi.org/project/analyzer-agent-api/)
 
 Permissionless **multi-network stablecoin (`x402 v2` across Base, Solana, BNB Smart Chain, Arbitrum, Polygon, Avalanche, and Robinhood Chain)**, **Streamable HTTP MCP**, and **A2A (`v1.0` & `v0.3`)** market intelligence API for autonomous AI agents:
 
@@ -71,6 +73,17 @@ All prices are denominated in USD stablecoins (`USDC`, `USDT`, `USD1`, `USDG`, s
 ---
 
 ## 30-Second Quick Start
+
+### 0. One-Command Packages (`npm` & `PyPI`)
+
+```bash
+# Stdio MCP bridge for Claude Desktop / Cursor / Windsurf (zero dependencies)
+npx -y analyzer-agent-mcp
+
+# Python client & CLI (zero core deps; add [evm] for automatic 1-step x402 signing)
+pip install analyzer-agent-api
+pip install "analyzer-agent-api[evm]"
+```
 
 ### 1. Free Discovery & Validation (Zero Cost)
 
