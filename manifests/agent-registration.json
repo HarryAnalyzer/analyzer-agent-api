@@ -1,0 +1,72 @@
+{
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "name": "Analyzer Finance Agent API",
+  "description": "Permissionless multi-network x402 v2 (Base, Solana, BNB Smart Chain, Arbitrum, Polygon, Avalanche), MCP, and A2A trading intelligence agent for closed-candle Binance USDT-M futures technical pattern signals ($0.02/event), deterministic historical strategy backtests ($0.02/day, 1d-2y), and shared TP/SL parameter grid optimization ($0.20/day, up to 250 combos). No account or API key required.",
+  "image": "https://analyzer.finance/landing-logo.png",
+  "services": [
+    {
+      "name": "web",
+      "endpoint": "https://analyzer.finance/agents/"
+    },
+    {
+      "name": "MCP",
+      "endpoint": "https://analyzer.finance/api/v1/agent-sales/mcp",
+      "version": "2025-06-18"
+    },
+    {
+      "name": "A2A",
+      "endpoint": "https://analyzer.finance/.well-known/agent-card.json",
+      "version": "0.3.0"
+    },
+    {
+      "name": "OASF",
+      "endpoint": "https://github.com/agntcy/oasf/",
+      "version": "0.8.0",
+      "skills": [
+        "evaluation_monitoring/anomaly_detection",
+        "evaluation_monitoring/benchmark_execution",
+        "data_engineering/data_quality_assessment",
+        "analytical_skills/mathematical_reasoning/pure_math_operations",
+        "tool_interaction/api_schema_understanding"
+      ],
+      "domains": [
+        "finance_and_business/finance",
+        "finance_and_business/investment_services",
+        "technology/blockchain/cryptocurrency",
+        "technology/blockchain/defi",
+        "trust_and_safety/risk_management"
+      ]
+    },
+    {
+      "name": "email",
+      "endpoint": "contact@analyzer.finance"
+    }
+  ],
+  "x402Support": true,
+  "active": true,
+  "registrations": [
+    {
+      "agentId": 1238112,
+      "agentRegistry": "eip155:8453:0x8004A169FB4a3325136EB29fA0ceB6D2e539a432"
+    },
+    {
+      "agentId": 425233,
+      "agentRegistry": "eip155:56:0x8004A169FB4a3325136EB29fA0ceB6D2e539a432"
+    },
+    {
+      "agentId": 744,
+      "agentRegistry": "eip155:137:0x8004A169FB4a3325136EB29fA0ceB6D2e539a432"
+    },
+    {
+      "agentId": 1733,
+      "agentRegistry": "eip155:42161:0x8004A169FB4a3325136EB29fA0ceB6D2e539a432"
+    },
+    {
+      "agentId": 1865,
+      "agentRegistry": "eip155:43114:0x8004A169FB4a3325136EB29fA0ceB6D2e539a432"
+    }
+  ],
+  "supportedTrust": [
+    "reputation"
+  ]
+}
