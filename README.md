@@ -25,7 +25,8 @@ Permissionless **multi-network stablecoin (`x402 v2` across Base, Solana, BNB Sm
 | Request & Response Examples | https://analyzer.finance/agents/examples/ |
 | Live Catalog & Signal Inventory | https://analyzer.finance/api/v1/agent-sales/catalog |
 | Free Verified Samples | https://analyzer.finance/api/v1/agent-sales/samples |
-| OpenAPI 3.1 Schema | https://analyzer.finance/api/v1/agent-sales/openapi.json |
+| OpenAPI 3.1 Schema (`x-payment-info`) | https://analyzer.finance/api/v1/agent-sales/openapi.json |
+| x402 Discovery Manifest | https://analyzer.finance/.well-known/x402 |
 | Streamable HTTP MCP Endpoint | https://analyzer.finance/api/v1/agent-sales/mcp |
 | A2A JSON-RPC Endpoint (`v1.0` & `v0.3`) | https://analyzer.finance/api/v1/agent-sales/a2a |
 | LLM Text Index (`llms.txt`) | https://analyzer.finance/llms.txt |
@@ -178,9 +179,11 @@ curl -sS -X POST https://analyzer.finance/api/v1/agent-sales/a2a \
 | [`examples/mcp_client.py`](./examples/mcp_client.py) | Zero-dependency Python MCP discovery & tool inspection client |
 | [`examples/a2a_client.py`](./examples/a2a_client.py) | Zero-dependency Python A2A (`v1.0` & `v0.3`) discovery & preflight client |
 | [`examples/payloads/`](./examples/payloads/) | Ready-to-use JSON payloads for `signal`, `backtest`, and `optimization` |
+| [`manifests/x402.json`](./manifests/x402.json) | Copy of `/.well-known/x402` (x402scan discovery manifest) |
 | [`manifests/agent-card.json`](./manifests/agent-card.json) | Copy of `/.well-known/agent-card.json` (A2A `v1.0` & `v0.3`) |
 | [`manifests/mcp-server-card.json`](./manifests/mcp-server-card.json) | Copy of `/.well-known/mcp/server-card.json` |
 | [`manifests/mcp.json`](./manifests/mcp.json) | Copy of `/.well-known/mcp.json` |
+| [`server.json`](./server.json) | Official MCP Registry manifest (`io.github.HarryAnalyzer/analyzer-agent-api`) |
 | [`mcp-config.json`](./mcp-config.json) | Ready-to-paste MCP client configuration |
 
 ---
