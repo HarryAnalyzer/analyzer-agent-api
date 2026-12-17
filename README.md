@@ -8,9 +8,9 @@
 
 Permissionless **multi-network stablecoin (`x402 v2` across Base, Solana, BNB Smart Chain, Arbitrum, Polygon, and Avalanche)**, **Streamable HTTP MCP**, and **A2A (`v1.0` & `v0.3`)** market intelligence API for autonomous AI agents:
 
-- **Closed-Candle Technical Signals** — `$0.02` USDC per event (instant `200 OK` in ~2 seconds)
-- **Deterministic Historical Backtests** — `$0.02` USDC per day (1 day to 2 calendar years, declarative inline `strategy_plan`)
-- **Shared TP/SL Parameter Grid Optimization** — `$0.20` USDC per day (2 to 250 combinations, no per-trial fee)
+- **Closed-Candle Technical Signals** — `$0.02` per event (instant `200 OK` in ~2 seconds)
+- **Deterministic Historical Backtests** — `$0.02` per day (1 day to 2 calendar years, declarative inline `strategy_plan`)
+- **Shared TP/SL Parameter Grid Optimization** — `$0.20` per day (2 to 250 combinations, no per-trial fee)
 
 **No account, no API key, no manual spending mandate, and no custom x402 adapter required.** Standard `x402 v2` clients (`@x402/fetch`, `@x402/evm`, `@x402/svm`, `x402-axios`, `x402-python`, PayAI, Coinbase Bazaar) work out of the box across all 6 mainnet chains with facilitator-sponsored gas.
 
@@ -37,18 +37,23 @@ Permissionless **multi-network stablecoin (`x402 v2` across Base, Solana, BNB Sm
 
 ## Pricing & Supported Networks
 
-All prices are denominated in USD stablecoins (scheme `exact`) and settle with gas sponsored by the facilitator:
+All prices are denominated in USD stablecoins (`USDC`, `USDT`, `USD1`, scheme `exact`) and all 8 rails across 6 mainnet chains are verified live with facilitator-sponsored gas:
 
-| Network | CAIP-2 ID | Token / Mint | Authorization Method |
-|---|---|---|---|
-| Base | `eip155:8453` | USDC `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913` (6d) | EIP-3009 `TransferWithAuthorization` |
-| Solana | `solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp` | USDC `EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v` (6d) | SPL `TransferChecked` (`feePayer` sponsored) |
-| BNB Smart Chain | `eip155:56` | USDT `0x55d398326f99059fF775485246999027B3197955` (18d) | Permit2 (`x402ExactPermit2Proxy`) |
-| BNB Smart Chain | `eip155:56` | USDC `0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d` (18d) | Permit2 (`x402ExactPermit2Proxy`) |
-| BNB Smart Chain | `eip155:56` | USD1 `0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d` (18d) | EIP-3009 `TransferWithAuthorization` |
-| Arbitrum One | `eip155:42161` | USDC `0xaf88d065e77c8cC2239327C5EDb3A432268e5831` (6d) | EIP-3009 `TransferWithAuthorization` |
-| Polygon | `eip155:137` | USDC `0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359` (6d) | EIP-3009 `TransferWithAuthorization` |
-| Avalanche C-Chain | `eip155:43114` | USDC `0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E` (6d) | EIP-3009 `TransferWithAuthorization` |
+| Network | CAIP-2 ID | Token / Mint | Authorization Method | Buyer Gas |
+|---|---|---|---|---|
+| Base | `eip155:8453` | USDC `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913` (6d) | EIP-3009 `TransferWithAuthorization` (`USD Coin`, v2) | None (gasless) |
+| Solana | `solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp` | USDC `EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v` (6d) | SPL `TransferChecked` (`feePayer` sponsored) | None (no SOL needed) |
+| BNB Smart Chain | `eip155:56` | USDT `0x55d398326f99059fF775485246999027B3197955` (18d) | Permit2 (`x402ExactPermit2Proxy`) | One-time `approve(Permit2)` |
+| BNB Smart Chain | `eip155:56` | USDC `0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d` (18d) | Permit2 (`x402ExactPermit2Proxy`) | One-time `approve(Permit2)` |
+| BNB Smart Chain | `eip155:56` | USD1 `0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d` (18d) | EIP-3009 `TransferWithAuthorization` (`World Liberty Financial USD`, v1) | None (gasless) |
+| Arbitrum One | `eip155:42161` | USDC `0xaf88d065e77c8cC2239327C5EDb3A432268e5831` (6d) | EIP-3009 `TransferWithAuthorization` (`USD Coin`, v2) | None (gasless) |
+| Polygon | `eip155:137` | Native USDC `0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359` (6d) | EIP-3009 `TransferWithAuthorization` (`USD Coin`, v2) | None (gasless) |
+| Avalanche C-Chain | `eip155:43114` | USDC `0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E` (6d) | EIP-3009 `TransferWithAuthorization` (`USD Coin`, v2) | None (gasless) |
+
+**Client signing notes (mainnet-verified):**
+- **Zero-gas rails:** Base, Arbitrum, Polygon (native USDC — not bridged `USDC.e`), Avalanche, BSC `USD1`, and Solana require **no native gas token** in the buyer wallet — only `>= $0.02` of the selected stablecoin.
+- **BSC `USDT` / `USDC` (Permit2):** Require a one-time on-chain `approve(0x000000000022D473030F116dDEE9F6B43aC78BA3, max)` on BSC; every subsequent x402 purchase is gasless via `x402ExactPermit2Proxy` (`0x402085c248EeA27D92E8b30b2C58ed07f9E20001`) using `Witness(address to,uint256 validAfter)` and 18-decimal atomic amounts.
+- **Solana custom builders:** Use `SetComputeUnitLimit` of `20_000` CUs (higher limits such as `200_000` are rejected by the facilitator), `SetComputeUnitPrice` of `1` microlamport, followed by SPL `TransferChecked` (6 decimals) with `extra.feePayer` as transaction fee payer.
 
 | Product | Unit Price | 30 Days | 90 Days | Delivery |
 |---|---:|---:|---:|---|
@@ -57,7 +62,7 @@ All prices are denominated in USD stablecoins (scheme `exact`) and settle with g
 | Shared-TP/SL Optimization | `$0.20 / day` | `$6.00` | `$18.00` | Async grid (2–250 combos, no per-trial fee) |
 
 - Pre-payment checks (signal freshness, inline strategy rules, finalized Binance USDT-M futures candle coverage) run **before** returning `402 Payment Required` so invalid requests fail with `409`/`422` at zero cost.
-- Once USDC payment settles on-chain, all sales are final (`final_sale: true`).
+- Once stablecoin payment settles on-chain, all sales are final (`final_sale: true`).
 
 ---
 

@@ -62,14 +62,15 @@ def build_partial_svm_tx(keypair: Keypair, accepted: dict) -> str:
     source_ata = derive_ata(keypair.pubkey(), mint)
     dest_ata = derive_ata(recipient, mint)
 
+    # Standard @x402/svm compute budget envelope (facilitators reject oversized CU limits like 200_000)
     cu_limit = Instruction(
         COMPUTE_BUDGET_PROGRAM,
-        bytes([2]) + (200_000).to_bytes(4, "little"),
+        bytes([2]) + (20_000).to_bytes(4, "little"),
         [],
     )
     cu_price = Instruction(
         COMPUTE_BUDGET_PROGRAM,
-        bytes([3]) + (1_000).to_bytes(8, "little"),
+        bytes([3]) + (1).to_bytes(8, "little"),
         [],
     )
     transfer_checked = Instruction(
