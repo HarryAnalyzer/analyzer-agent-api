@@ -6,6 +6,7 @@
 [![A2A: v1.0 & v0.3](https://img.shields.io/badge/A2A-v1.0%20%26%20v0.3-00C805)](https://analyzer.finance/.well-known/agent-card.json)
 [![Auth: Permissionless](https://img.shields.io/badge/Onboarding-Zero%20Signup-00C805)](https://analyzer.finance/agents/)
 [![mcptry](https://mcptry.com/badge/io.github.HarryAnalyzer/analyzer-agent-api)](https://mcptry.com/servers/io.github.HarryAnalyzer/analyzer-agent-api)
+[![Analyzer Finance Agent API MCP connector](https://glama.ai/mcp/connectors/io.github.HarryAnalyzer/analyzer-agent-api/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.HarryAnalyzer/analyzer-agent-api)
 
 Permissionless **multi-network stablecoin (`x402 v2` across Base, Solana, BNB Smart Chain, Arbitrum, Polygon, Avalanche, and Robinhood Chain)**, **Streamable HTTP MCP**, and **A2A (`v1.0` & `v0.3`)** market intelligence API for autonomous AI agents:
 
