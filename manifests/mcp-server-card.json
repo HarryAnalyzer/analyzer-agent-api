@@ -3,7 +3,7 @@
   "title": "Analyzer Finance Agent API",
   "version": "1.1.1",
   "iconUrl": "https://analyzer.finance/landing-logo.png",
-  "description": "Latest closed-candle crypto technical pattern signals ($0.02/event, supporting symbol, pattern, and boolean AND/OR/()/NOT combinations), inline-rule backtests ($0.02/day), and shared TP/SL optimization ($0.20/day) over multi-network x402 v2 (Base, Solana, BNB Smart Chain, Arbitrum, Polygon, Avalanche).",
+  "description": "Latest closed-candle crypto technical pattern signals ($0.02/event, supporting symbol, pattern, and boolean AND/OR/()/NOT combinations), inline-rule backtests ($0.02/day), and shared TP/SL optimization ($0.20/day) over multi-network x402 v2 (Base, Solana, BNB Smart Chain, Arbitrum, Polygon, Avalanche, Robinhood Chain).",
   "protocolVersion": "2025-06-18",
   "supportedProtocolVersions": [
     "2025-11-25",

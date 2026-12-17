@@ -5,5 +5,5 @@
     "https://analyzer.finance/api/v1/agent-sales/x402/backtest",
     "https://analyzer.finance/api/v1/agent-sales/x402/optimization"
   ],
-  "instructions": "Permissionless multi-network x402 v2 (Base, Solana, BNB Smart Chain, Arbitrum, Polygon, Avalanche) market intelligence API. Free discovery: GET /api/v1/agent-sales/catalog, GET /api/v1/agent-sales/samples, POST /api/v1/agent-sales/strategy-preflight, GET /api/v1/agent-sales/openapi.json. Signals ($0.02/event, GET or POST) evaluate strictly on the latest closed Binance USDT-M futures candle; backtests ($0.02/day, POST) and shared TP/SL optimizations ($0.20/day, POST) accept inline strategy_plan JSON with no account or API key."
+  "instructions": "Permissionless multi-network x402 v2 (Base, Solana, BNB Smart Chain, Arbitrum, Polygon, Avalanche, Robinhood Chain) market intelligence API. Free discovery: GET /api/v1/agent-sales/catalog, GET /api/v1/agent-sales/samples, POST /api/v1/agent-sales/strategy-preflight, GET /api/v1/agent-sales/openapi.json. Signals ($0.02/event, GET or POST) evaluate strictly on the latest closed Binance USDT-M futures candle; backtests ($0.02/day, POST) and shared TP/SL optimizations ($0.20/day, POST) accept inline strategy_plan JSON with no account or API key."
 }

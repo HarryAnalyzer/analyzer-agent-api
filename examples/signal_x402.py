@@ -1,6 +1,6 @@
 """Buy one closed-candle technical pattern signal via 1-step x402 v2 ($0.02 on any supported EVM chain).
 
-Supports both EIP-3009 (Base, Arbitrum, Polygon, Avalanche USDC, and BSC USD1) and
+Supports both EIP-3009 (Base, Arbitrum, Polygon, Avalanche USDC, BSC USD1, and Robinhood Chain USDG) and
 canonical Permit2 (BSC USDT/USDC after one-time ERC-20 approval to Permit2).
 
 Requirements:
@@ -8,7 +8,7 @@ Requirements:
 
 Usage:
     export EVM_PRIVATE_KEY=0x...         # Wallet holding >= $0.02 stablecoin (or BASE_PRIVATE_KEY)
-    export X402_NETWORK=eip155:8453      # Optional: eip155:8453, eip155:56, eip155:42161, eip155:137, eip155:43114
+    export X402_NETWORK=eip155:8453      # Optional: eip155:8453, eip155:56, eip155:42161, eip155:137, eip155:43114, eip155:4663
     export X402_ASSET=0x...              # Optional token address when a chain offers multiple assets (e.g. BSC USDT/USDC/USD1)
     python examples/signal_x402.py
 """

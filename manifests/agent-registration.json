@@ -1,7 +1,7 @@
 {
   "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
   "name": "Analyzer Finance Agent API",
-  "description": "Permissionless multi-network x402 v2 (Base, Solana, BNB Smart Chain, Arbitrum, Polygon, Avalanche), MCP, and A2A trading intelligence agent for closed-candle Binance USDT-M futures technical pattern signals ($0.02/event), deterministic historical strategy backtests ($0.02/day, 1d-2y), and shared TP/SL parameter grid optimization ($0.20/day, up to 250 combos). No account or API key required.",
+  "description": "Permissionless multi-network x402 v2 (Base, Solana, BNB Smart Chain, Arbitrum, Polygon, Avalanche, Robinhood Chain), MCP, and A2A trading intelligence agent for closed-candle Binance USDT-M futures technical pattern signals ($0.02/event), deterministic historical strategy backtests ($0.02/day, 1d-2y), and shared TP/SL parameter grid optimization ($0.20/day, up to 250 combos). No account or API key required.",
   "image": "https://analyzer.finance/landing-logo.png",
   "services": [
     {

@@ -1,6 +1,6 @@
 /**
  * Minimal standard x402 v2 client example using @x402/fetch across EVM chains
- * (Base, BNB Smart Chain, Arbitrum, Polygon, Avalanche) and optionally Solana via @x402/svm.
+ * (Base, BNB Smart Chain, Arbitrum, Polygon, Avalanche, Robinhood Chain) and optionally Solana via @x402/svm.
  *
  * Install:
  *   npm install @x402/fetch @x402/evm viem
@@ -21,7 +21,7 @@ async function main() {
 
   const account = privateKeyToAccount(key);
   const client = new x402Client();
-  // Automatically supports Base, BSC (Permit2/EIP-3009), Arbitrum, Polygon, and Avalanche from accepts[]
+  // Automatically supports Base, BSC (Permit2/EIP-3009), Arbitrum, Polygon, Avalanche, and Robinhood Chain (USDG) from accepts[]
   registerExactEvmScheme(client, { signer: account });
   const fetchWithPayment = wrapFetchWithPayment(fetch, client);
 
