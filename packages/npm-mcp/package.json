@@ -5,7 +5,7 @@
   "license": "MIT",
   "type": "module",
   "bin": {
-    "analyzer-agent-mcp": "./bin/cli.js"
+    "analyzer-agent-mcp": "bin/cli.js"
   },
   "main": "./src/index.js",
   "exports": {
@@ -41,7 +41,7 @@
   "homepage": "https://analyzer.finance/agents/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/HarryAnalyzer/analyzer-agent-api.git",
+    "url": "git+https://github.com/HarryAnalyzer/analyzer-agent-api.git",
     "directory": "packages/npm-mcp"
   },
   "bugs": {
