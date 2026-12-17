@@ -31,6 +31,8 @@ def pay_x402(path: str, body: dict, private_key: str, network: str, asset: str =
         "accepted": accepted,
         "payload": sign_evm_payment(private_key, accepted),
     }
+    if challenge.get("extensions"):
+        x402_payload["extensions"] = challenge["extensions"]
     encoded = base64.b64encode(json.dumps(x402_payload, separators=(",", ":")).encode()).decode()
     status2, _, paid = request_json("POST", path, body, {**(extra_headers or {}), "PAYMENT-SIGNATURE": encoded})
     if status2 not in (200, 202):

@@ -198,6 +198,8 @@ def main():
         "accepted": accepted,
         "payload": sign_evm_payment(private_key, accepted),
     }
+    if challenge.get("extensions"):
+        x402_payload["extensions"] = challenge["extensions"]
     encoded_sig = base64.b64encode(json.dumps(x402_payload, separators=(",", ":")).encode()).decode()
 
     status2, _, result = request_json("POST", "/x402/signal", payload, {"PAYMENT-SIGNATURE": encoded_sig})
