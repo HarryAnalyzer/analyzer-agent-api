@@ -188,6 +188,8 @@ curl -sS -X POST https://analyzer.finance/api/v1/agent-sales/a2a \
 | [`manifests/mcp.json`](./manifests/mcp.json) | Copy of `/.well-known/mcp.json` |
 | [`server.json`](./server.json) | Official MCP Registry manifest (`io.github.HarryAnalyzer/analyzer-agent-api`) |
 | [`mcp-config.json`](./mcp-config.json) | Ready-to-paste MCP client configuration |
+| [`packages/npm-mcp/`](./packages/npm-mcp/) | Zero-dependency npm MCP stdio bridge & JS client (`analyzer-agent-mcp`) |
+| [`packages/python-client/`](./packages/python-client/) | Zero-dependency Python x402/MCP/A2A client & CLI (`analyzer-agent-api`) |
 
 ---
 

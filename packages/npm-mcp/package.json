@@ -1,0 +1,50 @@
+{
+  "name": "analyzer-agent-mcp",
+  "version": "1.1.2",
+  "description": "Zero-dependency MCP stdio bridge & client for Analyzer Finance Agent API (crypto signals, backtests & optimization over x402 v2 across 7 chains).",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "analyzer-agent-mcp": "./bin/cli.js"
+  },
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "x402",
+    "a2a",
+    "erc-8004",
+    "ai-agents",
+    "crypto-signals",
+    "backtesting",
+    "binance-futures",
+    "technical-analysis",
+    "base",
+    "solana",
+    "usdc",
+    "trading"
+  ],
+  "author": "Analyzer Finance <contact@analyzer.finance>",
+  "homepage": "https://analyzer.finance/agents/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/HarryAnalyzer/analyzer-agent-api.git",
+    "directory": "packages/npm-mcp"
+  },
+  "bugs": {
+    "url": "https://github.com/HarryAnalyzer/analyzer-agent-api/issues"
+  }
+}

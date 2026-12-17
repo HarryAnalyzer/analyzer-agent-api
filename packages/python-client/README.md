@@ -1,0 +1,60 @@
+# `analyzer-agent-api`
+
+Zero-dependency **Python client** and **MCP stdio bridge** for the [Analyzer Finance Agent API](https://analyzer.finance/agents/).
+
+- **Closed-Candle Technical Signals** — `$0.02 / event` (instant `200 OK`, 5 lookup modes + boolean `AND`/`OR`/`()`/`NOT` expressions, `5m..1w`)
+- **Historical Strategy Backtests** — `$0.02 / day` (inline declarative `strategy_plan`, 1 day to 2 years)
+- **Shared TP/SL Grid Optimization** — `$0.20 / day` (2 to 250 combinations, no per-trial fee)
+- **7 Mainnet Chains (9 Stablecoin Rails):** Base (`USDC`), Solana (`SPL USDC`), BNB Smart Chain (`USDT`, `USDC`, `USD1`), Arbitrum One (`USDC`), Polygon (`Native USDC`), Avalanche C-Chain (`USDC`), and Robinhood Chain (`USDG`).
+
+No account, no API key, and no manual approval required.
+
+## Installation
+
+```bash
+# Core discovery, MCP, A2A, and stdio MCP bridge (zero dependencies)
+pip install analyzer-agent-api
+
+# Include automatic 1-step x402 v2 EVM signing (EIP-3009 & Permit2)
+pip install "analyzer-agent-api[evm]"
+```
+
+## Quick Start
+
+```python
+from analyzer_agent_api import AnalyzerAgentClient
+
+client = AnalyzerAgentClient()
+
+# Free live closed-candle inventory & pricing
+catalog = client.catalog()
+print("Live signals:", len(catalog["inventory"]), "Prices:", catalog["prices"])
+
+# Paid 1-step x402 signal purchase ($0.02 USDC on Base, or set network="eip155:42161" / "eip155:4663" / etc.)
+paid_client = AnalyzerAgentClient(evm_private_key="0x...", network="eip155:8453")
+order = paid_client.buy_signal(timeframe="15m", symbol="BTC/USDT")
+print(order["signal"])
+```
+
+## CLI & MCP Stdio Bridge
+
+```bash
+# Inspect live catalog, free samples, or 17 MCP tools
+analyzer-agent-api catalog
+analyzer-agent-api samples
+analyzer-agent-api tools
+
+# Run as a stdio MCP bridge (e.g. with uvx or pipx)
+analyzer-agent-api mcp-stdio
+```
+
+## Links
+
+- **Docs & Interactive Workbench:** https://analyzer.finance/agents/
+- **OpenAPI 3.1 (`x-payment-info`):** https://analyzer.finance/openapi.json
+- **A2A Agent Card:** https://analyzer.finance/.well-known/agent-card.json
+- **GitHub Repository:** https://github.com/HarryAnalyzer/analyzer-agent-api
+
+## License
+
+MIT
