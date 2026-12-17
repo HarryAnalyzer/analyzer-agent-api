@@ -3,7 +3,7 @@
   "name": "io.github.HarryAnalyzer/analyzer-agent-api",
   "title": "Analyzer Finance Agent API",
   "description": "Crypto technical signals, strategy backtests & optimization over x402 v2 (7 chains, no signup).",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "websiteUrl": "https://analyzer.finance/agents/",
   "icons": [
     {
