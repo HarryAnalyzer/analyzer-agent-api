@@ -86,6 +86,19 @@ pip install analyzer-agent-api
 pip install "analyzer-agent-api[evm]"
 ```
 
+### AI Framework Integrations & Starter Agent
+
+Drop deterministic backtesting (`$0.60` / 30d, `$1.80` / 90d), flat-rate 250-combo shared TP/SL optimization (`$6.00` / 30d, `$18.00` / 90d), and `$0.02` closed-candle boolean scans straight into your agent stack — all dry-run safe with explicit budget ceilings (`ANALYZER_MAX_ORDER_USD` / `--max-usd`):
+
+| Integration | Path | Highlights |
+|---|---|---|
+| **Claude / Cursor / Windsurf / Claude Code** | [`integrations/claude-cursor/`](./integrations/claude-cursor/README.md) | 1-command MCP setup + 5 copy-paste quant prompts |
+| **ElizaOS Plugin** | [`integrations/elizaos/`](./integrations/elizaos/README.md) | 4 budget-guarded x402 actions (`analyzerFinancePlugin`) |
+| **LangChain / LangGraph** | [`integrations/langchain/`](./integrations/langchain/README.md) | 5 `StructuredTool` wrappers with free `/strategy-preflight` |
+| **OpenAI Agents SDK & CrewAI** | [`integrations/openai-agents/`](./integrations/openai-agents/README.md) | `@function_tool` & `@tool` wrappers with spending cap |
+| **Autonomous Quant Starter Agent** | [`starter-agent/quant_research_agent.py`](./starter-agent/README.md) | CLI agent: `dry-run` → `signal` → `research --optimize` |
+| **7-Chain / 9-Rail Starter** | [`examples/multichain_x402.py`](./examples/multichain_x402.py) | Presets for Base, Arbitrum, Avalanche, Polygon, BSC (`USD1`/`USDT`/`USDC`), Robinhood (`USDG`) |
+
 ### 1. Free Discovery & Validation (Zero Cost)
 
 ```bash
@@ -190,12 +203,20 @@ curl -sS -X POST https://analyzer.finance/api/v1/agent-sales/a2a \
 | File | Description |
 |---|---|
 | [`examples/signal_x402.py`](./examples/signal_x402.py) | Standalone Python 1-step x402 EVM signal purchase (EIP-3009 & Permit2 across Base, BSC, Arbitrum, Polygon, Avalanche, Robinhood Chain) |
+| [`examples/multichain_x402.py`](./examples/multichain_x402.py) | Multi-chain preset CLI covering all 6 EVM chains / 8 EVM rails (with `--dry-run` default and `--pay`) |
 | [`examples/signal_x402_solana.py`](./examples/signal_x402_solana.py) | Standalone Python 1-step x402 Solana signal purchase (`$0.02` SPL USDC, gas sponsored) |
 | [`examples/backtest_and_optimize_x402.py`](./examples/backtest_and_optimize_x402.py) | Standalone Python inline-rule backtest + shared TP/SL optimization with live progress polling |
 | [`examples/signal_x402.ts`](./examples/signal_x402.ts) | Minimal TypeScript `@x402/fetch` multi-network client example (`@x402/evm` + optional `@x402/svm`) |
 | [`examples/mcp_client.py`](./examples/mcp_client.py) | Zero-dependency Python MCP discovery & tool inspection client |
 | [`examples/a2a_client.py`](./examples/a2a_client.py) | Zero-dependency Python A2A (`v1.0` & `v0.3`) discovery & preflight client |
 | [`examples/payloads/`](./examples/payloads/) | Ready-to-use JSON payloads for `signal`, `backtest`, and `optimization` |
+| [`integrations/claude-cursor/`](./integrations/claude-cursor/README.md) | MCP setup guide & 5 copy-paste quant prompts for Claude Desktop, Claude Code, Cursor & Windsurf |
+| [`integrations/elizaos/`](./integrations/elizaos/README.md) | TypeScript ElizaOS plugin (`analyzerFinancePlugin`) with 4 budget-guarded x402 actions |
+| [`integrations/langchain/`](./integrations/langchain/README.md) | LangChain / LangGraph `StructuredTool` suite (5 preflight-checked tools) |
+| [`integrations/openai-agents/`](./integrations/openai-agents/README.md) | OpenAI Agents SDK & CrewAI tool wrappers (`get_openai_agent_tools`, `get_crewai_tools`) |
+| [`starter-agent/`](./starter-agent/README.md) | Autonomous quant research starter agent (`quant_research_agent.py`: `dry-run`, `signal`, `research --optimize`) |
+| [`ROADMAP.md`](./ROADMAP.md) | Open-source roadmap clearly separating MIT tooling from hosted compute |
+| [`CONTRIBUTING.md`](./CONTRIBUTING.md) | Contributor guidelines & API contract invariants |
 | [`manifests/x402.json`](./manifests/x402.json) | Copy of `/.well-known/x402` (x402scan discovery manifest) |
 | [`manifests/agent-card.json`](./manifests/agent-card.json) | Copy of `/.well-known/agent-card.json` (A2A `v1.0` & `v0.3`) |
 | [`manifests/mcp-server-card.json`](./manifests/mcp-server-card.json) | Copy of `/.well-known/mcp/server-card.json` |
