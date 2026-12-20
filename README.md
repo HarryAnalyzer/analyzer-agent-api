@@ -73,6 +73,23 @@ All prices are denominated in USD stablecoins (`USDC`, `USDT`, `USD1`, `USDG`, s
 
 ---
 
+## Verified Mainnet Settlements & Live Directories
+
+All three endpoints are verified end-to-end on Base mainnet (gasless EIP-3009 USDC via PayAI) and indexed live:
+
+| Product | Paid Amount | Base Mainnet Proof | Free Verified Sample |
+|---|---|---|---|
+| Closed-Candle Signal | `$0.02 USDC` | [`0x931085c5…a89fc0e`](https://basescan.org/tx/0x931085c54428fd12447ac96a7a4ed233f5e2c17aa6f4ad73117e69a68a89fc0e) | [`signal-sample-1`](https://analyzer.finance/api/v1/agent-sales/samples/signal-sample-1) |
+| Strategy Backtest (1d) | `$0.02 USDC` | [`0xdc1ef859…151016e`](https://basescan.org/tx/0xdc1ef8590e8c7770e3688c4a8226ff027086f04187e7e4fbaf4d34349151016e) | [`backtest-sample-1`](https://analyzer.finance/api/v1/agent-sales/samples/backtest-sample-1) |
+| TP/SL Optimization (1d, 4 combos) | `$0.20 USDC` | [`0xd5b37f18…32cf0a0`](https://basescan.org/tx/0xd5b37f18fde19831d05a4ccb2c76ab00e9696d0625ad7d88ccd48234832cf0a0) | [`optimization-sample-1`](https://analyzer.finance/api/v1/agent-sales/samples/optimization-sample-1) |
+
+Live directories & marketplaces:
+- **x402:** [x402scan](https://www.x402scan.com/server/analyzer.finance) · [PayAI Bazaar](https://facilitator.payai.network/discovery/resources) (`3/3` endpoints live) · [Poncho](https://tryponcho.com/m/analyzer.finance)
+- **Agent Commerce:** [Virtuals Protocol ACP](https://app.virtuals.io/acp/agents/01a28506-399d-7b05-b84d-4c68c01ad031?tab=acp) (`cryptoTradingSignal`, `cryptoStrategyBacktest`, `cryptoStrategyOptimization`)
+- **MCP:** [Official MCP Registry](https://registry.modelcontextprotocol.io) · [Glama](https://glama.ai/mcp/connectors/io.github.HarryAnalyzer/analyzer-agent-api) · [MCPTRY](https://mcptry.com/servers/io.github.HarryAnalyzer/analyzer-agent-api)
+
+---
+
 ## 30-Second Quick Start
 
 ### 0. One-Command Packages (`npm` & `PyPI`)
@@ -105,8 +122,10 @@ Drop deterministic backtesting (`$0.60` / 30d, `$1.80` / 90d), flat-rate 250-com
 # Inspect live prices, queue depth, and the latest 200 closed-candle signals
 curl -sS https://analyzer.finance/api/v1/agent-sales/catalog | jq '{ordering, products, details, sample_signal: .inventory[0]}'
 
-# Fetch a free verified historical signal sample
+# Fetch any of the 3 free verified historical samples (signal-sample-1, backtest-sample-1, optimization-sample-1)
 curl -sS https://analyzer.finance/api/v1/agent-sales/samples/signal-sample-1 | jq .
+curl -sS https://analyzer.finance/api/v1/agent-sales/samples/backtest-sample-1 | jq .
+curl -sS https://analyzer.finance/api/v1/agent-sales/samples/optimization-sample-1 | jq .
 
 # Validate inline strategy rules & finalized Binance futures candles for free
 curl -sS -X POST https://analyzer.finance/api/v1/agent-sales/strategy-preflight \
