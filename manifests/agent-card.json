@@ -1,6 +1,6 @@
 {
   "name": "Analyzer Finance Agent API",
-  "description": "Permissionless multi-network x402 v2 (Base, Solana, BNB Smart Chain, Arbitrum, Polygon, Avalanche, and Robinhood Chain), MCP, and A2A trading analysis service for closed-candle Binance USDT-M futures technical pattern signals ($0.02/event), deterministic historical strategy backtests ($0.02/day), and shared TP/SL parameter grid optimization ($0.20/day, up to 250 combinations). No account or API key required.",
+  "description": "Permissionless multi-network x402 v2 (Base, Solana, BNB Smart Chain, Arbitrum, Polygon, Avalanche, and Robinhood Chain), MCP (v1.3.0, 21 tools), and A2A trading intelligence service: closed-candle signals ($0.02/event), market TA/verdict snapshots ($0.02/call), 9-venue perp funding/carry/arb ($0.02/call), EVM/Solana token security & DEX liquidity audits ($0.02/call), Polymarket & Kalshi prediction-market arbitrage ($0.02/call), historical backtests ($0.02/day), and shared TP/SL grid optimization ($0.20/day). No account or API key required.",
   "version": "2.0.0",
   "protocolVersion": "0.3.0",
   "url": "https://analyzer.finance/api/v1/agent-sales/a2a",
@@ -69,6 +69,8 @@
             "signal": "https://analyzer.finance/api/v1/agent-sales/x402/signal",
             "snapshot": "https://analyzer.finance/api/v1/agent-sales/x402/snapshot",
             "derivatives": "https://analyzer.finance/api/v1/agent-sales/x402/derivatives",
+            "tokenSecurity": "https://analyzer.finance/api/v1/agent-sales/x402/token-security",
+            "predictionArb": "https://analyzer.finance/api/v1/agent-sales/x402/prediction-arb",
             "backtest": "https://analyzer.finance/api/v1/agent-sales/x402/backtest",
             "optimization": "https://analyzer.finance/api/v1/agent-sales/x402/optimization",
             "preflight": "https://analyzer.finance/api/v1/agent-sales/preflight",
@@ -179,19 +181,66 @@
     },
     {
       "id": "cross-venue-perp-derivatives",
-      "name": "Cross-Venue Perp Funding, OI & Arbitrage Snapshot",
-      "description": "1-call perpetual futures derivatives snapshot ($0.02/call via x402 v2) across Binance USDT-M, Hyperliquid, Orderly, and Lighter: mark/index price, basis bps, funding rates, annualized funding, open interest, 24h volume, and funding-rate arbitrage spreads (single-symbol or top_arb scanner).",
+      "name": "9-Venue Perp Funding, OI, Spot-Perp Carry & Arbitrage Snapshot",
+      "description": "1-call perpetual futures derivatives snapshot ($0.02/call via x402 v2) across Binance USDT-M, Bybit, OKX, Bitget, Hyperliquid, dYdX, Drift, Orderly, and Lighter: mark/index price, basis bps, funding rates, annualized funding, open interest, 24h volume, spot-perp carry break-even, and funding-rate arbitrage spreads (single-symbol or top_arb scanner).",
       "tags": [
         "crypto",
         "derivatives",
         "funding-rate",
         "open-interest",
         "arbitrage",
+        "spot-perp-carry",
         "x402"
       ],
       "examples": [
         "{\"action\":\"buy_derivatives\",\"symbol\":\"BTC/USDT\"}",
         "{\"action\":\"buy_derivatives\",\"mode\":\"top_arb\",\"limit\":20}"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    },
+    {
+      "id": "token-security-audit",
+      "name": "Pre-Trade EVM & Solana Token Security & DEX Liquidity Audit",
+      "description": "1-call read-only pre-trade token security audit ($0.02/call via x402 v2) across Ethereum, Base, Arbitrum, BSC, Polygon, Optimism, Avalanche, Linea, Robinhood Chain, and Solana. Combines GoPlus + Honeypot.is (EVM), RugCheck (Solana), canonical/impersonator trust checks, and DexScreener/GeckoTerminal liquidity, 24h volume & FDV with PASS/CAUTION/BLOCK decision.",
+      "tags": [
+        "crypto",
+        "security",
+        "honeypot",
+        "rugcheck",
+        "goplus",
+        "dex-liquidity",
+        "x402"
+      ],
+      "examples": [
+        "{\"action\":\"buy_token_security\",\"chain\":\"base\",\"token_address\":\"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913\"}"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    },
+    {
+      "id": "prediction-market-arbitrage",
+      "name": "Prediction-Market Arbitrage & Mover Scanner",
+      "description": "1-call read-only Polymarket & Kalshi prediction-market scanner ($0.02/call via x402 v2): detects single-venue YES+NO mispricings, cross-venue Polymarket vs Kalshi spreads (with UMA vs CFTC settlement note), market search, and 24h movers. Supports top_arb (zero required fields), search, and movers modes.",
+      "tags": [
+        "prediction-markets",
+        "polymarket",
+        "kalshi",
+        "arbitrage",
+        "mispricing",
+        "x402"
+      ],
+      "examples": [
+        "{\"action\":\"buy_prediction_arb\",\"mode\":\"top_arb\",\"limit\":20}",
+        "{\"action\":\"buy_prediction_arb\",\"query\":\"Bitcoin\"}"
       ],
       "inputModes": [
         "application/json"
