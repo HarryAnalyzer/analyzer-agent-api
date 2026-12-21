@@ -67,6 +67,8 @@
           "repository": "https://github.com/HarryAnalyzer/analyzer-agent-api",
           "endpoints": {
             "signal": "https://analyzer.finance/api/v1/agent-sales/x402/signal",
+            "snapshot": "https://analyzer.finance/api/v1/agent-sales/x402/snapshot",
+            "derivatives": "https://analyzer.finance/api/v1/agent-sales/x402/derivatives",
             "backtest": "https://analyzer.finance/api/v1/agent-sales/x402/backtest",
             "optimization": "https://analyzer.finance/api/v1/agent-sales/x402/optimization",
             "preflight": "https://analyzer.finance/api/v1/agent-sales/preflight",
@@ -145,6 +147,51 @@
         "{\"action\":\"buy_signal\",\"symbol\":\"BTC/USDT\",\"timeframe\":\"5m\",\"pattern_id\":\"RSI Oversold\"}",
         "{\"action\":\"buy_signal\",\"symbol\":\"BTC/USDT\",\"timeframe\":\"15m\"}",
         "{\"action\":\"buy_signal\",\"timeframe\":\"15m\",\"pattern_expression\":\"RSI Oversold AND (MACD Bullish Crossover OR Bullish Engulfing) AND NOT RSI Overbought\"}"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    },
+    {
+      "id": "market-technical-verdict-snapshot",
+      "name": "Market Technical, Behavioral & Verdict Snapshot",
+      "description": "1-call deterministic market snapshot ($0.02/call via x402 v2) over finalized Binance USDT-M futures candles: OHLCV, RSI(14), EMA 20/50/200, MACD, ATR, Bollinger Bands, VWAP-20, swing S/R, market psychology/liquidity zones, MTF alignment, latest closed-candle patterns, and risk verdict.",
+      "tags": [
+        "crypto",
+        "snapshot",
+        "technical-analysis",
+        "verdict",
+        "binance-futures",
+        "x402"
+      ],
+      "examples": [
+        "{\"action\":\"buy_snapshot\",\"symbol\":\"BTC/USDT\",\"timeframe\":\"1h\"}"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    },
+    {
+      "id": "cross-venue-perp-derivatives",
+      "name": "Cross-Venue Perp Funding, OI & Arbitrage Snapshot",
+      "description": "1-call perpetual futures derivatives snapshot ($0.02/call via x402 v2) across Binance USDT-M, Hyperliquid, Orderly, and Lighter: mark/index price, basis bps, funding rates, annualized funding, open interest, 24h volume, and funding-rate arbitrage spreads (single-symbol or top_arb scanner).",
+      "tags": [
+        "crypto",
+        "derivatives",
+        "funding-rate",
+        "open-interest",
+        "arbitrage",
+        "x402"
+      ],
+      "examples": [
+        "{\"action\":\"buy_derivatives\",\"symbol\":\"BTC/USDT\"}",
+        "{\"action\":\"buy_derivatives\",\"mode\":\"top_arb\",\"limit\":20}"
       ],
       "inputModes": [
         "application/json"

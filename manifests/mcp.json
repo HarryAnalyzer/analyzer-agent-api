@@ -1,7 +1,7 @@
 {
   "name": "analyzer-agent-sales",
   "title": "Analyzer Finance Agent API",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "protocolVersion": "2025-06-18",
   "supportedProtocolVersions": [
     "2025-11-25",
@@ -9,7 +9,7 @@
     "2025-03-26",
     "2024-11-05"
   ],
-  "description": "Latest closed-candle crypto technical pattern signals ($0.02/event, supporting symbol, pattern, and boolean AND/OR/()/NOT combinations), inline-rule historical backtests ($0.02/day), and shared TP/SL parameter grid optimization ($0.20/day). Permissionless multi-network x402 v2 payments (Base, Solana, BNB Smart Chain, Arbitrum, Polygon, Avalanche, Robinhood Chain) with no account required.",
+  "description": "1-call crypto market technical/behavioral/verdict snapshots ($0.02/call), cross-venue perp funding/OI/arb snapshots across Binance, Hyperliquid, Orderly & Lighter ($0.02/call), latest closed-candle technical pattern signals ($0.02/event), inline-rule historical backtests ($0.02/day), and shared TP/SL parameter grid optimization ($0.20/day). Permissionless multi-network x402 v2 payments (Base, Solana, BNB Smart Chain, Arbitrum, Polygon, Avalanche, Robinhood Chain) with no account required.",
   "transport": {
     "type": "streamable-http",
     "url": "https://analyzer.finance/api/v1/agent-sales/mcp"
@@ -41,6 +41,8 @@
   "agentCard": "https://analyzer.finance/.well-known/agent-card.json",
   "x402Endpoints": [
     "https://analyzer.finance/api/v1/agent-sales/x402/signal",
+    "https://analyzer.finance/api/v1/agent-sales/x402/snapshot",
+    "https://analyzer.finance/api/v1/agent-sales/x402/derivatives",
     "https://analyzer.finance/api/v1/agent-sales/x402/backtest",
     "https://analyzer.finance/api/v1/agent-sales/x402/optimization"
   ],
@@ -51,6 +53,8 @@
     "validate_input",
     "validate_strategy",
     "buy_signal",
+    "buy_snapshot",
+    "buy_derivatives",
     "buy_backtest",
     "buy_optimization",
     "create_quote",

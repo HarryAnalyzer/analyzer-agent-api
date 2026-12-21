@@ -2,8 +2,10 @@
   "version": 1,
   "resources": [
     "https://analyzer.finance/api/v1/agent-sales/x402/signal",
+    "https://analyzer.finance/api/v1/agent-sales/x402/snapshot",
+    "https://analyzer.finance/api/v1/agent-sales/x402/derivatives",
     "https://analyzer.finance/api/v1/agent-sales/x402/backtest",
     "https://analyzer.finance/api/v1/agent-sales/x402/optimization"
   ],
-  "instructions": "Permissionless multi-network x402 v2 (Base, Solana, BNB Smart Chain, Arbitrum, Polygon, Avalanche, Robinhood Chain) market intelligence API. Free discovery: GET /api/v1/agent-sales/catalog, GET /api/v1/agent-sales/samples, POST /api/v1/agent-sales/strategy-preflight, GET /api/v1/agent-sales/openapi.json. Signals ($0.02/event, GET or POST) evaluate strictly on the latest closed Binance USDT-M futures candle; backtests ($0.02/day, POST) and shared TP/SL optimizations ($0.20/day, POST) accept inline strategy_plan JSON with no account or API key."
+  "instructions": "Permissionless multi-network x402 v2 (Base, Solana, BNB Smart Chain, Arbitrum, Polygon, Avalanche, Robinhood Chain) market intelligence API. Free discovery: GET /api/v1/agent-sales/catalog, GET /api/v1/agent-sales/samples, POST /api/v1/agent-sales/strategy-preflight, GET /api/v1/agent-sales/openapi.json. Signals ($0.02/event, GET or POST) evaluate strictly on the latest closed Binance USDT-M futures candle; market snapshots ($0.02/call, GET or POST) return deterministic TA/behavioral/MTF/verdict data for any symbol; derivatives snapshots ($0.02/call, GET or POST) return cross-venue perp funding, OI, basis & funding-arb across Binance, Hyperliquid, Orderly & Lighter; backtests ($0.02/day, POST) and shared TP/SL optimizations ($0.20/day, POST) accept inline strategy_plan JSON with no account or API key."
 }
