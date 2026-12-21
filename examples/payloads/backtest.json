@@ -31,7 +31,8 @@
         "slippage_bps": 0.0,
         "slippage_mode": "FIXED",
         "cooldown_candle": false,
-        "drilldown_candles": false
+        "drilldown_candles": false,
+        "same_candle_tpsl_priority": "STOP_LOSS_FIRST"
       },
       "params": {
         "execution.tpsl_source": "fixed_form",

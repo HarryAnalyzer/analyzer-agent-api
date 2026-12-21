@@ -156,6 +156,8 @@ The same `AND`/`OR`/`()`/`NOT` boolean pattern syntax (or nested AST `combinator
 - **Signals** return `200 OK` immediately with `PAYMENT-RESPONSE`, `order_token`, and the verified closed-candle event.
 - **Backtests & Optimizations** return `202 Accepted` with `order_id`, `order_token`, `status_url`, `result_url`, and live `progress`:
 
+  On both backtest and standalone optimization requests (when `backtest_order_id` is omitted), `exec_profile.drilldown_candles` defaults to `false` (set `true` to resolve entry-candle exits and same-candle TP/SL collisions with finalized 1m candles) and `exec_profile.same_candle_tpsl_priority` accepts `"STOP_LOSS_FIRST"` (default) or `"TAKE_PROFIT_FIRST"` for same-candle and same-minute TP/SL collisions.
+
 ```json
 {
   "order_id": "...",

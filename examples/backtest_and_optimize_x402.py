@@ -99,6 +99,7 @@ def main():
             "slippage_mode": "FIXED",
             "cooldown_candle": False,
             "drilldown_candles": False,
+            "same_candle_tpsl_priority": "STOP_LOSS_FIRST",
         },
         "params": {"execution.tpsl_source": "fixed_form", "risk_plan.leverage": 5.0},
     }

@@ -45,7 +45,11 @@ class BuySignalInput(BaseModel):
 
 class BuyBacktestInput(BaseModel):
     backtest_input: dict[str, Any] = Field(
-        description="Backtest payload containing 'run' with inline strategy_plan and drilldown_candles=false."
+        description=(
+            "Backtest payload containing 'run' with inline strategy_plan, optional "
+            "exec_profile.drilldown_candles (default false), and exec_profile.same_candle_tpsl_priority "
+            "('STOP_LOSS_FIRST' default or 'TAKE_PROFIT_FIRST')."
+        )
     )
     wait: bool = Field(default=True, description="Poll until DELIVERED and return verified metrics.")
 
@@ -53,7 +57,9 @@ class BuyBacktestInput(BaseModel):
 class BuyOptimizationInput(BaseModel):
     optimization_input: dict[str, Any] = Field(
         description=(
-            "Optimization payload containing 'run', 'objective', 'constraints', and 'param_ranges' "
+            "Optimization payload containing 'run' (with optional exec_profile.drilldown_candles default false "
+            "and exec_profile.same_candle_tpsl_priority 'STOP_LOSS_FIRST' default or 'TAKE_PROFIT_FIRST' for "
+            "standalone requests), 'objective', 'constraints', and 'param_ranges' "
             "(2 to 250 shared long/short combinations at flat $0.20/day)."
         )
     )

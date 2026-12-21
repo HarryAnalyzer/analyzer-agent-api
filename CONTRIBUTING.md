@@ -21,7 +21,7 @@ The hosted pattern engine, candle storage, and compute workers run on `analyzer.
    - Do **not** include `max_age_seconds` on signal endpoints (strictly latest finalized closed candle only).
    - Keep unquoted boolean operators uppercase (`AND`, `OR`, `NOT`).
    - Keep optimization TP/SL parameters symmetric/shared (no separate long/short overrides).
-   - Default `exec_profile.drilldown_candles` to `false`.
+   - Default `exec_profile.drilldown_candles` to `false` (opt-in `true` for finalized 1m resolution) and `exec_profile.same_candle_tpsl_priority` to `"STOP_LOSS_FIRST"` (`"TAKE_PROFIT_FIRST"` optional).
 4. **Honest messaging:** Never claim guaranteed profits, win rates, or trade-execution capability. Analyzer Finance Agent API is strictly read-only, deterministic market intelligence.
 5. **Small, focused pull requests:** Include a clear summary and link to any relevant issue or chain specification.
 
