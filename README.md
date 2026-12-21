@@ -13,9 +13,11 @@
 
 Permissionless **multi-network stablecoin (`x402 v2` across Base, Solana, BNB Smart Chain, Arbitrum, Polygon, Avalanche, and Robinhood Chain)**, **Streamable HTTP MCP**, and **A2A (`v1.0` & `v0.3`)** market intelligence API for autonomous AI agents:
 
+- **Market Technical, Behavioral & Verdict Snapshot** — `$0.02` per call (instant `200 OK`, 100% PostgreSQL TA/MTF/regime/verdict snapshot, never `409` on quiet candles)
+- **Cross-Venue Perp Funding, OI & Arbitrage Snapshot** — `$0.02` per call (instant `200 OK`, Binance USDT-M, Hyperliquid, Orderly & Lighter — single-symbol or `top_arb` scanner)
 - **Closed-Candle Technical Signals** — `$0.02` per event (instant `200 OK` in ~2 seconds)
-- **Deterministic Historical Backtests** — `$0.02` per day (1 day to 2 calendar years, declarative inline `strategy_plan`)
-- **Shared TP/SL Parameter Grid Optimization** — `$0.20` per day (2 to 250 combinations, no per-trial fee)
+- **Deterministic Historical Backtests** — `$0.02` per day (`$0.60`/30d, `$7.30`/365d; 4-field shorthand or full inline `strategy_plan`)
+- **Shared TP/SL Parameter Grid Optimization** — `$0.20` per day (`$6.00`/30d, `$73.00`/365d; 2 to 250 combos, zero per-trial fee; defaults to 25-combo symmetric TP/SL grid)
 
 **No account, no API key, no manual spending mandate, and no custom x402 adapter required.** Standard `x402 v2` clients (`@x402/fetch`, `@x402/evm`, `@x402/svm`, `x402-axios`, `x402-python`, PayAI, Ultravioleta DAO, Coinbase Bazaar) work out of the box across all 7 mainnet chains with facilitator-sponsored gas.
 
@@ -62,11 +64,27 @@ All prices are denominated in USD stablecoins (`USDC`, `USDT`, `USD1`, `USDG`, s
 - **BSC `USDT` / `USDC` (Permit2):** Require a one-time on-chain `approve(0x000000000022D473030F116dDEE9F6B43aC78BA3, max)` on BSC; every subsequent x402 purchase is gasless via `x402ExactPermit2Proxy` (`0x402085c248EeA27D92E8b30b2C58ed07f9E20001`) using `Witness(address to,uint256 validAfter)` and 18-decimal atomic amounts.
 - **Solana custom builders:** Use `SetComputeUnitLimit` of `20_000` CUs (higher limits such as `200_000` are rejected by the facilitator), `SetComputeUnitPrice` of `1` microlamport, followed by SPL `TransferChecked` (6 decimals) with `extra.feePayer` as transaction fee payer.
 
-| Product | Unit Price | 30 Days | 90 Days | Delivery |
-|---|---:|---:|---:|---|
-| Technical Pattern Signal | `$0.02 / event` | — | — | Instant `200 OK` (~2s) |
-| Historical Backtest | `$0.02 / day` | `$0.60` | `$1.80` | Async (`202` + live `progress`) |
-| Shared-TP/SL Optimization | `$0.20 / day` | `$6.00` | `$18.00` | Async grid (2–250 combos, no per-trial fee) |
+| Product | Unit Price | 30 Days | 90 Days | 1 Year (365d) | Delivery |
+|---|---:|---:|---:|---:|---|
+| Market Snapshot | `$0.02 / call` | — | — | — | Instant `200 OK` (TA + behavioral + verdict) |
+| Derivatives & Funding Arb | `$0.02 / call` | — | — | — | Instant `200 OK` (Binance, Hyperliquid, Orderly, Lighter) |
+| Technical Pattern Signal | `$0.02 / event` | — | — | — | Instant `200 OK` (~2s) |
+| Historical Backtest | `$0.02 / day` | `$0.60` | `$1.80` | `$7.30` | Async (`202` + live `progress`) |
+| Shared-TP/SL Optimization | `$0.20 / day` | `$6.00` | `$18.00` | `$73.00` | Async grid (2–250 combos, no per-trial fee) |
+
+**4-field shorthand for backtest & optimization** (no nested AST required — full `run: {...}` still supported):
+
+```json
+{
+  "symbol": "BTC/USDT",
+  "timeframe": "1h",
+  "pattern_expression": "RSI Oversold",
+  "days": 365
+}
+```
+
+- `POST /api/v1/agent-sales/x402/backtest` -> `$7.30 USDC` for 1 full year (defaults: `LONG`, `SL 1.5%`, `TP 3.0%`, `5x` leverage, `$10,000` capital)
+- `POST /api/v1/agent-sales/x402/optimization` -> `$73.00 USDC` for 1 full year (defaults to 25-combo symmetric grid: `SL [1.0, 1.5, 2.0, 2.5, 3.0]` × `TP [2.0, 3.0, 4.0, 6.0, 8.0]`, `SHARPE` objective)
 
 - Pre-payment checks (signal freshness, inline strategy rules, finalized Binance USDT-M futures candle coverage) run **before** returning `402 Payment Required` so invalid requests fail with `409`/`422` at zero cost.
 - Once stablecoin payment settles on-chain, all sales are final (`final_sale: true`).
