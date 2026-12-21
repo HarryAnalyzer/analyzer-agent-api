@@ -2,9 +2,11 @@
 
 Zero-dependency **Python client** and **MCP stdio bridge** for the [Analyzer Finance Agent API](https://analyzer.finance/agents/).
 
+- **Market Technical & Verdict Snapshot** — `$0.02 / call` (instant `200 OK`, 100% PostgreSQL TA/MTF/regime/verdict snapshot, never `409` on quiet candles)
+- **Cross-Venue Derivatives & Funding Arb** — `$0.02 / call` (instant `200 OK`, Binance USDT-M, Hyperliquid, Orderly & Lighter — single-symbol or `top_arb` scanner)
 - **Closed-Candle Technical Signals** — `$0.02 / event` (instant `200 OK`, 5 lookup modes + boolean `AND`/`OR`/`()`/`NOT` expressions, `5m..1w`)
-- **Historical Strategy Backtests** — `$0.02 / day` (inline declarative `strategy_plan`, 1 day to 2 years)
-- **Shared TP/SL Grid Optimization** — `$0.20 / day` (2 to 250 combinations, no per-trial fee)
+- **Historical Strategy Backtests** — `$0.02 / day` (`$0.60`/30d, `$7.30`/1y; 4-field shorthand or full inline `strategy_plan`, 1 day to 2 years)
+- **Shared TP/SL Grid Optimization** — `$0.20 / day` (`$6.00`/30d, `$73.00`/1y; 2 to 250 combinations, no per-trial fee)
 - **7 Mainnet Chains (9 Stablecoin Rails):** Base (`USDC`), Solana (`SPL USDC`), BNB Smart Chain (`USDT`, `USDC`, `USD1`), Arbitrum One (`USDC`), Polygon (`Native USDC`), Avalanche C-Chain (`USDC`), and Robinhood Chain (`USDG`).
 
 No account, no API key, and no manual approval required.
@@ -30,8 +32,14 @@ client = AnalyzerAgentClient()
 catalog = client.catalog()
 print("Live signals:", len(catalog["inventory"]), "Prices:", catalog["prices"])
 
-# Paid 1-step x402 signal purchase ($0.02 USDC on Base, or set network="eip155:42161" / "eip155:4663" / etc.)
+# Paid 1-step x402 purchases ($0.02 USDC on Base, or set network="eip155:42161" / "eip155:4663" / etc.)
 paid_client = AnalyzerAgentClient(evm_private_key="0x...", network="eip155:8453")
+snap = paid_client.buy_snapshot(symbol="BTC/USDT", timeframe="1h")
+print(snap["snapshot"]["verdict"])
+
+arb = paid_client.buy_derivatives(symbol="BTC/USDT")
+print(arb["derivatives"]["arbitrage"])
+
 order = paid_client.buy_signal(timeframe="15m", symbol="BTC/USDT")
 print(order["signal"])
 ```
@@ -39,7 +47,7 @@ print(order["signal"])
 ## CLI & MCP Stdio Bridge
 
 ```bash
-# Inspect live catalog, free samples, or 17 MCP tools
+# Inspect live catalog, free samples, or 19 MCP tools
 analyzer-agent-api catalog
 analyzer-agent-api samples
 analyzer-agent-api tools
@@ -51,7 +59,7 @@ analyzer-agent-api mcp-stdio
 ## Links
 
 - **Docs & Interactive Workbench:** https://analyzer.finance/agents/
-- **OpenAPI 3.1 (`x-payment-info`):** https://analyzer.finance/openapi.json
+- **OpenAPI 3.1 (`x-payment-info`):** https://analyzer.finance/api/v1/agent-sales/openapi.json
 - **A2A Agent Card:** https://analyzer.finance/.well-known/agent-card.json
 - **GitHub Repository:** https://github.com/HarryAnalyzer/analyzer-agent-api
 

@@ -3,7 +3,7 @@ import readline from "node:readline";
 
 const DEFAULT_MCP_URL = "https://analyzer.finance/api/v1/agent-sales/mcp";
 const DEFAULT_PROTOCOL_VERSION = "2025-06-18";
-const VERSION = "1.1.2";
+const VERSION = "1.2.0";
 
 function parseArgs(argv) {
   let url = process.env.ANALYZER_MCP_URL || DEFAULT_MCP_URL;

@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "analyzer-agent-api"
-version = "1.1.2"
-description = "Zero-dependency Python client & MCP stdio bridge for Analyzer Finance Agent API (crypto signals, backtests & optimization over x402 v2 across 7 chains)."
+version = "1.2.0"
+description = "Zero-dependency Python client & MCP stdio bridge for Analyzer Finance Agent API (TA snapshots, perp funding arb, signals, backtests & TP/SL optimization over x402 v2 across 7 chains)."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"

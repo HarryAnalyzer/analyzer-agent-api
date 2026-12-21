@@ -1,7 +1,7 @@
 {
   "name": "analyzer-agent-mcp",
-  "version": "1.1.2",
-  "description": "Zero-dependency MCP stdio bridge & client for Analyzer Finance Agent API (crypto signals, backtests & optimization over x402 v2 across 7 chains).",
+  "version": "1.2.0",
+  "description": "Zero-dependency MCP stdio bridge & client for Analyzer Finance Agent API (19 tools: TA snapshots, perp funding arb, signals, backtests & TP/SL optimization over x402 v2 across 7 chains).",
   "license": "MIT",
   "type": "module",
   "bin": {

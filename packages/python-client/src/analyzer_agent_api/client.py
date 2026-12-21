@@ -227,7 +227,7 @@ class AnalyzerAgentClient:
     ) -> tuple[int, dict[str, str], Any]:
         req_headers = {
             "Accept": "application/json",
-            "User-Agent": "analyzer-agent-api/1.1.2",
+            "User-Agent": "analyzer-agent-api/1.2.0",
         }
         if self.api_key:
             req_headers["X-API-Key"] = self.api_key
@@ -329,6 +329,62 @@ class AnalyzerAgentClient:
         if st2 not in (200, 202):
             raise AnalyzerApiError(st2, data2, hdrs2)
         return data2
+
+    def buy_snapshot(
+        self,
+        *,
+        symbol: str,
+        timeframe: str = "1h",
+        market: str = "binance_futures",
+        payment_signature: str | None = None,
+        evm_private_key: str | None = None,
+        network: str | None = None,
+        asset: str | None = None,
+    ) -> dict[str, Any]:
+        payload: dict[str, Any] = {
+            "product": "snapshot",
+            "market": market,
+            "symbol": symbol,
+            "timeframe": timeframe,
+        }
+        return self._pay_x402_post(
+            "/x402/snapshot",
+            payload,
+            payment_signature=payment_signature,
+            evm_private_key=evm_private_key,
+            network=network,
+            asset=asset,
+        )
+
+    def buy_derivatives(
+        self,
+        *,
+        symbol: str | None = None,
+        mode: str | None = None,
+        limit: int = 20,
+        market: str = "cross_venue_perps",
+        payment_signature: str | None = None,
+        evm_private_key: str | None = None,
+        network: str | None = None,
+        asset: str | None = None,
+    ) -> dict[str, Any]:
+        payload: dict[str, Any] = {
+            "product": "derivatives",
+            "market": market,
+            "limit": limit,
+        }
+        if symbol is not None:
+            payload["symbol"] = symbol
+        if mode is not None:
+            payload["mode"] = mode
+        return self._pay_x402_post(
+            "/x402/derivatives",
+            payload,
+            payment_signature=payment_signature,
+            evm_private_key=evm_private_key,
+            network=network,
+            asset=asset,
+        )
 
     def buy_signal(
         self,
