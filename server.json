@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.HarryAnalyzer/analyzer-agent-api",
   "title": "Analyzer Finance Agent API",
-  "description": "Crypto TA snapshots, cross-venue perp funding arb, signals, backtests & TP/SL optimization over x402 v2 (19 MCP tools, 7 chains, no signup).",
+  "description": "Crypto TA snapshots, perp funding arb, signals, backtests & TP/SL opt over x402 v2 (7 chains).",
   "version": "1.2.0",
   "websiteUrl": "https://analyzer.finance/agents/",
   "icons": [
