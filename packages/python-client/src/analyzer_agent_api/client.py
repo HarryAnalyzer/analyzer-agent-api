@@ -200,6 +200,7 @@ class AnalyzerAgentClient:
         *,
         base_url: str = DEFAULT_BASE_URL,
         api_key: str | None = None,
+        credit_token: str | None = None,
         evm_private_key: str | None = None,
         network: str = DEFAULT_NETWORK,
         asset: str = "",
@@ -208,6 +209,10 @@ class AnalyzerAgentClient:
     ):
         self.base_url = base_url.rstrip("/")
         self.api_key = api_key if api_key is not None else os.getenv("ANALYZER_API_KEY", "").strip()
+        # Prepaid credit token (act_...). When set, paid calls are charged to the balance: no wallet needed.
+        self.credit_token = (
+            credit_token if credit_token is not None else os.getenv("ANALYZER_CREDIT_TOKEN", "").strip()
+        )
         self.evm_private_key = (
             evm_private_key
             if evm_private_key is not None
@@ -227,10 +232,12 @@ class AnalyzerAgentClient:
     ) -> tuple[int, dict[str, str], Any]:
         req_headers = {
             "Accept": "application/json",
-            "User-Agent": "analyzer-agent-api/1.2.0",
+            "User-Agent": "analyzer-agent-api/1.3.0",
         }
         if self.api_key:
             req_headers["X-API-Key"] = self.api_key
+        if self.credit_token:
+            req_headers["X-Credit-Token"] = self.credit_token
         if body is not None:
             req_headers["Content-Type"] = "application/json"
         if headers:
@@ -274,6 +281,13 @@ class AnalyzerAgentClient:
             raise AnalyzerApiError(st, data, hdrs)
         return data
 
+    def credit_balance(self) -> dict[str, Any]:
+        """Balance and expiry of the prepaid credit account that credit_token names (free)."""
+        st, hdrs, data = self.request_json("GET", "/credits/balance")
+        if st != 200:
+            raise AnalyzerApiError(st, data, hdrs)
+        return data
+
     def preflight(self, product_input: dict[str, Any]) -> dict[str, Any]:
         st, hdrs, data = self.request_json("POST", "/preflight", {"product_input": product_input})
         if st != 200:
@@ -307,6 +321,8 @@ class AnalyzerAgentClient:
             return data
 
         st, hdrs, data = self.request_json("POST", path, body, headers)
+        if st in (200, 202) and self.credit_token:
+            return data  # Paid from the prepaid credit balance.
         if st != 402:
             raise AnalyzerApiError(st, data, hdrs)
 

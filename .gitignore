@@ -7,4 +7,5 @@ node_modules/
 dist/
 build/
 *.egg-info/
+analyzer_credit_token.txt
 .DS_Store

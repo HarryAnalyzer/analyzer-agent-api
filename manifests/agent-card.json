@@ -1,6 +1,6 @@
 {
   "name": "Analyzer Finance Agent API",
-  "description": "Permissionless multi-network x402 v2 (Base, Solana, BNB Smart Chain, Arbitrum, Polygon, Avalanche, and Robinhood Chain), MCP (v1.3.0, 21 tools), and A2A trading intelligence service: closed-candle signals ($0.02/event), market TA/verdict snapshots ($0.02/call), 9-venue perp funding/carry/arb ($0.02/call), EVM/Solana token security & DEX liquidity audits ($0.02/call), Polymarket & Kalshi prediction-market arbitrage ($0.02/call), historical backtests ($0.02/day), and shared TP/SL grid optimization ($0.20/day). No account or API key required.",
+  "description": "Permissionless multi-network x402 v2 (Base, Solana, BNB Smart Chain, Arbitrum, Polygon, Avalanche, and Robinhood Chain), MCP (v1.3.0, 21 tools), and A2A trading intelligence service: closed-candle signals ($0.02/event), market TA/verdict snapshots ($0.05/call), 9-venue perp funding/carry/arb ($0.05/call), EVM/Solana token security & DEX liquidity audits ($0.02/call), Polymarket & Kalshi prediction-market arbitrage ($0.05/call), historical backtests ($0.02/day), and shared TP/SL grid optimization ($0.20/day). Prepaid credit packs ($5, $25, $100) pay any call with an X-Credit-Token header. No account or API key required.",
   "version": "2.0.0",
   "protocolVersion": "0.3.0",
   "url": "https://analyzer.finance/api/v1/agent-sales/a2a",
@@ -160,7 +160,7 @@
     {
       "id": "market-technical-verdict-snapshot",
       "name": "Market Technical, Behavioral & Verdict Snapshot",
-      "description": "1-call deterministic market snapshot ($0.02/call via x402 v2) over finalized Binance USDT-M futures candles: OHLCV, RSI(14), EMA 20/50/200, MACD, ATR, Bollinger Bands, VWAP-20, swing S/R, market psychology/liquidity zones, MTF alignment, latest closed-candle patterns, and risk verdict.",
+      "description": "1-call deterministic market snapshot ($0.05/call via x402 v2) over finalized Binance USDT-M futures candles: OHLCV, RSI(14), EMA 20/50/200, MACD, ATR, Bollinger Bands, VWAP-20, swing S/R, market psychology/liquidity zones, MTF alignment, latest closed-candle patterns, and risk verdict.",
       "tags": [
         "crypto",
         "snapshot",
@@ -182,7 +182,7 @@
     {
       "id": "cross-venue-perp-derivatives",
       "name": "9-Venue Perp Funding, OI, Spot-Perp Carry & Arbitrage Snapshot",
-      "description": "1-call perpetual futures derivatives snapshot ($0.02/call via x402 v2) across Binance USDT-M, Bybit, OKX, Bitget, Hyperliquid, dYdX, Drift, Orderly, and Lighter: mark/index price, basis bps, funding rates, annualized funding, open interest, 24h volume, spot-perp carry break-even, and funding-rate arbitrage spreads (single-symbol or top_arb scanner).",
+      "description": "1-call perpetual futures derivatives snapshot ($0.05/call via x402 v2) across Binance USDT-M, Bybit, OKX, Bitget, Hyperliquid, dYdX, Drift, Orderly, and Lighter: mark/index price, basis bps, funding rates, annualized funding, open interest, 24h volume, spot-perp carry break-even, and funding-rate arbitrage spreads (single-symbol or top_arb scanner).",
       "tags": [
         "crypto",
         "derivatives",
@@ -229,7 +229,7 @@
     {
       "id": "prediction-market-arbitrage",
       "name": "Prediction-Market Arbitrage & Mover Scanner",
-      "description": "1-call read-only Polymarket & Kalshi prediction-market scanner ($0.02/call via x402 v2): detects single-venue YES+NO mispricings, cross-venue Polymarket vs Kalshi spreads (with UMA vs CFTC settlement note), market search, and 24h movers. Supports top_arb (zero required fields), search, and movers modes.",
+      "description": "1-call read-only Polymarket & Kalshi prediction-market scanner ($0.05/call via x402 v2): detects single-venue YES+NO mispricings, cross-venue Polymarket vs Kalshi spreads (with UMA vs CFTC settlement note), market search, and 24h movers. Supports top_arb (zero required fields), search, and movers modes.",
       "tags": [
         "prediction-markets",
         "polymarket",

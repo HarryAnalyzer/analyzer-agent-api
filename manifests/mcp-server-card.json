@@ -3,7 +3,7 @@
   "title": "Analyzer Finance Agent API",
   "version": "1.3.0",
   "iconUrl": "https://analyzer.finance/landing-logo.png",
-  "description": "1-call crypto/commodities TA/behavioral/verdict snapshots ($0.02/call), 9-venue perp funding/OI/spot-perp carry/arb snapshots ($0.02/call), pre-trade EVM/Solana token security & DEX liquidity audits ($0.02/call), Polymarket & Kalshi prediction-market arbitrage & mover scans ($0.02/call), closed-candle signals ($0.02/event), inline-rule backtests ($0.02/day), and shared TP/SL optimization ($0.20/day) over multi-network x402 v2 (7 chains).",
+  "description": "1-call crypto/commodities TA/behavioral/verdict snapshots ($0.05/call), 9-venue perp funding/OI/spot-perp carry/arb snapshots ($0.05/call), pre-trade EVM/Solana token security & DEX liquidity audits ($0.02/call), Polymarket & Kalshi prediction-market arbitrage & mover scans ($0.05/call), closed-candle signals ($0.02/event), inline-rule backtests ($0.02/day), and shared TP/SL optimization ($0.20/day) over multi-network x402 v2 (7 chains).",
   "protocolVersion": "2025-06-18",
   "supportedProtocolVersions": [
     "2025-11-25",

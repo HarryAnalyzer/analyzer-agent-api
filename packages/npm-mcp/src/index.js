@@ -4,6 +4,7 @@ export class AnalyzerAgentClient {
   constructor(options = {}) {
     this.baseUrl = (options.baseUrl || DEFAULT_BASE_URL).replace(/\/+$/, "");
     this.apiKey = options.apiKey || process.env.ANALYZER_API_KEY || "";
+    this.creditToken = options.creditToken || process.env.ANALYZER_CREDIT_TOKEN || "";
     this.mcpProtocolVersion = options.mcpProtocolVersion || "2025-06-18";
   }
 
@@ -13,6 +14,7 @@ export class AnalyzerAgentClient {
       ...extra,
     };
     if (this.apiKey) headers["X-API-Key"] = this.apiKey;
+    if (this.creditToken) headers["X-Credit-Token"] = this.creditToken;
     return headers;
   }
 
@@ -57,6 +59,12 @@ export class AnalyzerAgentClient {
   async getSample(sampleId) {
     const { status, data } = await this._request("GET", `/samples/${encodeURIComponent(sampleId)}`);
     if (status !== 200) throw new Error(`Sample ${sampleId} failed (${status})`);
+    return data;
+  }
+
+  async creditBalance() {
+    const { status, data } = await this._request("GET", "/credits/balance");
+    if (status !== 200) throw new Error(`Credit balance failed (${status})`);
     return data;
   }
 

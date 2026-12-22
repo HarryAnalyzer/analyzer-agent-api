@@ -18,6 +18,7 @@ def _run_mcp_stdio(mcp_url: str) -> int:
     session_id: str | None = None
     api_key = os.getenv("ANALYZER_API_KEY", "").strip()
     order_token = os.getenv("ANALYZER_ORDER_TOKEN", "").strip()
+    credit_token = os.getenv("ANALYZER_CREDIT_TOKEN", "").strip()
 
     for raw_line in sys.stdin:
         line = raw_line.strip()
@@ -43,6 +44,8 @@ def _run_mcp_stdio(mcp_url: str) -> int:
             headers["X-API-Key"] = api_key
         if order_token:
             headers["X-Order-Token"] = order_token
+        if credit_token:
+            headers["X-Credit-Token"] = credit_token
 
         req = urllib.request.Request(
             mcp_url,
@@ -97,7 +100,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("catalog", help="Fetch live closed-candle signals and product pricing (free)")
     sub.add_parser("samples", help="List free verified historical samples")
     sub.add_parser("terms", help="Fetch commercial terms and supported chains")
-    sub.add_parser("tools", help="List all 19 remote MCP tools")
+    sub.add_parser("tools", help="List all 21 remote MCP tools")
     mcp_p = sub.add_parser("mcp-stdio", help="Run zero-dependency stdio-to-Streamable-HTTP MCP bridge")
     mcp_p.add_argument("--url", default=None, help="Override remote MCP URL")
 

@@ -3,7 +3,7 @@ import readline from "node:readline";
 
 const DEFAULT_MCP_URL = "https://analyzer.finance/api/v1/agent-sales/mcp";
 const DEFAULT_PROTOCOL_VERSION = "2025-06-18";
-const VERSION = "1.2.0";
+const VERSION = "1.3.0";
 
 function parseArgs(argv) {
   let url = process.env.ANALYZER_MCP_URL || DEFAULT_MCP_URL;
@@ -23,6 +23,7 @@ function parseArgs(argv) {
           "  ANALYZER_MCP_URL        Override remote MCP endpoint (default: https://analyzer.finance/api/v1/agent-sales/mcp)",
           "  ANALYZER_API_KEY        Optional X-API-Key header for registered saved strategies",
           "  ANALYZER_ORDER_TOKEN    Optional default X-Order-Token header",
+          "  ANALYZER_CREDIT_TOKEN   Optional prepaid credit token (X-Credit-Token): paid tools are charged to the balance, no wallet needed",
           "",
           "Docs: https://analyzer.finance/agents/",
         ].join("\n") + "\n"
@@ -60,6 +61,7 @@ async function forwardMessage(msg) {
   if (sessionId) headers["Mcp-Session-Id"] = sessionId;
   if (process.env.ANALYZER_API_KEY) headers["X-API-Key"] = process.env.ANALYZER_API_KEY;
   if (process.env.ANALYZER_ORDER_TOKEN) headers["X-Order-Token"] = process.env.ANALYZER_ORDER_TOKEN;
+  if (process.env.ANALYZER_CREDIT_TOKEN) headers["X-Credit-Token"] = process.env.ANALYZER_CREDIT_TOKEN;
 
   try {
     const res = await fetch(MCP_URL, {

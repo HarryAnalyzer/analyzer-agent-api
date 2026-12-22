@@ -13,13 +13,14 @@
 
 Permissionless **multi-network stablecoin (`x402 v2` across Base, Solana, BNB Smart Chain, Arbitrum, Polygon, Avalanche, and Robinhood Chain)**, **Streamable HTTP MCP**, and **A2A (`v1.0` & `v0.3`)** market intelligence API for autonomous AI agents:
 
-- **Market Technical, Behavioral & Verdict Snapshot** — `$0.02` per call (instant `200 OK`, 100% PostgreSQL TA/MTF/regime/verdict snapshot, never `409` on quiet candles)
-- **Cross-Venue Perp Funding, OI & Arbitrage Snapshot** — `$0.02` per call (instant `200 OK`, 9 venues: Binance USDT-M, Bybit, OKX, Bitget, Hyperliquid, dYdX, Drift, Orderly & Lighter — single-symbol or `top_arb` scanner)
+- **Market Technical, Behavioral & Verdict Snapshot** — `$0.05` per call (instant `200 OK`, 100% PostgreSQL TA/MTF/regime/verdict snapshot, never `409` on quiet candles)
+- **Cross-Venue Perp Funding, OI & Arbitrage Snapshot** — `$0.05` per call (instant `200 OK`, 9 venues: Binance USDT-M, Bybit, OKX, Bitget, Hyperliquid, dYdX, Drift, Orderly & Lighter — single-symbol or `top_arb` scanner)
 - **Pre-Trade Token Security & DEX Liquidity Audit** — `$0.02` per call (EVM & Solana; `PASS` / `CAUTION` / `BLOCK` decision with honeypot, impersonator, liquidity and volume checks; read-only)
-- **Polymarket & Kalshi Scanner** — `$0.02` per call (`top_arb` pricing gaps, `search`, and 24h `movers`)
+- **Polymarket & Kalshi Scanner** — `$0.05` per call (`top_arb` pricing gaps, `search`, and 24h `movers`)
 - **Closed-Candle Technical Signals** — `$0.02` per event (instant `200 OK` in ~2 seconds)
 - **Deterministic Historical Backtests** — `$0.02` per day (`$0.60`/30d, `$7.30`/365d; 4-field shorthand or full inline `strategy_plan`)
 - **Shared TP/SL Parameter Grid Optimization** — `$0.20` per day (`$6.00`/30d, `$73.00`/365d; 2 to 250 combos, zero per-trial fee; defaults to 25-combo symmetric TP/SL grid)
+- **Prepaid Credit Packs** — pay `$5`, `$25` or `$100` once, get `$5.50`, `$30` or `$130` of credit, then pay any call above with an `X-Credit-Token` header and no new on-chain payment
 
 **No account, no API key, no manual spending mandate, and no custom x402 adapter required.** Standard `x402 v2` clients (`@x402/fetch`, `@x402/evm`, `@x402/svm`, `x402-axios`, `x402-python`, PayAI, Ultravioleta DAO, Coinbase Bazaar) work out of the box across all 7 mainnet chains with facilitator-sponsored gas.
 
@@ -68,10 +69,10 @@ All prices are denominated in USD stablecoins (`USDC`, `USDT`, `USD1`, `USDG`, s
 
 | Product | Unit Price | 30 Days | 90 Days | 1 Year (365d) | Delivery |
 |---|---:|---:|---:|---:|---|
-| Market Snapshot | `$0.02 / call` | — | — | — | Instant `200 OK` (TA + behavioral + verdict) |
-| Derivatives & Funding Arb | `$0.02 / call` | — | — | — | Instant `200 OK` (9 venues) |
+| Market Snapshot | `$0.05 / call` | — | — | — | Instant `200 OK` (TA + behavioral + verdict) |
+| Derivatives & Funding Arb | `$0.05 / call` | — | — | — | Instant `200 OK` (9 venues) |
 | Token Security Audit | `$0.02 / call` | — | — | — | Instant `200 OK` (EVM & Solana) |
-| Prediction-Market Scanner | `$0.02 / call` | — | — | — | Instant `200 OK` (Polymarket & Kalshi) |
+| Prediction-Market Scanner | `$0.05 / call` | — | — | — | Instant `200 OK` (Polymarket & Kalshi) |
 | Technical Pattern Signal | `$0.02 / event` | — | — | — | Instant `200 OK` (~2s) |
 | Historical Backtest | `$0.02 / day` | `$0.60` | `$1.80` | `$7.30` | Async (`202` + live `progress`) |
 | Shared-TP/SL Optimization | `$0.20 / day` | `$6.00` | `$18.00` | `$73.00` | Async grid (2–250 combos, no per-trial fee) |
@@ -93,6 +94,30 @@ All prices are denominated in USD stablecoins (`USDC`, `USDT`, `USD1`, `USDG`, s
 - Pre-payment checks (signal freshness, inline strategy rules, finalized Binance USDT-M futures candle coverage) run **before** returning `402 Payment Required` so invalid requests fail with `409`/`422` at zero cost.
 - Once stablecoin payment settles on-chain, all sales are final (`final_sale: true`).
 
+### Prepaid Credit (Pay Once, Call Many Times)
+
+A pack removes the payment step from every later call. It suits agents that call often and MCP hosts that cannot sign an x402 payment.
+
+| Pack | You Pay | Bonus | Credit You Get |
+|---|---:|---:|---:|
+| Starter | `$5` | 10% | `$5.50` |
+| Builder | `$25` | 20% | `$30.00` |
+| Team | `$100` | 30% | `$130.00` |
+
+```bash
+# 1. Buy a pack with one standard x402 payment (402 first, then repeat with PAYMENT-SIGNATURE)
+curl -i "https://analyzer.finance/api/v1/agent-sales/x402/credits?pack_usd=25"
+# 200 OK -> {"credit_token":"act_...","credits":{"credited_usd":"30.00","balance_usd":"30.00"}}
+
+# 2. Pay any call from the balance: no signature, no chain transaction
+curl -H "X-Credit-Token: act_..." "https://analyzer.finance/api/v1/agent-sales/x402/snapshot?symbol=BTC/USDT"
+curl -H "X-Credit-Token: act_..." "https://analyzer.finance/api/v1/agent-sales/credits/balance"
+```
+
+- The token is a secret and is shown once. To make the purchase safe to retry, create your own token (`act_` plus 32 or more URL-safe characters) and send it as `X-Credit-Token` with the purchase. Send an existing token with a new purchase to add credit to the same balance.
+- `Authorization: Bearer act_...` works the same way. For the `analyzer-agent-mcp` bridge (`1.3.0` or later), set `ANALYZER_CREDIT_TOKEN`.
+- Credit is valid for 365 days from the last purchase, is not refundable or transferable, and a call whose delivery fails is credited back. When the balance is too low, the call answers `402` with the normal payment options.
+
 ---
 
 ## Verified Mainnet Settlements & Live Directories
@@ -101,8 +126,9 @@ Five of the seven paid products have a public Base mainnet settlement proof (gas
 
 | Product | Paid Amount | Base Mainnet Proof | Free Verified Sample |
 |---|---|---|---|
-| Market Technical & Verdict Snapshot (`BTC/USDT`, `1h`) | `$0.02 USDC` | [`0xe15b0cd2…9bb56d02`](https://basescan.org/tx/0xe15b0cd2e0017cec358b9cd9155602e9568cea0fd4bed2b2a2c33eea9bb56d02) | [`catalog`](https://analyzer.finance/api/v1/agent-sales/catalog) |
-| Cross-Venue Derivatives & Funding Arb (`BTC/USDT`) | `$0.02 USDC` | [`0xd2409945…06db032c`](https://basescan.org/tx/0xd24099454cb672393ce3b1d60780675ce15d46cdcb35336a2f7be46906db032c) | [`catalog`](https://analyzer.finance/api/v1/agent-sales/catalog) |
+| Market Technical & Verdict Snapshot (`BTC/USDT`, `1h`) | `$0.05 USDC` | [`0x2a10ef45…7096cfa`](https://basescan.org/tx/0x2a10ef4506572045820b6d04c26ba7a5a5ab076fb048eafa953f39eac7096cfa) | [`catalog`](https://analyzer.finance/api/v1/agent-sales/catalog) |
+| Market Technical & Verdict Snapshot (`BTC/USDT`, `1h`) | `$0.02 USDC` (earlier price) | [`0xe15b0cd2…9bb56d02`](https://basescan.org/tx/0xe15b0cd2e0017cec358b9cd9155602e9568cea0fd4bed2b2a2c33eea9bb56d02) | [`catalog`](https://analyzer.finance/api/v1/agent-sales/catalog) |
+| Cross-Venue Derivatives & Funding Arb (`BTC/USDT`) | `$0.02 USDC` (earlier price) | [`0xd2409945…06db032c`](https://basescan.org/tx/0xd24099454cb672393ce3b1d60780675ce15d46cdcb35336a2f7be46906db032c) | [`catalog`](https://analyzer.finance/api/v1/agent-sales/catalog) |
 | Closed-Candle Signal | `$0.02 USDC` | [`0x931085c5…a89fc0e`](https://basescan.org/tx/0x931085c54428fd12447ac96a7a4ed233f5e2c17aa6f4ad73117e69a68a89fc0e) | [`signal-sample-1`](https://analyzer.finance/api/v1/agent-sales/samples/signal-sample-1) |
 | Strategy Backtest (1d) | `$0.02 USDC` | [`0xdc1ef859…151016e`](https://basescan.org/tx/0xdc1ef8590e8c7770e3688c4a8226ff027086f04187e7e4fbaf4d34349151016e) | [`backtest-sample-1`](https://analyzer.finance/api/v1/agent-sales/samples/backtest-sample-1) |
 | TP/SL Optimization (1d, 4 combos) | `$0.20 USDC` | [`0xd5b37f18…32cf0a0`](https://basescan.org/tx/0xd5b37f18fde19831d05a4ccb2c76ab00e9696d0625ad7d88ccd48234832cf0a0) | [`optimization-sample-1`](https://analyzer.finance/api/v1/agent-sales/samples/optimization-sample-1) |
@@ -143,7 +169,7 @@ Drop deterministic backtesting (`$0.60` / 30d, `$1.80` / 90d), flat-rate 250-com
 ### 1. Free Discovery & Validation (Zero Cost)
 
 ```bash
-# Inspect live prices, queue depth, and the latest 200 closed-candle signals
+# Inspect live prices, credit packs, queue depth, and a 12-row preview of the latest closed-candle signals
 curl -sS https://analyzer.finance/api/v1/agent-sales/catalog | jq '{ordering, products, details, sample_signal: .inventory[0]}'
 
 # Fetch any of the 3 free verified historical samples (signal-sample-1, backtest-sample-1, optimization-sample-1)
@@ -254,6 +280,7 @@ curl -sS -X POST https://analyzer.finance/api/v1/agent-sales/a2a \
 | File | Description |
 |---|---|
 | [`examples/signal_x402.py`](./examples/signal_x402.py) | Standalone Python 1-step x402 EVM signal purchase (EIP-3009 & Permit2 across Base, BSC, Arbitrum, Polygon, Avalanche, Robinhood Chain) |
+| [`examples/credit_pack_x402.py`](./examples/credit_pack_x402.py) | Buys a prepaid credit pack (`$5`, `$25`, `$100`) with one x402 payment and reads the balance; later calls need only `X-Credit-Token` |
 | [`examples/multichain_x402.py`](./examples/multichain_x402.py) | Multi-chain preset CLI covering all 6 EVM chains / 8 EVM rails (with `--dry-run` default and `--pay`) |
 | [`examples/signal_x402_solana.py`](./examples/signal_x402_solana.py) | Standalone Python 1-step x402 Solana signal purchase (`$0.02` SPL USDC, gas sponsored) |
 | [`examples/backtest_and_optimize_x402.py`](./examples/backtest_and_optimize_x402.py) | Standalone Python inline-rule backtest + shared TP/SL optimization with live progress polling |
