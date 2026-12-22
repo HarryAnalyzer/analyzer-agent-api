@@ -3,7 +3,7 @@
 Zero-dependency **Python client** and **MCP stdio bridge** for the [Analyzer Finance Agent API](https://analyzer.finance/agents/).
 
 - **Market Technical & Verdict Snapshot** — `$0.02 / call` (instant `200 OK`, 100% PostgreSQL TA/MTF/regime/verdict snapshot, never `409` on quiet candles)
-- **Cross-Venue Derivatives & Funding Arb** — `$0.02 / call` (instant `200 OK`, Binance USDT-M, Hyperliquid, Orderly & Lighter — single-symbol or `top_arb` scanner)
+- **Cross-Venue Derivatives & Funding Arb** — `$0.02 / call` (instant `200 OK`, 9 venues: Binance USDT-M, Bybit, OKX, Bitget, Hyperliquid, dYdX, Drift, Orderly & Lighter — single-symbol or `top_arb` scanner)
 - **Closed-Candle Technical Signals** — `$0.02 / event` (instant `200 OK`, 5 lookup modes + boolean `AND`/`OR`/`()`/`NOT` expressions, `5m..1w`)
 - **Historical Strategy Backtests** — `$0.02 / day` (`$0.60`/30d, `$7.30`/1y; 4-field shorthand or full inline `strategy_plan`, 1 day to 2 years)
 - **Shared TP/SL Grid Optimization** — `$0.20 / day` (`$6.00`/30d, `$73.00`/1y; 2 to 250 combinations, no per-trial fee)
@@ -47,7 +47,7 @@ print(order["signal"])
 ## CLI & MCP Stdio Bridge
 
 ```bash
-# Inspect live catalog, free samples, or 19 MCP tools
+# Inspect live catalog, free samples, or 21 MCP tools
 analyzer-agent-api catalog
 analyzer-agent-api samples
 analyzer-agent-api tools

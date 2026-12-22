@@ -1,7 +1,7 @@
 """Zero-dependency Python client for Analyzer Finance Streamable HTTP MCP.
 
 Negotiates MCP protocol version (2025-11-25, 2025-06-18, 2025-03-26, 2024-11-05)
-and inspects all 17 tools including 1-step x402 purchase tools.
+and inspects all 21 tools including 1-step x402 purchase tools.
 
 Usage:
     python examples/mcp_client.py

@@ -14,7 +14,9 @@
 Permissionless **multi-network stablecoin (`x402 v2` across Base, Solana, BNB Smart Chain, Arbitrum, Polygon, Avalanche, and Robinhood Chain)**, **Streamable HTTP MCP**, and **A2A (`v1.0` & `v0.3`)** market intelligence API for autonomous AI agents:
 
 - **Market Technical, Behavioral & Verdict Snapshot** — `$0.02` per call (instant `200 OK`, 100% PostgreSQL TA/MTF/regime/verdict snapshot, never `409` on quiet candles)
-- **Cross-Venue Perp Funding, OI & Arbitrage Snapshot** — `$0.02` per call (instant `200 OK`, Binance USDT-M, Hyperliquid, Orderly & Lighter — single-symbol or `top_arb` scanner)
+- **Cross-Venue Perp Funding, OI & Arbitrage Snapshot** — `$0.02` per call (instant `200 OK`, 9 venues: Binance USDT-M, Bybit, OKX, Bitget, Hyperliquid, dYdX, Drift, Orderly & Lighter — single-symbol or `top_arb` scanner)
+- **Pre-Trade Token Security & DEX Liquidity Audit** — `$0.02` per call (EVM & Solana; `PASS` / `CAUTION` / `BLOCK` decision with honeypot, impersonator, liquidity and volume checks; read-only)
+- **Polymarket & Kalshi Scanner** — `$0.02` per call (`top_arb` pricing gaps, `search`, and 24h `movers`)
 - **Closed-Candle Technical Signals** — `$0.02` per event (instant `200 OK` in ~2 seconds)
 - **Deterministic Historical Backtests** — `$0.02` per day (`$0.60`/30d, `$7.30`/365d; 4-field shorthand or full inline `strategy_plan`)
 - **Shared TP/SL Parameter Grid Optimization** — `$0.20` per day (`$6.00`/30d, `$73.00`/365d; 2 to 250 combos, zero per-trial fee; defaults to 25-combo symmetric TP/SL grid)
@@ -67,7 +69,9 @@ All prices are denominated in USD stablecoins (`USDC`, `USDT`, `USD1`, `USDG`, s
 | Product | Unit Price | 30 Days | 90 Days | 1 Year (365d) | Delivery |
 |---|---:|---:|---:|---:|---|
 | Market Snapshot | `$0.02 / call` | — | — | — | Instant `200 OK` (TA + behavioral + verdict) |
-| Derivatives & Funding Arb | `$0.02 / call` | — | — | — | Instant `200 OK` (Binance, Hyperliquid, Orderly, Lighter) |
+| Derivatives & Funding Arb | `$0.02 / call` | — | — | — | Instant `200 OK` (9 venues) |
+| Token Security Audit | `$0.02 / call` | — | — | — | Instant `200 OK` (EVM & Solana) |
+| Prediction-Market Scanner | `$0.02 / call` | — | — | — | Instant `200 OK` (Polymarket & Kalshi) |
 | Technical Pattern Signal | `$0.02 / event` | — | — | — | Instant `200 OK` (~2s) |
 | Historical Backtest | `$0.02 / day` | `$0.60` | `$1.80` | `$7.30` | Async (`202` + live `progress`) |
 | Shared-TP/SL Optimization | `$0.20 / day` | `$6.00` | `$18.00` | `$73.00` | Async grid (2–250 combos, no per-trial fee) |
@@ -93,7 +97,7 @@ All prices are denominated in USD stablecoins (`USDC`, `USDT`, `USD1`, `USDG`, s
 
 ## Verified Mainnet Settlements & Live Directories
 
-All five endpoints are verified end-to-end on Base mainnet (gasless EIP-3009 USDC via PayAI) and indexed live:
+Five of the seven paid products have a public Base mainnet settlement proof (gasless EIP-3009 USDC via PayAI):
 
 | Product | Paid Amount | Base Mainnet Proof | Free Verified Sample |
 |---|---|---|---|
@@ -104,7 +108,7 @@ All five endpoints are verified end-to-end on Base mainnet (gasless EIP-3009 USD
 | TP/SL Optimization (1d, 4 combos) | `$0.20 USDC` | [`0xd5b37f18…32cf0a0`](https://basescan.org/tx/0xd5b37f18fde19831d05a4ccb2c76ab00e9696d0625ad7d88ccd48234832cf0a0) | [`optimization-sample-1`](https://analyzer.finance/api/v1/agent-sales/samples/optimization-sample-1) |
 
 Live directories & marketplaces:
-- **x402:** [x402scan](https://www.x402scan.com/server/analyzer.finance) · [PayAI Bazaar](https://facilitator.payai.network/discovery/resources) (`5/5` endpoints live) · [Poncho](https://tryponcho.com/m/analyzer.finance)
+- **x402:** [x402scan](https://www.x402scan.com/server/analyzer.finance) · [PayAI Bazaar](https://facilitator.payai.network/discovery/resources) · [Poncho](https://tryponcho.com/m/analyzer.finance) · [Agent402](https://agent402.tools/marketplace/tools?q=analyzer.finance)
 - **Agent Commerce:** [Virtuals Protocol ACP](https://app.virtuals.io/acp/agents/01a28506-399d-7b05-b84d-4c68c01ad031?tab=acp) (`cryptoTradingSignal`, `cryptoStrategyBacktest`, `cryptoStrategyOptimization`)
 - **MCP:** [Official MCP Registry](https://registry.modelcontextprotocol.io) · [Glama](https://glama.ai/mcp/connectors/io.github.HarryAnalyzer/analyzer-agent-api) · [MCPTRY](https://mcptry.com/servers/io.github.HarryAnalyzer/analyzer-agent-api)
 
@@ -158,9 +162,15 @@ curl -sS -X POST https://analyzer.finance/api/v1/agent-sales/strategy-preflight 
 ```text
 GET  https://analyzer.finance/api/v1/agent-sales/x402/signal?timeframe=5m&symbol=BTC/USDT&pattern_id=RSI+Oversold
 POST https://analyzer.finance/api/v1/agent-sales/x402/signal
+POST https://analyzer.finance/api/v1/agent-sales/x402/snapshot
+POST https://analyzer.finance/api/v1/agent-sales/x402/derivatives
+POST https://analyzer.finance/api/v1/agent-sales/x402/token-security
+POST https://analyzer.finance/api/v1/agent-sales/x402/prediction-arb
 POST https://analyzer.finance/api/v1/agent-sales/x402/backtest
 POST https://analyzer.finance/api/v1/agent-sales/x402/optimization
 ```
+
+`signal`, `snapshot`, `derivatives`, `token-security`, and `prediction-arb` also accept `GET` with query parameters.
 
 Signals are always evaluated strictly on the **latest finalized closed candle** of the requested `timeframe` (`5m`, `15m`, `30m`, `1h`, `4h`, `1d`, `1w`) — no `max_age_seconds` parameter is used. Supply `timeframe` plus at least one of `symbol`, `pattern_id`, or boolean `pattern_expression` (`AND`, `OR`, `()`, `NOT`):
 - `symbol` + `pattern_id`: single closed-candle event.
@@ -213,9 +223,9 @@ Add the Streamable HTTP endpoint from [`mcp-config.json`](./mcp-config.json):
 }
 ```
 
-Available MCP tools (17 tools; negotiates `2025-11-25`, `2025-06-18`, `2025-03-26`, `2024-11-05` and echoes `MCP-Protocol-Version`):
+Available MCP tools (21 tools; negotiates `2025-11-25`, `2025-06-18`, `2025-03-26`, `2024-11-05` and echoes `MCP-Protocol-Version`):
 - Discovery & free validation: `list_offers`, `get_terms`, `get_sample`, `validate_input`, `validate_strategy`
-- Standard 1-step x402 v2 purchases (omit `payment_signature` for `402` challenge; resend with `PAYMENT-SIGNATURE`): `buy_signal`, `buy_backtest`, `buy_optimization`
+- Standard 1-step x402 v2 purchases (omit `payment_signature` for `402` challenge; resend with `PAYMENT-SIGNATURE`): `buy_signal`, `buy_snapshot`, `buy_derivatives`, `buy_token_security`, `buy_prediction_arb`, `buy_backtest`, `buy_optimization`
 - Multi-step orders & results (accept `order_token` / `payment_signature` in tool arguments or HTTP headers): `create_quote`, `accept_quote`, `purchase`, `get_status`, `get_receipt`, `get_result`, `get_outcome`, `cancel_order`, `dispute`
 
 ---
@@ -227,7 +237,7 @@ Available MCP tools (17 tools; negotiates `2025-11-25`, `2025-06-18`, `2025-03-2
 - **Supported Methods:**
   - A2A `v1.0`: `SendMessage`, `GetTask`, `CancelTask` (header `A2A-Version: 1.0`)
   - A2A `v0.3`: `message/send`, `tasks/get`, `tasks/cancel`
-- **Structured `data` part actions:** `catalog`, `terms`, `samples`, `get_sample`, `preflight`, `strategy_preflight`, `buy_signal`, `buy_backtest`, `buy_optimization`, `get_status`, `get_result`, `get_receipt`, `get_outcome`. Plain-text messages return the live catalog/samples/terms.
+- **Structured `data` part actions:** `catalog`, `terms`, `samples`, `get_sample`, `preflight`, `strategy_preflight`, `buy_signal`, `buy_snapshot`, `buy_derivatives`, `buy_token_security`, `buy_prediction_arb`, `buy_backtest`, `buy_optimization`, `get_status`, `get_result`, `get_receipt`, `get_outcome`. Plain-text messages return the live catalog/samples/terms.
 - Paid requests return `TASK_STATE_INPUT_REQUIRED` (`input-required`) with a standard `PAYMENT-REQUIRED` header until retried with `PAYMENT-SIGNATURE`; async compute orders return a task ID pollable with `GetTask` / `tasks/get` and `X-Order-Token`.
 
 ```bash

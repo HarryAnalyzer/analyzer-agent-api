@@ -83,7 +83,7 @@
       },
       {
         "uri": "https://github.com/google-agentic-commerce/a2a-x402/blob/main/spec/v0.1",
-        "description": "A2A x402 payment extension supporting permissionless multi-network stablecoin settlement (Base USDC, Solana USDC, BSC USDT/USDC/USD1, Arbitrum USDC, Polygon USDC, Avalanche USDC, Robinhood Chain USDG).",
+        "description": "A2A x402 payment in message metadata (x402.payment.status, x402.payment.required, x402.payment.payload, x402.payment.receipts) with x402 v2 objects, supporting permissionless multi-network stablecoin settlement (Base USDC, Solana USDC, BSC USDT/USDC/USD1, Arbitrum USDC, Polygon USDC, Avalanche USDC, Robinhood Chain USDG).",
         "required": false
       },
       {

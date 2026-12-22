@@ -11,13 +11,13 @@ This repository hosts **MIT-licensed open-source client tooling** for the [Analy
   - Autonomous quant research starter agent (`starter-agent/quant_research_agent.py`)
   - Mirrored discovery manifests (`x402`, `A2A`, `MCP`, `ERC-8004`)
 - **Hosted Compute Infrastructure (self-funded, usage-priced on `analyzer.finance`):**
-  - ~800-pattern closed-candle detection engine on finalized Binance USDT-M futures data
+  - 600+ pattern closed-candle detection engine on finalized Binance USDT-M futures data
   - Distributed historical backtesting (`$0.02/day`) and flat-rate 250-combo shared TP/SL optimization (`$0.20/day`)
 
 ## Shipped
 
 - [x] Standard 1-step `x402 v2` support across **7 mainnet chains / 9 stablecoin rails** (Base, Solana, BSC `USDT`/`USDC`/`USD1`, Arbitrum, Polygon, Avalanche, Robinhood Chain `USDG`)
-- [x] Official MCP Registry (`io.github.HarryAnalyzer/analyzer-agent-api@1.1.2`, 17 tools) + `npm` (`analyzer-agent-mcp`) + `PyPI` (`analyzer-agent-api`)
+- [x] Official MCP Registry (`io.github.HarryAnalyzer/analyzer-agent-api`, 21 tools) + `npm` (`analyzer-agent-mcp`) + `PyPI` (`analyzer-agent-api`)
 - [x] Dual-version A2A (`v1.0` & `v0.3`) + ERC-8004 on-chain identities across all 6 EVM chains
 - [x] AI framework integrations (`Claude`/`Cursor`, `ElizaOS`, `LangChain`, `OpenAI Agents SDK`, `CrewAI`)
 - [x] Autonomous quant research starter agent with dry-run & hard budget caps (`starter-agent/quant_research_agent.py`)

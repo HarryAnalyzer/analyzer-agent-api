@@ -1,6 +1,6 @@
 # Claude Desktop, Claude Code, Cursor & Windsurf Integration (MCP)
 
-Connect your AI coding and research workspace to **17 live Analyzer Finance tools** with zero signup, zero API key, and pay-per-call stablecoin settlement (`x402 v2` across 7 mainnet chains).
+Connect your AI coding and research workspace to **21 live Analyzer Finance tools** with zero signup, zero API key, and pay-per-call stablecoin settlement (`x402 v2` across 7 mainnet chains).
 
 - **Closed-Candle Technical Signals:** `$0.02 / event` (instant `200 OK`, 5 scan modes + boolean `AND`/`OR`/`()`/`NOT`)
 - **Historical Strategy Backtests:** `$0.02 / day` (`$0.60` for 30 days, `$1.80` for 90 days, up to 2 years)
