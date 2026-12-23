@@ -14,7 +14,7 @@
 Permissionless **multi-network stablecoin (`x402 v2` across Base, Solana, BNB Smart Chain, Arbitrum, Polygon, Avalanche, and Robinhood Chain)**, **Streamable HTTP MCP**, and **A2A (`v1.0` & `v0.3`)** market intelligence API for autonomous AI agents:
 
 - **Market Technical, Behavioral & Verdict Snapshot** — `$0.05` per call (instant `200 OK`, 100% PostgreSQL TA/MTF/regime/verdict snapshot, never `409` on quiet candles)
-- **Cross-Venue Perp Funding, OI & Arbitrage Snapshot** — `$0.05` per call (instant `200 OK`, 9 venues: Binance USDT-M, Bybit, OKX, Bitget, Hyperliquid, dYdX, Drift, Orderly & Lighter — single-symbol or `top_arb` scanner)
+- **Cross-Venue Perp Funding, OI & Arbitrage Snapshot** — `$0.05` per call (instant `200 OK`, 8 venues: Binance USDT-M, Bybit, OKX, Bitget, Hyperliquid, dYdX, Orderly & Lighter — single-symbol or `top_arb` scanner)
 - **Pre-Trade Token Security & DEX Liquidity Audit** — `$0.02` per call (EVM & Solana; `PASS` / `CAUTION` / `BLOCK` decision with honeypot, impersonator, liquidity and volume checks; read-only)
 - **Polymarket & Kalshi Scanner** — `$0.05` per call (`top_arb` pricing gaps, `search`, and 24h `movers`)
 - **Closed-Candle Technical Signals** — `$0.02` per event (instant `200 OK` in ~2 seconds)
@@ -70,7 +70,7 @@ All prices are denominated in USD stablecoins (`USDC`, `USDT`, `USD1`, `USDG`, s
 | Product | Unit Price | 30 Days | 90 Days | 1 Year (365d) | Delivery |
 |---|---:|---:|---:|---:|---|
 | Market Snapshot | `$0.05 / call` | — | — | — | Instant `200 OK` (TA + behavioral + verdict) |
-| Derivatives & Funding Arb | `$0.05 / call` | — | — | — | Instant `200 OK` (9 venues) |
+| Derivatives & Funding Arb | `$0.05 / call` | — | — | — | Instant `200 OK` (8 venues) |
 | Token Security Audit | `$0.02 / call` | — | — | — | Instant `200 OK` (EVM & Solana) |
 | Prediction-Market Scanner | `$0.05 / call` | — | — | — | Instant `200 OK` (Polymarket & Kalshi) |
 | Technical Pattern Signal | `$0.02 / event` | — | — | — | Instant `200 OK` (~2s) |

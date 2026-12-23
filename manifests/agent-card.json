@@ -1,6 +1,6 @@
 {
   "name": "Analyzer Finance Agent API",
-  "description": "Permissionless multi-network x402 v2 (Base, Solana, BNB Smart Chain, Arbitrum, Polygon, Avalanche, and Robinhood Chain), MCP (v1.3.0, 21 tools), and A2A trading intelligence service: closed-candle signals ($0.02/event), market TA/verdict snapshots ($0.05/call), 9-venue perp funding/carry/arb ($0.05/call), EVM/Solana token security & DEX liquidity audits ($0.02/call), Polymarket & Kalshi prediction-market arbitrage ($0.05/call), historical backtests ($0.02/day), and shared TP/SL grid optimization ($0.20/day). Prepaid credit packs ($5, $25, $100) pay any call with an X-Credit-Token header. No account or API key required.",
+  "description": "Permissionless multi-network x402 v2 (Base, Solana, BNB Smart Chain, Arbitrum, Polygon, Avalanche, and Robinhood Chain), MCP (v1.3.0, 21 tools), and A2A trading intelligence service: closed-candle signals ($0.02/event), market TA/verdict snapshots ($0.05/call), 8-venue perp funding/carry/arb ($0.05/call), EVM/Solana token security & DEX liquidity audits ($0.02/call), Polymarket & Kalshi prediction-market arbitrage ($0.05/call), historical backtests ($0.02/day), and shared TP/SL grid optimization ($0.20/day). Prepaid credit packs ($5, $25, $100) pay any call with an X-Credit-Token header. No account or API key required.",
   "version": "2.0.0",
   "protocolVersion": "0.3.0",
   "url": "https://analyzer.finance/api/v1/agent-sales/a2a",
@@ -73,6 +73,7 @@
             "predictionArb": "https://analyzer.finance/api/v1/agent-sales/x402/prediction-arb",
             "backtest": "https://analyzer.finance/api/v1/agent-sales/x402/backtest",
             "optimization": "https://analyzer.finance/api/v1/agent-sales/x402/optimization",
+            "credits": "https://analyzer.finance/api/v1/agent-sales/x402/credits",
             "preflight": "https://analyzer.finance/api/v1/agent-sales/preflight",
             "strategyPreflight": "https://analyzer.finance/api/v1/agent-sales/strategy-preflight",
             "catalog": "https://analyzer.finance/api/v1/agent-sales/catalog",
@@ -181,8 +182,8 @@
     },
     {
       "id": "cross-venue-perp-derivatives",
-      "name": "9-Venue Perp Funding, OI, Spot-Perp Carry & Arbitrage Snapshot",
-      "description": "1-call perpetual futures derivatives snapshot ($0.05/call via x402 v2) across Binance USDT-M, Bybit, OKX, Bitget, Hyperliquid, dYdX, Drift, Orderly, and Lighter: mark/index price, basis bps, funding rates, annualized funding, open interest, 24h volume, spot-perp carry break-even, and funding-rate arbitrage spreads (single-symbol or top_arb scanner).",
+      "name": "8-Venue Perp Funding, OI, Spot-Perp Carry & Arbitrage Snapshot",
+      "description": "1-call perpetual futures derivatives snapshot ($0.05/call via x402 v2) across Binance USDT-M, Bybit, OKX, Bitget, Hyperliquid, dYdX, Orderly, and Lighter: mark/index price, basis bps, funding rates, annualized funding, open interest, 24h volume, spot-perp carry break-even, and funding-rate arbitrage spreads (single-symbol or top_arb scanner).",
       "tags": [
         "crypto",
         "derivatives",

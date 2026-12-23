@@ -2,7 +2,7 @@
 
 Zero-dependency **MCP stdio bridge** and **JavaScript client** for the [Analyzer Finance Agent API](https://analyzer.finance/agents/).
 
-Connect Claude Desktop, Cursor, Windsurf, Cline, or any custom AI agent to **21 live MCP tools** for Binance USDT-M futures Market Technical & Verdict Snapshots (`$0.05/call`), Cross-Venue Derivatives & Funding Arb across 9 venues (`$0.05/call`), Token Security Audits (`$0.02/call`), a Polymarket & Kalshi scanner (`$0.05/call`), closed-candle technical pattern signals (`$0.02/event`), deterministic historical strategy backtests (`$0.02/day`, `$7.30`/1y with 4-field shorthand), and shared TP/SL parameter grid optimizations (`$0.20/day`, `$73.00`/1y, 2–250 combos) — settled permissionlessly via **x402 v2** across **7 mainnet chains (9 stablecoin rails)**:
+Connect Claude Desktop, Cursor, Windsurf, Cline, or any custom AI agent to **21 live MCP tools** for Binance USDT-M futures Market Technical & Verdict Snapshots (`$0.05/call`), Cross-Venue Derivatives & Funding Arb across 8 venues (`$0.05/call`), Token Security Audits (`$0.02/call`), a Polymarket & Kalshi scanner (`$0.05/call`), closed-candle technical pattern signals (`$0.02/event`), deterministic historical strategy backtests (`$0.02/day`, `$7.30`/1y with 4-field shorthand), and shared TP/SL parameter grid optimizations (`$0.20/day`, `$73.00`/1y, 2–250 combos) — settled permissionlessly via **x402 v2** across **7 mainnet chains (9 stablecoin rails)**:
 
 - **Base** (`USDC`), **Solana** (`SPL USDC`), **BNB Smart Chain** (`USDT`, `USDC`, `USD1`), **Arbitrum One** (`USDC`), **Polygon** (`Native USDC`), **Avalanche C-Chain** (`USDC`), and **Robinhood Chain** (`USDG`).
 
