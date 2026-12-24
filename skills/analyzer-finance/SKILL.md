@@ -1,0 +1,193 @@
+---
+name: analyzer-finance
+description: Test a crypto trading idea on history before risking money, and run quick market checks, through the Analyzer Finance pay-per-call API. Use this skill whenever the user wants to backtest a strategy or entry rule on crypto futures, tune stop-loss and take-profit levels, compare perpetual funding rates or open interest across venues (Binance, Bybit, OKX, Bitget, Hyperliquid, dYdX, Orderly, Lighter), check a token for honeypot or liquidity risk before a swap, scan closed-candle technical signals, or look for Polymarket and Kalshi price gaps, even if they do not name Analyzer. Validation and samples are free. Data and tests are paid per call in stablecoins.
+license: MIT
+---
+
+# Analyzer Finance: test a trading idea before money is at risk
+
+Analyzer Finance is a hosted, read-only market API for AI agents. Its main job is to answer one question: what would this rule have done on real history? It also returns quick market checks. It never places a trade and never holds a trading key.
+
+This skill tells you how to use it well: check for free, show the price, pay only with the user's consent, and report the result as it is.
+
+## What you can buy
+
+| Product | What comes back | Price |
+|---|---|---|
+| `backtest` | One strategy replayed on history: return, drawdown, trade counts, Sharpe, profit factor | $0.02 per day of history ($0.60 for 30 days) |
+| `optimization` | The same strategy across 2 to 250 stop-loss and take-profit combinations, with every trial returned | $0.20 per day of history ($6.00 for 30 days), no fee per combination |
+| `signal` | The named patterns that fired on the latest closed candle | $0.02 |
+| `snapshot` | Technical, multi-timeframe and risk verdict for one symbol | $0.05 |
+| `derivatives` | Funding, open interest, basis and funding-rate gaps across 8 perpetual venues | $0.05 |
+| `token_security` | A PASS, CAUTION or BLOCK check for an EVM or Solana token before a swap | $0.02 |
+| `prediction_arb` | Polymarket and Kalshi price gaps, search and 24-hour movers | $0.05 |
+
+Prices can change. The live catalog is the source of truth, and the free validation call returns the exact price of a request. If a number in this file differs from the catalog, the catalog is right.
+
+## Limits to tell the user about
+
+These limits decide whether the tool fits the job. State the ones that apply before you spend the user's money, not after.
+
+- **Data source.** Backtests, optimizations, signals and snapshots run on Binance USDT-M futures candles only. There is no spot, stock or forex data, and tests do not use candles from Hyperliquid or any other venue. If the user will trade the idea somewhere else, say that prices, funding and fills there can differ.
+- **Entry rules.** A rule is one of Analyzer's named patterns (for example `RSI Oversold` or `Bullish Engulfing`), or several joined with uppercase `AND`, `OR`, `NOT` and parentheses. It cannot run custom code or custom indicators. An unknown name answers `422` with close matches, at no cost. The `inventory` rows of the live catalog show names that fired recently.
+- **Sweeps.** Stop-loss and take-profit values are shared by long and short. One sweep holds 2 to 250 combinations.
+- **History.** One day to two years per request, counted in completed UTC days. Timeframes for tests are `5m`, `15m`, `30m`, `1h`, `4h` and `1d`.
+- **What a result is.** A historical, in-sample test (`"basis": "historical_in_sample"`). It is not a forecast and not advice. A loss, or zero trades, is a valid result.
+- **Read-only.** No order placement, no custody, no trading authority.
+- **Terms.** A sale is final once payment settles. Output is licensed for internal analysis only, not for redistribution. Read the live terms before the first purchase.
+
+## Workflow
+
+### 1. Start free
+
+```bash
+curl -s https://analyzer.finance/api/v1/agent-sales/catalog                     # live prices, queue, networks, recent signals
+curl -s https://analyzer.finance/api/v1/agent-sales/samples/backtest-sample-1   # a real delivered result
+curl -s https://analyzer.finance/api/v1/agent-sales/terms
+```
+
+A sample shows the exact shape of a delivered result, so you can plan the report before you buy anything. Other samples: `optimization-sample-1` and `signal-sample-1`.
+
+### 2. Validate and get the exact price (free)
+
+Wrap the request in `product_input` and name the product:
+
+```bash
+curl -s -X POST https://analyzer.finance/api/v1/agent-sales/strategy-preflight \
+  -H 'Content-Type: application/json' \
+  -d '{"product_input":{"product":"backtest","symbol":"BTC/USDT","timeframe":"1h","pattern_expression":"RSI Oversold","days":30}}'
+```
+
+The answer holds `price_usd`, `quantity`, `unit` and the candle `coverage` the run will use. Use `/strategy-preflight` for `backtest` and `optimization`, and `/preflight` for the other five products. Invalid input fails here with `409` or `422` and no charge.
+
+Then tell the user what the run costs and what it will and will not show. Pay only if they agreed to that amount, or if it is inside a budget they already set. The reason is simple: the money is theirs, and a settled sale is final.
+
+### 3. Pay
+
+Pick the route your host supports.
+
+| Route | When to use it | How |
+|---|---|---|
+| MCP tools | The host speaks MCP | Add `https://analyzer.finance/api/v1/agent-sales/mcp` (Streamable HTTP), or run `npx -y analyzer-agent-mcp` (stdio). Free tools: `list_offers`, `get_sample`, `get_terms`, `validate_input`, `validate_strategy`. Paid tools: `buy_backtest`, `buy_optimization`, `buy_signal`, `buy_snapshot`, `buy_derivatives`, `buy_token_security`, `buy_prediction_arb`. Order tools: `get_status`, `get_result`, `get_receipt`. A paid tool called with no `payment_signature` returns the payment challenge and charges nothing. |
+| Prepaid credit | The host cannot sign a payment | The user buys a pack once ($5, $25 or $100) with one x402 payment to `/api/v1/agent-sales/x402/credits` (the repository's `examples/credit_pack_x402.py` does this) and passes the token through the environment as `ANALYZER_CREDIT_TOKEN`. Send it as the `X-Credit-Token` header on any paid call. The stdio MCP bridge reads the same variable. |
+| x402 v2 | You have an x402 client and a funded wallet | Call the endpoint. It answers `402` with a `PAYMENT-REQUIRED` header that lists every accepted network. Sign one option and repeat the same request with `PAYMENT-SIGNATURE`. Standard x402 v2 clients such as `@x402/fetch` do both steps. In Python: `pip install "analyzer-agent-api[evm]"`. |
+
+Paid endpoints take the request body directly, with no `product_input` wrapper:
+
+```text
+POST        /api/v1/agent-sales/x402/backtest
+POST        /api/v1/agent-sales/x402/optimization
+GET or POST /api/v1/agent-sales/x402/signal
+GET or POST /api/v1/agent-sales/x402/snapshot
+GET or POST /api/v1/agent-sales/x402/derivatives
+GET or POST /api/v1/agent-sales/x402/token-security
+GET or POST /api/v1/agent-sales/x402/prediction-arb
+```
+
+Wallet rules. They protect the user, so keep them even when the user is in a hurry:
+
+- Use a dedicated wallet that holds only a few dollars of stablecoin. Never ask the user to paste a seed phrase or a main-wallet key into the chat.
+- Read keys and credit tokens from environment variables (for example `EVM_PRIVATE_KEY` or `ANALYZER_CREDIT_TOKEN`). Do not print them and do not write them into files.
+- On Base and Solana the buyer needs only USDC. No gas token is needed.
+
+### 4. Wait for long jobs
+
+`signal`, `snapshot`, `derivatives`, `token-security` and `prediction-arb` answer `200` at once. `backtest` and `optimization` answer `202` with `order_id`, `order_token`, `status_url` and `result_url`.
+
+```bash
+curl -s -H "X-Order-Token: $ORDER_TOKEN" https://analyzer.finance/api/v1/agent-sales/orders/$ORDER_ID          # state and progress
+curl -s -H "X-Order-Token: $ORDER_TOKEN" https://analyzer.finance/api/v1/agent-sales/orders/$ORDER_ID/result   # final result
+```
+
+Wait `progress.retry_after_seconds` between polls. Keep `order_id` and `order_token`: a result stays recoverable for at least 30 days, so a dropped session does not mean paying twice.
+
+### 5. Report honestly
+
+Use the reporting template below. Read the numbers from the delivered result. Do not round a loss into a small win, and do not leave out the trade count.
+
+## Request shapes
+
+Backtest. Defaults when a field is left out: `LONG`, stop-loss 1.5%, take-profit 3.0%, 5x leverage, $10,000 starting capital.
+
+```json
+{
+  "symbol": "BTC/USDT",
+  "timeframe": "1h",
+  "pattern_expression": "RSI Oversold AND Bullish Engulfing",
+  "direction": "LONG",
+  "days": 90,
+  "stop_loss_pct": 1.5,
+  "take_profit_pct": 3.0,
+  "leverage": 5
+}
+```
+
+Optimization. The default grid is 5 stop-loss values by 5 take-profit values, ranked by `SHARPE`.
+
+```json
+{
+  "symbol": "BTC/USDT",
+  "timeframe": "1h",
+  "pattern_expression": "RSI Oversold",
+  "days": 30,
+  "stop_loss_values": [1.0, 1.5, 2.0],
+  "take_profit_values": [2.0, 3.0, 4.0],
+  "objective": "SHARPE",
+  "constraints": {"min_trades": 5, "max_drawdown_pct": 25}
+}
+```
+
+- `objective` is one of `NET_PROFIT`, `TOTAL_RETURN`, `WIN_RATE`, `PROFIT_FACTOR`, `SHARPE`, `MIN_DRAWDOWN`, `BALANCED`.
+- `constraints` accepts `min_trades`, `max_drawdown_pct`, `min_profit_factor`, `min_return_pct` and `min_win_rate`. A combination that breaks a limit is ranked last. It is not removed.
+
+Instant checks:
+
+```text
+GET /x402/derivatives?symbol=BTC/USDT                         one pair across 8 venues
+GET /x402/derivatives?mode=top_arb&limit=20                   the largest funding-rate gaps
+GET /x402/signal?timeframe=1h&symbol=BTC/USDT                 every pattern that fired on the latest closed 1h candle
+GET /x402/snapshot?symbol=BTC/USDT&timeframe=1h
+GET /x402/token-security?chain=base&token_address=0x...
+GET /x402/prediction-arb?mode=top_arb                         also mode=search&query=... and mode=movers
+```
+
+A market-wide signal scan that matches no symbol answers `409` and costs nothing.
+
+For explicit date windows, short entries, fees, slippage and the full `run` object, read the OpenAPI schema. Do not guess a field name: validation is free.
+
+## Reading the numbers
+
+- `total_return_pct` and `max_drawdown_pct` are percent values. `0.38` means 0.38%, not 38%.
+- For the win rate, compute `win_count / total_trades` yourself. This avoids a unit mistake.
+- In an optimization, `trials` holds every combination with its `parameters`, `metrics` and `score`. `best_parameters` is the top one by the chosen objective.
+- `datasets` names the exact candles used, with a content hash. Quote the symbol, timeframe and date range from it.
+
+## Reporting template
+
+```text
+Test:     <rule> on <symbol> <timeframe>, <first date> to <last date>
+Data:     Binance USDT-M futures, closed candles
+Result:   return <x>% | max drawdown <y>% | trades <n> (<wins> wins, <losses> losses) | profit factor <pf> | Sharpe <s>
+Sweep:    best <SL>/<TP> by <objective> | worst <SL>/<TP> | <k> of <n> combinations ended above zero
+Caveats:  in-sample history, not a forecast | <any limit that applies>
+Cost:     $<amount> | order <order_id>
+```
+
+Leave out the `Sweep` line for a single backtest.
+
+## How to keep the report honest
+
+- **Few trades.** Under about 30 trades, say plainly that the sample is too small to rely on.
+- **Best of many.** The top combination of a sweep was picked because it did best on this exact history. That makes it look better than it is. Offer to test the chosen values on a different date window. That is a second paid run, so say so.
+- **Other venues.** If the user trades on another venue, repeat that the test used Binance futures candles.
+- **Wording.** Say "on this history, with these settings, the rule returned X". Do not say a strategy "is profitable" or "will work".
+- **Bad news.** A losing or empty result is the product working. Report it the same way as a good one.
+
+## Links
+
+- Live catalog: https://analyzer.finance/api/v1/agent-sales/catalog
+- OpenAPI schema: https://analyzer.finance/api/v1/agent-sales/openapi.json
+- Terms: https://analyzer.finance/api/v1/agent-sales/terms
+- Docs for agents: https://analyzer.finance/agents/docs/
+- Clients, examples and MCP bridge: https://github.com/HarryAnalyzer/analyzer-agent-api
+- The same tests with charts, for people: https://analyzer.finance

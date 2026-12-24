@@ -153,6 +153,18 @@ pip install analyzer-agent-api
 pip install "analyzer-agent-api[evm]"
 ```
 
+### Agent Skill (One File)
+
+```bash
+# Claude Code and other agents that the open `skills` CLI supports
+npx skills add HarryAnalyzer/analyzer-agent-api
+
+# Or copy the folder by hand for Claude Code
+cp -r skills/analyzer-finance ~/.claude/skills/
+```
+
+[`skills/analyzer-finance/SKILL.md`](./skills/analyzer-finance/SKILL.md) teaches an agent the whole flow: validate for free, show the exact price, ask before it pays, and report a losing result as it is. It also states the limits up front (Binance USDT-M futures candles only, named patterns only, historical tests and not advice).
+
 ### AI Framework Integrations & Starter Agent
 
 Drop deterministic backtesting (`$0.60` / 30d, `$1.80` / 90d), flat-rate 250-combo shared TP/SL optimization (`$6.00` / 30d, `$18.00` / 90d), and `$0.02` closed-candle boolean scans straight into your agent stack — all dry-run safe with explicit budget ceilings (`ANALYZER_MAX_ORDER_USD` / `--max-usd`):
@@ -160,6 +172,7 @@ Drop deterministic backtesting (`$0.60` / 30d, `$1.80` / 90d), flat-rate 250-com
 | Integration | Path | Highlights |
 |---|---|---|
 | **Claude / Cursor / Windsurf / Claude Code** | [`integrations/claude-cursor/`](./integrations/claude-cursor/README.md) | 1-command MCP setup + 5 copy-paste quant prompts |
+| **Agent Skill** | [`skills/analyzer-finance/`](./skills/analyzer-finance/SKILL.md) | One-file skill for Claude Code and other skill-aware agents: free validation first, price shown before payment, honest reporting |
 | **ElizaOS Plugin** | [`integrations/elizaos/`](./integrations/elizaos/README.md) | 4 budget-guarded x402 actions (`analyzerFinancePlugin`) |
 | **LangChain / LangGraph** | [`integrations/langchain/`](./integrations/langchain/README.md) | 5 `StructuredTool` wrappers with free `/strategy-preflight` |
 | **OpenAI Agents SDK & CrewAI** | [`integrations/openai-agents/`](./integrations/openai-agents/README.md) | `@function_tool` & `@tool` wrappers with spending cap |
@@ -288,6 +301,7 @@ curl -sS -X POST https://analyzer.finance/api/v1/agent-sales/a2a \
 | [`examples/mcp_client.py`](./examples/mcp_client.py) | Zero-dependency Python MCP discovery & tool inspection client |
 | [`examples/a2a_client.py`](./examples/a2a_client.py) | Zero-dependency Python A2A (`v1.0` & `v0.3`) discovery & preflight client |
 | [`examples/payloads/`](./examples/payloads/) | Ready-to-use JSON payloads for `signal`, `backtest`, and `optimization` |
+| [`skills/analyzer-finance/SKILL.md`](./skills/analyzer-finance/SKILL.md) | Installable agent skill (`npx skills add HarryAnalyzer/analyzer-agent-api`): workflow, limits, request shapes and reporting rules |
 | [`integrations/claude-cursor/`](./integrations/claude-cursor/README.md) | MCP setup guide & 5 copy-paste quant prompts for Claude Desktop, Claude Code, Cursor & Windsurf |
 | [`integrations/elizaos/`](./integrations/elizaos/README.md) | TypeScript ElizaOS plugin (`analyzerFinancePlugin`) with 4 budget-guarded x402 actions |
 | [`integrations/langchain/`](./integrations/langchain/README.md) | LangChain / LangGraph `StructuredTool` suite (5 preflight-checked tools) |
