@@ -137,6 +137,7 @@ Live directories & marketplaces:
 - **x402:** [x402scan](https://www.x402scan.com/server/analyzer.finance) · [PayAI Bazaar](https://facilitator.payai.network/discovery/resources) · [Poncho](https://tryponcho.com/m/analyzer.finance) · [Agent402](https://agent402.tools/marketplace/tools?q=analyzer.finance)
 - **Agent Commerce:** [Virtuals Protocol ACP](https://app.virtuals.io/acp/agents/01a28506-399d-7b05-b84d-4c68c01ad031?tab=acp) (`cryptoTradingSignal`, `cryptoStrategyBacktest`, `cryptoStrategyOptimization`)
 - **MCP:** [Official MCP Registry](https://registry.modelcontextprotocol.io) · [Glama](https://glama.ai/mcp/connectors/io.github.HarryAnalyzer/analyzer-agent-api) · [MCPTRY](https://mcptry.com/servers/io.github.HarryAnalyzer/analyzer-agent-api)
+- **On-Chain Backtest Proof Registry (BNB Smart Chain):** [`0x3b41Bc373203829e63d4b8a595883837Cf0c7134`](https://bscscan.com/address/0x3b41Bc373203829e63d4b8a595883837Cf0c7134) — MIT zero-custody SHA-256 registry verified on [Sourcify (`exact_match`)](https://sourcify.dev/#/lookup/0x3b41Bc373203829e63d4b8a595883837Cf0c7134) with 3 live sample proofs anchored ([source & ABI](./contracts/))
 
 ---
 

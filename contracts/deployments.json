@@ -1,0 +1,44 @@
+{
+  "contractName": "AnalyzerBacktestProofRegistry",
+  "network": "BNB Smart Chain Mainnet",
+  "caip2": "eip155:56",
+  "chainId": 56,
+  "address": "0x3b41Bc373203829e63d4b8a595883837Cf0c7134",
+  "owner": "0x46f0Dd464C7884dB16d0eC46F779971CfE132f99",
+  "deployer": "0xd5e1d51aeb31a9C1b0DBF9A762654aDF1E53B836",
+  "deployTxHash": "0x15066ae1d0e4f0fc3dadfe19c0e223f46aadf25d221eb31c005d0f82d4bf677f",
+  "deployBlock": 141577628,
+  "seedTxHash": "0x02187d386ebbc2f4b2b1d48fc13c646bf202962c2aaa0b29ab88114838b33f6c",
+  "seedBlock": 141577663,
+  "compilerVersion": "0.8.26+commit.8a97fa7a",
+  "optimizer": {
+    "enabled": true,
+    "runs": 200
+  },
+  "evmVersion": "paris",
+  "constructorArgs": [],
+  "license": "MIT",
+  "bscScanUrl": "https://bscscan.com/address/0x3b41Bc373203829e63d4b8a595883837Cf0c7134",
+  "bscScanSeedTxUrl": "https://bscscan.com/tx/0x02187d386ebbc2f4b2b1d48fc13c646bf202962c2aaa0b29ab88114838b33f6c",
+  "sourcifyUrl": "https://sourcify.dev/#/lookup/0x3b41Bc373203829e63d4b8a595883837Cf0c7134",
+  "sourcifyStatus": "exact_match",
+  "sourcifyVerificationId": "d634fc9a-adc8-45f9-91d9-7421f3f78c53",
+  "anchoredSamples": [
+    {
+      "referenceId": "optimization-sample-1",
+      "product": "optimization",
+      "reportSha256": "0xdfa78c4aeebcce68e871c734d5decbbb585aae3187076adbde25a11f8ccf6067"
+    },
+    {
+      "referenceId": "backtest-sample-1",
+      "product": "backtest",
+      "reportSha256": "0x3b7434975d23df456828cf5f284a90b5bbe09e598220ae45c7294fb884ee0274"
+    },
+    {
+      "referenceId": "signal-sample-1",
+      "product": "signal",
+      "reportSha256": "0xcadeab54a734a8fc09ad44d64547b8b965ff6d5588871ba96979c6b0aefd663c"
+    }
+  ],
+  "deployedAtUtc": "2026-12-26T09:37:30.133Z"
+}
