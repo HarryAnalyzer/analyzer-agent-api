@@ -1,6 +1,6 @@
 # LangChain / LangGraph Integration
 
-Drop 5 budget-guarded **Analyzer Finance Agent API** tools into any LangChain or LangGraph agent with zero signup and automatic `x402 v2` stablecoin settlement across all 6 EVM chains (Base, BSC, Arbitrum, Polygon, Avalanche, Robinhood Chain).
+Drop 5 budget-guarded **Analyzer Finance Agent API** tools into any LangChain or LangGraph agent with zero signup and automatic `x402 v2` stablecoin settlement across all 7 EVM chains (Base, BSC, Arbitrum, Polygon, Avalanche, Robinhood Chain, Arc).
 
 ## Install
 
@@ -16,7 +16,7 @@ from integrations.langchain.analyzer_tools import get_analyzer_tools
 
 tools = get_analyzer_tools(
     evm_private_key=os.environ["EVM_PRIVATE_KEY"],
-    network="eip155:8453",  # Base USDC (or eip155:42161, eip155:56, eip155:137, eip155:43114, eip155:4663)
+    network="eip155:8453",  # Base USDC (or eip155:42161, eip155:56, eip155:137, eip155:43114, eip155:4663, eip155:5042)
     max_order_usd=2.00,     # Hard per-order spending ceiling
 )
 ```

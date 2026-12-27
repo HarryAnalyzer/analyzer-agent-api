@@ -7,7 +7,7 @@ Zero-dependency **Python client** and **MCP stdio bridge** for the [Analyzer Fin
 - **Closed-Candle Technical Signals** — `$0.02 / event` (instant `200 OK`, 5 lookup modes + boolean `AND`/`OR`/`()`/`NOT` expressions, `5m..1w`)
 - **Historical Strategy Backtests** — `$0.02 / day` (`$0.60`/30d, `$7.30`/1y; 4-field shorthand or full inline `strategy_plan`, 1 day to 2 years)
 - **Shared TP/SL Grid Optimization** — `$0.20 / day` (`$6.00`/30d, `$73.00`/1y; 2 to 250 combinations, no per-trial fee)
-- **7 Mainnet Chains (9 Stablecoin Rails):** Base (`USDC`), Solana (`SPL USDC`), BNB Smart Chain (`USDT`, `USDC`, `USD1`), Arbitrum One (`USDC`), Polygon (`Native USDC`), Avalanche C-Chain (`USDC`), and Robinhood Chain (`USDG`).
+- **8 Mainnet Chains (11 Payment Options):** Base (`USDC`), Solana (`SPL USDC`), BNB Smart Chain (`USDT`, `USDC`, `USD1`), Arbitrum One (`USDC`), Polygon (`Native USDC`), Avalanche C-Chain (`USDC`), Robinhood Chain (`USDG`), and Circle's Arc (`USDC`).
 
 No account, no API key, and no manual approval required.
 
@@ -32,7 +32,7 @@ client = AnalyzerAgentClient()
 catalog = client.catalog()
 print("Signal preview rows:", len(catalog["inventory"]), "Prices:", catalog["prices"])
 
-# Paid 1-step x402 purchases ($0.02 to $0.05 USDC on Base, or set network="eip155:42161" / "eip155:4663" / etc.)
+# Paid 1-step x402 purchases ($0.02 to $0.05 USDC on Base, or set network="eip155:42161" / "eip155:4663" / "eip155:5042" / etc.)
 paid_client = AnalyzerAgentClient(evm_private_key="0x...", network="eip155:8453")
 snap = paid_client.buy_snapshot(symbol="BTC/USDT", timeframe="1h")
 print(snap["snapshot"]["verdict"])

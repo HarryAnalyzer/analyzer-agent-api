@@ -16,12 +16,13 @@ This repository hosts **MIT-licensed open-source client tooling** for the [Analy
 
 ## Shipped
 
-- [x] Standard 1-step `x402 v2` support across **7 mainnet chains / 9 stablecoin rails** (Base, Solana, BSC `USDT`/`USDC`/`USD1`, Arbitrum, Polygon, Avalanche, Robinhood Chain `USDG`)
+- [x] Standard 1-step `x402 v2` support across **8 mainnet chains / 11 payment options** (Base, Solana, BSC `USDT`/`USDC`/`USD1`, Arbitrum, Polygon, Avalanche, Robinhood Chain `USDG`, Arc `USDC` and Circle Gateway)
 - [x] Official MCP Registry (`io.github.HarryAnalyzer/analyzer-agent-api`, 21 tools) + `npm` (`analyzer-agent-mcp`) + `PyPI` (`analyzer-agent-api`)
-- [x] Dual-version A2A (`v1.0` & `v0.3`) + ERC-8004 on-chain identities across all 6 EVM chains
+- [x] Dual-version A2A (`v1.0` & `v0.3`) + ERC-8004 on-chain identities across 6 EVM chains
 - [x] AI framework integrations (`Claude`/`Cursor`, `ElizaOS`, `LangChain`, `OpenAI Agents SDK`, `CrewAI`)
 - [x] Autonomous quant research starter agent with dry-run & hard budget caps (`starter-agent/quant_research_agent.py`)
-- [x] Dedicated multi-chain starter covering all 6 EVM chains / 8 EVM rails (`examples/multichain_x402.py`)
+- [x] Dedicated multi-chain starter covering all 7 EVM chains / 9 EVM rails (`examples/multichain_x402.py`)
+- [x] Circle's Arc (`eip155:5042`): gasless EIP-3009 USDC and Circle Gateway nanopayments (`examples/arc_x402.py`)
 
 ## Planned Open-Source Milestones
 

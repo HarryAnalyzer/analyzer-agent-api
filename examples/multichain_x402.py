@@ -1,4 +1,7 @@
-"""Multi-chain x402 v2 starter covering all 6 EVM chains / 8 EVM stablecoin rails.
+"""Multi-chain x402 v2 starter covering all 7 EVM chains / 9 EVM stablecoin rails.
+
+For a Circle Gateway nanopayment on Arc, run:
+    python examples/arc_x402.py --gateway
 
 For Solana SPL USDC (solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp), run:
     python examples/signal_x402_solana.py
@@ -12,6 +15,7 @@ Presets:
     bsc-usdt   -> eip155:56    USDT (Permit2, one-time approve)
     bsc-usdc   -> eip155:56    USDC (Permit2, one-time approve)
     robinhood  -> eip155:4663  USDG (EIP-3009, gasless)
+    arc        -> eip155:5042  USDC (EIP-3009, gasless)
 
 Install:
     pip install eth-account
@@ -80,6 +84,11 @@ CHAIN_PRESETS: dict[str, dict[str, str]] = {
         "network": "eip155:4663",
         "asset": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
         "label": "Robinhood Chain USDG (EIP-3009, gasless)",
+    },
+    "arc": {
+        "network": "eip155:5042",
+        "asset": "0x3600000000000000000000000000000000000000",
+        "label": "Arc USDC (EIP-3009, gasless)",
     },
 }
 

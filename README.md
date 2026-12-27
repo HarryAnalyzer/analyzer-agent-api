@@ -1,6 +1,6 @@
 # Analyzer Finance Agent API (`x402 v2`, `MCP` & `A2A`)
 
-[![Networks: Base · Solana · BSC · Arbitrum · Polygon · Avalanche · Robinhood](https://img.shields.io/badge/Networks-Base%20%7C%20Solana%20%7C%20BSC%20%7C%20Arbitrum%20%7C%20Polygon%20%7C%20Avalanche%20%7C%20Robinhood-0052FF)](https://analyzer.finance/agents/)
+[![Networks: Base · Solana · BSC · Arbitrum · Polygon · Avalanche · Robinhood · Arc](https://img.shields.io/badge/Networks-Base%20%7C%20Solana%20%7C%20BSC%20%7C%20Arbitrum%20%7C%20Polygon%20%7C%20Avalanche%20%7C%20Robinhood%20%7C%20Arc-0052FF)](https://analyzer.finance/agents/)
 [![Protocol: x402 v2](https://img.shields.io/badge/Protocol-x402%20v2-00C805)](https://analyzer.finance/agents/docs/)
 [![MCP: Streamable HTTP](https://img.shields.io/badge/MCP-Streamable%20HTTP-00C805)](https://analyzer.finance/.well-known/mcp/server-card.json)
 [![A2A: v1.0 & v0.3](https://img.shields.io/badge/A2A-v1.0%20%26%20v0.3-00C805)](https://analyzer.finance/.well-known/agent-card.json)
@@ -11,7 +11,7 @@
 [![npm](https://img.shields.io/npm/v/analyzer-agent-mcp?label=npm%20MCP)](https://www.npmjs.com/package/analyzer-agent-mcp)
 [![PyPI](https://img.shields.io/pypi/v/analyzer-agent-api?label=PyPI%20Client)](https://pypi.org/project/analyzer-agent-api/)
 
-Permissionless **multi-network stablecoin (`x402 v2` across Base, Solana, BNB Smart Chain, Arbitrum, Polygon, Avalanche, and Robinhood Chain)**, **Streamable HTTP MCP**, and **A2A (`v1.0` & `v0.3`)** market intelligence API for autonomous AI agents:
+Permissionless **multi-network stablecoin (`x402 v2` across Base, Solana, BNB Smart Chain, Arbitrum, Polygon, Avalanche, Robinhood Chain, and Arc)**, **Streamable HTTP MCP**, and **A2A (`v1.0` & `v0.3`)** market intelligence API for autonomous AI agents:
 
 - **Market Technical, Behavioral & Verdict Snapshot** — `$0.05` per call (instant `200 OK`, 100% PostgreSQL TA/MTF/regime/verdict snapshot, never `409` on quiet candles)
 - **Cross-Venue Perp Funding, OI & Arbitrage Snapshot** — `$0.05` per call (instant `200 OK`, 8 venues: Binance USDT-M, Bybit, OKX, Bitget, Hyperliquid, dYdX, Orderly & Lighter — single-symbol or `top_arb` scanner)
@@ -22,7 +22,7 @@ Permissionless **multi-network stablecoin (`x402 v2` across Base, Solana, BNB Sm
 - **Shared TP/SL Parameter Grid Optimization** — `$0.20` per day (`$6.00`/30d, `$73.00`/365d; 2 to 250 combos, zero per-trial fee; defaults to 25-combo symmetric TP/SL grid)
 - **Prepaid Credit Packs** — pay `$5`, `$25` or `$100` once, get `$5.50`, `$30` or `$130` of credit, then pay any call above with an `X-Credit-Token` header and no new on-chain payment
 
-**No account, no API key, no manual spending mandate, and no custom x402 adapter required.** Standard `x402 v2` clients (`@x402/fetch`, `@x402/evm`, `@x402/svm`, `x402-axios`, `x402-python`, PayAI, Ultravioleta DAO, Coinbase Bazaar) work out of the box across all 7 mainnet chains with facilitator-sponsored gas.
+**No account, no API key, no manual spending mandate, and no custom x402 adapter required.** Standard `x402 v2` clients (`@x402/fetch`, `@x402/evm`, `@x402/svm`, `x402-axios`, `x402-python`, PayAI, Ultravioleta DAO, Coinbase Bazaar) work out of the box across all 8 mainnet chains with facilitator-sponsored gas. On Circle's Arc, buyers can also pay with a **Circle Gateway nanopayment** ([how](#pay-on-arc)).
 
 ---
 
@@ -48,7 +48,7 @@ Permissionless **multi-network stablecoin (`x402 v2` across Base, Solana, BNB Sm
 
 ## Pricing & Supported Networks
 
-All prices are denominated in USD stablecoins (`USDC`, `USDT`, `USD1`, `USDG`, scheme `exact`) and all 9 rails across 7 mainnet chains run with facilitator-sponsored gas:
+All prices are denominated in USD stablecoins (`USDC`, `USDT`, `USD1`, `USDG`, scheme `exact`) and all 11 payment options across 8 mainnet chains run without gas for the buyer on each call:
 
 | Network | CAIP-2 ID | Token / Mint | Authorization Method | Buyer Gas |
 |---|---|---|---|---|
@@ -61,11 +61,48 @@ All prices are denominated in USD stablecoins (`USDC`, `USDT`, `USD1`, `USDG`, s
 | Polygon | `eip155:137` | Native USDC `0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359` (6d) | EIP-3009 `TransferWithAuthorization` (`USD Coin`, v2) | None (gasless) |
 | Avalanche C-Chain | `eip155:43114` | USDC `0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E` (6d) | EIP-3009 `TransferWithAuthorization` (`USD Coin`, v2) | None (gasless) |
 | Robinhood Chain | `eip155:4663` | USDG `0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168` (6d) | EIP-3009 `TransferWithAuthorization` (`Global Dollar`, v1) | None (gasless) |
+| Arc | `eip155:5042` | USDC `0x3600000000000000000000000000000000000000` (6d) | EIP-3009 `TransferWithAuthorization` (`USDC`, v2) | None (gasless) |
+| Arc | `eip155:5042` | USDC, from a Circle Gateway balance | Circle Gateway nanopayment (`GatewayWalletBatched`, v1) | None on each call (one deposit) |
 
 **Client signing notes (mainnet-verified):**
-- **Zero-gas rails:** Base, Arbitrum, Polygon (native USDC — not bridged `USDC.e`), Avalanche, BSC `USD1`, Robinhood Chain `USDG` (`Global Dollar`, v1), and Solana require **no native gas token** in the buyer wallet — only `>= $0.02` of the selected stablecoin.
+- **Zero-gas rails:** Base, Arbitrum, Polygon (native USDC — not bridged `USDC.e`), Avalanche, BSC `USD1`, Robinhood Chain `USDG` (`Global Dollar`, v1), Arc `USDC` (`USDC`, v2), and Solana require **no native gas token** in the buyer wallet — only `>= $0.02` of the selected stablecoin.
 - **BSC `USDT` / `USDC` (Permit2):** Require a one-time on-chain `approve(0x000000000022D473030F116dDEE9F6B43aC78BA3, max)` on BSC; every subsequent x402 purchase is gasless via `x402ExactPermit2Proxy` (`0x402085c248EeA27D92E8b30b2C58ed07f9E20001`) using `Witness(address to,uint256 validAfter)` and 18-decimal atomic amounts.
 - **Solana custom builders:** Use `SetComputeUnitLimit` of `20_000` CUs (higher limits such as `200_000` are rejected by the facilitator), `SetComputeUnitPrice` of `1` microlamport, followed by SPL `TransferChecked` (6 decimals) with `extra.feePayer` as transaction fee payer.
+
+### Pay on Arc
+
+Arc is Circle's network, and USDC is its gas token. Every paid route offers two Arc options in the same `402`, at the same price. Pick one by `extra.name`:
+
+| | Plain x402 transfer | Circle Gateway nanopayment |
+|---|---|---|
+| `extra.name` | `USDC` (version `2`) | `GatewayWalletBatched` (version `1`) |
+| The buyer needs | USDC on Arc | A Gateway balance on Arc (one deposit covers many calls) |
+| The buyer signs | EIP-3009 on the USDC contract | EIP-3009 on `extra.verifyingContract`, valid for at least 7 days |
+| Settlement | One transaction on Arc | Circle accepts it at once and settles in batches |
+
+```bash
+# Look at both options. Spends nothing.
+python examples/arc_x402.py
+
+# Pay $0.05 for a market snapshot, first the plain way, then from a Gateway balance
+EVM_PRIVATE_KEY=0x... python examples/arc_x402.py --pay
+EVM_PRIVATE_KEY=0x... python examples/arc_x402.py --deposit 0.5      # once
+EVM_PRIVATE_KEY=0x... python examples/arc_x402.py --gateway --pay
+
+# Or let a Circle agent wallet pay (npm install -g @circle-fin/cli)
+circle gateway deposit --amount 1 --address 0xYourAgentWallet --chain ARC --method direct   # once
+circle services pay "https://analyzer.finance/api/v1/agent-sales/x402/snapshot?symbol=BTC/USDT&timeframe=1h" \
+  --address 0xYourAgentWallet --chain ARC --max-amount 0.05
+```
+
+In TypeScript, use `BatchEvmScheme` from `@circle-fin/x402-batching` for the Gateway option.
+
+Both options were paid and delivered on Arc mainnet on 2026-12-27 (our own test purchases of a `$0.05` market snapshot):
+
+| Option | Proof |
+|---|---|
+| Plain x402 transfer | Transaction [`0x417b9b19…fafa0c2c`](https://explorer.arc.io/tx/0x417b9b19b2a917d88cbdb55cc18fb64122773843089c1dd7d1f1fb05fafa0c2c) |
+| Circle Gateway nanopayment | Transfer `8c83e602-bfbe-4981-8e56-ca15e26bca23`: [Circle record](https://gateway-api.circle.com/v1/x402/transfers/8c83e602-bfbe-4981-8e56-ca15e26bca23) · [order receipt](https://analyzer.finance/agents/explorer/?q=8c83e602-bfbe-4981-8e56-ca15e26bca23) |
 
 | Product | Unit Price | 30 Days | 90 Days | 1 Year (365d) | Delivery |
 |---|---:|---:|---:|---:|---|
@@ -178,7 +215,8 @@ Drop deterministic backtesting (`$0.60` / 30d, `$1.80` / 90d), flat-rate 250-com
 | **LangChain / LangGraph** | [`integrations/langchain/`](./integrations/langchain/README.md) | 5 `StructuredTool` wrappers with free `/strategy-preflight` |
 | **OpenAI Agents SDK & CrewAI** | [`integrations/openai-agents/`](./integrations/openai-agents/README.md) | `@function_tool` & `@tool` wrappers with spending cap |
 | **Autonomous Quant Starter Agent** | [`starter-agent/quant_research_agent.py`](./starter-agent/README.md) | CLI agent: `dry-run` → `signal` → `research --optimize` |
-| **7-Chain / 9-Rail Starter** | [`examples/multichain_x402.py`](./examples/multichain_x402.py) | Presets for Base, Arbitrum, Avalanche, Polygon, BSC (`USD1`/`USDT`/`USDC`), Robinhood (`USDG`) |
+| **Multi-Chain Starter** | [`examples/multichain_x402.py`](./examples/multichain_x402.py) | Presets for Base, Arbitrum, Avalanche, Polygon, BSC (`USD1`/`USDT`/`USDC`), Robinhood (`USDG`), Arc (`USDC`) |
+| **Arc & Circle Gateway Starter** | [`examples/arc_x402.py`](./examples/arc_x402.py) | Both ways to pay on Arc: plain x402 USDC and a Circle Gateway nanopayment |
 
 ### 1. Free Discovery & Validation (Zero Cost)
 
@@ -220,7 +258,7 @@ Signals are always evaluated strictly on the **latest finalized closed candle** 
 The same `AND`/`OR`/`()`/`NOT` boolean pattern syntax (or nested AST `combinator` nodes) is supported inside `strategy_plan` for both `backtest` and `optimization`.
 
 1. Call the endpoint without a payment header to receive `402 Payment Required` with Base64 header `PAYMENT-REQUIRED` containing every active chain in `accepts[]`.
-2. Pick any supported chain/asset from `accepts[]`: sign EIP-3009 (Base/Arbitrum/Polygon/Avalanche USDC, BSC USD1, or Robinhood Chain USDG), Permit2 `PermitWitnessTransferFrom` (BSC USDT/USDC), or a partially-signed SPL `TransferChecked` transaction using `extra.feePayer` (Solana).
+2. Pick any supported chain/asset from `accepts[]`: sign EIP-3009 (Base/Arbitrum/Polygon/Avalanche/Arc USDC, BSC USD1, or Robinhood Chain USDG), a Circle Gateway nanopayment (Arc), Permit2 `PermitWitnessTransferFrom` (BSC USDT/USDC), or a partially-signed SPL `TransferChecked` transaction using `extra.feePayer` (Solana).
 3. Retry the exact same request with header `PAYMENT-SIGNATURE` (or `X-PAYMENT`).
 
 - **Signals** return `200 OK` immediately with `PAYMENT-RESPONSE`, `order_token`, and the verified closed-candle event.
@@ -293,9 +331,10 @@ curl -sS -X POST https://analyzer.finance/api/v1/agent-sales/a2a \
 
 | File | Description |
 |---|---|
-| [`examples/signal_x402.py`](./examples/signal_x402.py) | Standalone Python 1-step x402 EVM signal purchase (EIP-3009 & Permit2 across Base, BSC, Arbitrum, Polygon, Avalanche, Robinhood Chain) |
+| [`examples/signal_x402.py`](./examples/signal_x402.py) | Standalone Python 1-step x402 EVM signal purchase (EIP-3009 & Permit2 across Base, BSC, Arbitrum, Polygon, Avalanche, Robinhood Chain, Arc) |
 | [`examples/credit_pack_x402.py`](./examples/credit_pack_x402.py) | Buys a prepaid credit pack (`$5`, `$25`, `$100`) with one x402 payment and reads the balance; later calls need only `X-Credit-Token` |
-| [`examples/multichain_x402.py`](./examples/multichain_x402.py) | Multi-chain preset CLI covering all 6 EVM chains / 8 EVM rails (with `--dry-run` default and `--pay`) |
+| [`examples/multichain_x402.py`](./examples/multichain_x402.py) | Multi-chain preset CLI covering all 7 EVM chains / 9 EVM rails (with `--dry-run` default and `--pay`) |
+| [`examples/arc_x402.py`](./examples/arc_x402.py) | Arc client: plain x402 USDC or a Circle Gateway nanopayment (dry run by default, `--deposit`, `--gateway`, `--pay`) |
 | [`examples/signal_x402_solana.py`](./examples/signal_x402_solana.py) | Standalone Python 1-step x402 Solana signal purchase (`$0.02` SPL USDC, gas sponsored) |
 | [`examples/backtest_and_optimize_x402.py`](./examples/backtest_and_optimize_x402.py) | Standalone Python inline-rule backtest + shared TP/SL optimization with live progress polling |
 | [`examples/signal_x402.ts`](./examples/signal_x402.ts) | Minimal TypeScript `@x402/fetch` multi-network client example (`@x402/evm` + optional `@x402/svm`) |

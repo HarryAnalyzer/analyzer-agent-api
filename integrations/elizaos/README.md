@@ -1,6 +1,6 @@
 # ElizaOS Plugin (`analyzerFinancePlugin`)
 
-Give any ElizaOS agent zero-signup access to **Analyzer Finance Agent API** via standard `x402 v2` stablecoin payments across **7 mainnet chains (9 rails)**: Base, Solana, BNB Smart Chain (`USDT`, `USDC`, `USD1`), Arbitrum One, Polygon, Avalanche C-Chain, and Robinhood Chain (`USDG`).
+Give any ElizaOS agent zero-signup access to **Analyzer Finance Agent API** via standard `x402 v2` stablecoin payments across **8 mainnet chains (11 payment options)**: Base, Solana, BNB Smart Chain (`USDT`, `USDC`, `USD1`), Arbitrum One, Polygon, Avalanche C-Chain, Robinhood Chain (`USDG`), and Arc (`USDC`).
 
 ## Install Dependencies
 
