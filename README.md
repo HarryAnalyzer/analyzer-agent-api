@@ -1,6 +1,6 @@
 # Analyzer Finance Agent API (`x402 v2`, `MCP` & `A2A`)
 
-[![Networks: Base · Solana · BSC · Arbitrum · Polygon · Avalanche · Robinhood · Arc](https://img.shields.io/badge/Networks-Base%20%7C%20Solana%20%7C%20BSC%20%7C%20Arbitrum%20%7C%20Polygon%20%7C%20Avalanche%20%7C%20Robinhood%20%7C%20Arc-0052FF)](https://analyzer.finance/agents/)
+[![Networks: Base · Solana · BSC · Arbitrum · Polygon · Avalanche · Robinhood · Arc · X Layer](https://img.shields.io/badge/Networks-Base%20%7C%20Solana%20%7C%20BSC%20%7C%20Arbitrum%20%7C%20Polygon%20%7C%20Avalanche%20%7C%20Robinhood%20%7C%20Arc%20%7C%20X%20Layer-0052FF)](https://analyzer.finance/agents/)
 [![Protocol: x402 v2](https://img.shields.io/badge/Protocol-x402%20v2-00C805)](https://analyzer.finance/agents/docs/)
 [![MCP: Streamable HTTP](https://img.shields.io/badge/MCP-Streamable%20HTTP-00C805)](https://analyzer.finance/.well-known/mcp/server-card.json)
 [![A2A: v1.0 & v0.3](https://img.shields.io/badge/A2A-v1.0%20%26%20v0.3-00C805)](https://analyzer.finance/.well-known/agent-card.json)
@@ -11,7 +11,7 @@
 [![npm](https://img.shields.io/npm/v/analyzer-agent-mcp?label=npm%20MCP)](https://www.npmjs.com/package/analyzer-agent-mcp)
 [![PyPI](https://img.shields.io/pypi/v/analyzer-agent-api?label=PyPI%20Client)](https://pypi.org/project/analyzer-agent-api/)
 
-Permissionless **multi-network stablecoin (`x402 v2` across Base, Solana, BNB Smart Chain, Arbitrum, Polygon, Avalanche, Robinhood Chain, and Arc)**, **Streamable HTTP MCP**, and **A2A (`v1.0` & `v0.3`)** market intelligence API for autonomous AI agents:
+Permissionless **multi-network stablecoin (`x402 v2` across Base, Solana, BNB Smart Chain, Arbitrum, Polygon, Avalanche, Robinhood Chain, Arc, and X Layer)**, **Streamable HTTP MCP**, and **A2A (`v1.0` & `v0.3`)** market intelligence API for autonomous AI agents:
 
 - **Market Technical, Behavioral & Verdict Snapshot** — `$0.05` per call (instant `200 OK`, 100% PostgreSQL TA/MTF/regime/verdict snapshot, never `409` on quiet candles)
 - **Cross-Venue Perp Funding, OI & Arbitrage Snapshot** — `$0.05` per call (instant `200 OK`, 7 venues: Binance USDT-M, Bybit, OKX, Bitget, Hyperliquid, dYdX & Lighter — single-symbol or `top_arb` scanner)
@@ -33,7 +33,7 @@ Permissionless **multi-network stablecoin (`x402 v2` across Base, Solana, BNB Sm
 
 One page for each product, with inputs, a request and an example answer: <https://analyzer.finance/agents/products/>
 
-**No account, no API key, no manual spending mandate, and no custom x402 adapter required.** Standard `x402 v2` clients (`@x402/fetch`, `@x402/evm`, `@x402/svm`, `x402-axios`, `x402-python`, PayAI, Ultravioleta DAO, Coinbase Bazaar) work out of the box across all 8 mainnet chains with facilitator-sponsored gas. On Circle's Arc, buyers can also pay with a **Circle Gateway nanopayment** ([how](#pay-on-arc)).
+**No account, no API key, no manual spending mandate, and no custom x402 adapter required.** Standard `x402 v2` clients (`@x402/fetch`, `@x402/evm`, `@x402/svm`, `x402-axios`, `x402-python`, PayAI, Ultravioleta DAO, Coinbase Bazaar) work out of the box across all 9 mainnet chains with facilitator-sponsored gas. On Circle's Arc, buyers can also pay with a **Circle Gateway nanopayment** ([how](#pay-on-arc)).
 
 ---
 
@@ -59,7 +59,7 @@ One page for each product, with inputs, a request and an example answer: <https:
 
 ## Pricing & Supported Networks
 
-All prices are denominated in USD stablecoins (`USDC`, `USDT`, `USD1`, `USDG`, scheme `exact`) and all 11 payment options across 8 mainnet chains run without gas for the buyer on each call:
+All prices are denominated in USD stablecoins (`USDC`, `USDT`, `USDT0`, `USD1`, `USDG`, scheme `exact`) and all 14 payment options across 9 mainnet chains run without gas for the buyer on each call:
 
 | Network | CAIP-2 ID | Token / Mint | Authorization Method | Buyer Gas |
 |---|---|---|---|---|
@@ -74,9 +74,12 @@ All prices are denominated in USD stablecoins (`USDC`, `USDT`, `USD1`, `USDG`, s
 | Robinhood Chain | `eip155:4663` | USDG `0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168` (6d) | EIP-3009 `TransferWithAuthorization` (`Global Dollar`, v1) | None (gasless) |
 | Arc | `eip155:5042` | USDC `0x3600000000000000000000000000000000000000` (6d) | EIP-3009 `TransferWithAuthorization` (`USDC`, v2) | None (gasless) |
 | Arc | `eip155:5042` | USDC, from a Circle Gateway balance | Circle Gateway nanopayment (`GatewayWalletBatched`, v1) | None on each call (one deposit) |
+| X Layer | `eip155:196` | USDG `0x4ae46a509F6b1D9056937BA4500cb143933D2dc8` (6d) | EIP-3009 `TransferWithAuthorization` (`Global Dollar`, v1) | None (gasless) |
+| X Layer | `eip155:196` | USDT0 `0x779Ded0c9e1022225f8E0630b35a9b54bE713736` (6d) | EIP-3009 `TransferWithAuthorization` (`USD₮0`, v1) | None (gasless) |
+| X Layer | `eip155:196` | USDC `0x74b7F16337b8972027F6196A17a631aC6dE26d22` (6d) | EIP-3009 `TransferWithAuthorization` (`USD Coin`, v2) | None (gasless) |
 
 **Client signing notes (mainnet-verified):**
-- **Zero-gas rails:** Base, Arbitrum, Polygon (native USDC — not bridged `USDC.e`), Avalanche, BSC `USD1`, Robinhood Chain `USDG` (`Global Dollar`, v1), Arc `USDC` (`USDC`, v2), and Solana require **no native gas token** in the buyer wallet — only `>= $0.02` of the selected stablecoin.
+- **Zero-gas rails:** Base, Arbitrum, Polygon (native USDC — not bridged `USDC.e`), Avalanche, BSC `USD1`, Robinhood Chain `USDG` (`Global Dollar`, v1), Arc `USDC` (`USDC`, v2), X Layer (`USDG`, `USDT0`, `USDC`), and Solana require **no native gas token** in the buyer wallet — only `>= $0.005` of the selected stablecoin.
 - **BSC `USDT` / `USDC` (Permit2):** Require a one-time on-chain `approve(0x000000000022D473030F116dDEE9F6B43aC78BA3, max)` on BSC; every subsequent x402 purchase is gasless via `x402ExactPermit2Proxy` (`0x402085c248EeA27D92E8b30b2C58ed07f9E20001`) using `Witness(address to,uint256 validAfter)` and 18-decimal atomic amounts.
 - **Solana custom builders:** Use `SetComputeUnitLimit` of `20_000` CUs (higher limits such as `200_000` are rejected by the facilitator), `SetComputeUnitPrice` of `1` microlamport, followed by SPL `TransferChecked` (6 decimals) with `extra.feePayer` as transaction fee payer.
 
@@ -295,7 +298,7 @@ Signals are always evaluated strictly on the **latest finalized closed candle** 
 The same `AND`/`OR`/`()`/`NOT` boolean pattern syntax (or nested AST `combinator` nodes) is supported inside `strategy_plan` for both `backtest` and `optimization`.
 
 1. Call the endpoint without a payment header to receive `402 Payment Required` with Base64 header `PAYMENT-REQUIRED` containing every active chain in `accepts[]`.
-2. Pick any supported chain/asset from `accepts[]`: sign EIP-3009 (Base/Arbitrum/Polygon/Avalanche/Arc USDC, BSC USD1, or Robinhood Chain USDG), a Circle Gateway nanopayment (Arc), Permit2 `PermitWitnessTransferFrom` (BSC USDT/USDC), or a partially-signed SPL `TransferChecked` transaction using `extra.feePayer` (Solana).
+2. Pick any supported chain/asset from `accepts[]`: sign EIP-3009 (Base/Arbitrum/Polygon/Avalanche/Arc USDC, BSC USD1, Robinhood Chain USDG, or X Layer USDG/USDT0/USDC), a Circle Gateway nanopayment (Arc), Permit2 `PermitWitnessTransferFrom` (BSC USDT/USDC), or a partially-signed SPL `TransferChecked` transaction using `extra.feePayer` (Solana).
 3. Retry the exact same request with header `PAYMENT-SIGNATURE` (or `X-PAYMENT`).
 
 - **Signals** return `200 OK` immediately with `PAYMENT-RESPONSE`, `order_token`, and the verified closed-candle event.

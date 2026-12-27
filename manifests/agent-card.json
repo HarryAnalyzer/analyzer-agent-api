@@ -1,6 +1,6 @@
 {
   "name": "Analyzer Finance Agent API",
-  "description": "Permissionless multi-network x402 v2 (Base, Solana, BNB Smart Chain, Arbitrum, Polygon, Avalanche, Robinhood Chain, and Arc), MCP (v1.6.0, 56 tools), and A2A trading intelligence service: closed-candle signals ($0.02/event), market TA/verdict snapshots ($0.05/call), 7-venue perp funding/carry/arb ($0.05/call), EVM/Solana token scam-risk checks ($0.02/call), wallet address and x402 seller checks, funding for one coin, indicator values, market movers, prediction-market search and DeFi yields ($0.01/call), correlation matrix and market regime ($0.02/call), stablecoin pegs and network fees ($0.005/call), Morpho vault lending: a vault list and a position reading ($0.01/call) and unsigned deposit and withdraw transactions that the buyer signs ($0.02/call), stock, ETF and index data: a quote ($0.005/call), indicator values ($0.01/call) and a correlation matrix ($0.02/call), an unsigned Polymarket order that the buyer signs ($0.02/call), Polymarket & Kalshi prediction-market arbitrage ($0.05/call), historical backtests ($0.02/day), and shared TP/SL grid optimization ($0.20/day). Prepaid credit packs ($5, $25, $100) pay any call with an X-Credit-Token header. Over HTTP and MCP also: alert plans with a signed webhook ($19 for 7 days, $79 for 30 days) and free swap routes with a token check. Every check reports findings only. No account or API key required.",
+  "description": "Permissionless multi-network x402 v2 (Base, Solana, BNB Smart Chain, Arbitrum, Polygon, Avalanche, Robinhood Chain, Arc, and X Layer), MCP (v1.6.0, 56 tools), and A2A trading intelligence service: closed-candle signals ($0.02/event), market TA/verdict snapshots ($0.05/call), 7-venue perp funding/carry/arb ($0.05/call), EVM/Solana token scam-risk checks ($0.02/call), wallet address and x402 seller checks, funding for one coin, indicator values, market movers, prediction-market search and DeFi yields ($0.01/call), correlation matrix and market regime ($0.02/call), stablecoin pegs and network fees ($0.005/call), Morpho vault lending: a vault list and a position reading ($0.01/call) and unsigned deposit and withdraw transactions that the buyer signs ($0.02/call), stock, ETF and index data: a quote ($0.005/call), indicator values ($0.01/call) and a correlation matrix ($0.02/call), an unsigned Polymarket order that the buyer signs ($0.02/call), Polymarket & Kalshi prediction-market arbitrage ($0.05/call), historical backtests ($0.02/day), and shared TP/SL grid optimization ($0.20/day). Prepaid credit packs ($5, $25, $100) pay any call with an X-Credit-Token header. Over HTTP and MCP also: alert plans with a signed webhook ($19 for 7 days, $79 for 30 days) and free swap routes with a token check. Every check reports findings only. No account or API key required.",
   "version": "2.0.0",
   "protocolVersion": "0.3.0",
   "url": "https://analyzer.finance/api/v1/agent-sales/a2a",
@@ -31,7 +31,7 @@
     "extensions": [
       {
         "uri": "https://x402.org/spec/v2",
-        "description": "Permissionless multi-network exact x402 v2 payments across Base (eip155:8453), Solana (solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp), BNB Smart Chain (eip155:56 — USDT/USDC Permit2 & USD1 EIP-3009), Arbitrum (eip155:42161), Polygon (eip155:137), Avalanche (eip155:43114), Robinhood Chain (eip155:4663 — USDG EIP-3009), and Arc (eip155:5042 — USDC EIP-3009 or Circle Gateway nanopayment) via standard PAYMENT-REQUIRED / PAYMENT-SIGNATURE / PAYMENT-RESPONSE headers.",
+        "description": "Permissionless multi-network exact x402 v2 payments across Base (eip155:8453), Solana (solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp), BNB Smart Chain (eip155:56 — USDT/USDC Permit2 & USD1 EIP-3009), Arbitrum (eip155:42161), Polygon (eip155:137), Avalanche (eip155:43114), Robinhood Chain (eip155:4663 — USDG EIP-3009), Arc (eip155:5042 — USDC EIP-3009 or Circle Gateway nanopayment), and X Layer (eip155:196 — USDG/USDT0/USDC EIP-3009) via standard PAYMENT-REQUIRED / PAYMENT-SIGNATURE / PAYMENT-RESPONSE headers.",
         "required": false,
         "params": {
           "protocol": "x402",
@@ -46,7 +46,8 @@
             "eip155:137",
             "eip155:43114",
             "eip155:4663",
-            "eip155:5042"
+            "eip155:5042",
+            "eip155:196"
           ],
           "asset": "USDC",
           "tokenAddress": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
@@ -62,7 +63,12 @@
             "eip155:137": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
             "eip155:43114": "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E",
             "eip155:4663": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
-            "eip155:5042": "0x3600000000000000000000000000000000000000"
+            "eip155:5042": "0x3600000000000000000000000000000000000000",
+            "eip155:196": {
+              "USDG": "0x4ae46a509F6b1D9056937BA4500cb143933D2dc8",
+              "USDT0": "0x779Ded0c9e1022225f8E0630b35a9b54bE713736",
+              "USDC": "0x74b7F16337b8972027F6196A17a631aC6dE26d22"
+            }
           },
           "standardRandomNonceSupported": true,
           "finalSale": true,
@@ -86,7 +92,7 @@
       },
       {
         "uri": "https://github.com/google-agentic-commerce/a2a-x402/blob/main/spec/v0.1",
-        "description": "A2A x402 payment in message metadata (x402.payment.status, x402.payment.required, x402.payment.payload, x402.payment.receipts) with x402 v2 objects, supporting permissionless multi-network stablecoin settlement (Base USDC, Solana USDC, BSC USDT/USDC/USD1, Arbitrum USDC, Polygon USDC, Avalanche USDC, Robinhood Chain USDG, Arc USDC).",
+        "description": "A2A x402 payment in message metadata (x402.payment.status, x402.payment.required, x402.payment.payload, x402.payment.receipts) with x402 v2 objects, supporting permissionless multi-network stablecoin settlement (Base USDC, Solana USDC, BSC USDT/USDC/USD1, Arbitrum USDC, Polygon USDC, Avalanche USDC, Robinhood Chain USDG, Arc USDC, X Layer USDG/USDT0/USDC).",
         "required": false
       },
       {
@@ -139,7 +145,7 @@
     {
       "id": "closed-candle-technical-signals",
       "name": "Closed-Candle Technical Pattern Signals",
-      "description": "Verified latest closed-candle Binance USDT-M futures technical pattern detections ($0.02/event) with instant multi-network x402 v2 settlement (Base, Solana, BNB Smart Chain, Arbitrum, Polygon, Avalanche, Robinhood Chain, Arc). Evaluated strictly on the latest finalized closed candle of the requested timeframe (no max_age_seconds); supports symbol+pattern, symbol-only (all fired patterns), pattern-only (all matching symbols), and boolean AND/OR/()/NOT pattern_expression.",
+      "description": "Verified latest closed-candle Binance USDT-M futures technical pattern detections ($0.02/event) with instant multi-network x402 v2 settlement (Base, Solana, BNB Smart Chain, Arbitrum, Polygon, Avalanche, Robinhood Chain, Arc, X Layer). Evaluated strictly on the latest finalized closed candle of the requested timeframe (no max_age_seconds); supports symbol+pattern, symbol-only (all fired patterns), pattern-only (all matching symbols), and boolean AND/OR/()/NOT pattern_expression.",
       "tags": [
         "crypto",
         "signals",
