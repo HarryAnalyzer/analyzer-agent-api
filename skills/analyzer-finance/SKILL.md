@@ -1,6 +1,6 @@
 ---
 name: analyzer-finance
-description: Test a crypto trading idea on history before risking money, and run quick market checks, through the Analyzer Finance pay-per-call API. Use this skill whenever the user wants to backtest a strategy or entry rule on crypto futures, tune stop-loss and take-profit levels, compare perpetual funding rates or open interest across venues (Binance, Bybit, OKX, Bitget, Hyperliquid, dYdX, Orderly, Lighter), check a token for honeypot or liquidity risk before a swap, scan closed-candle technical signals, or look for Polymarket and Kalshi price gaps, even if they do not name Analyzer. Validation and samples are free. Data and tests are paid per call in stablecoins.
+description: Test a crypto trading idea on history before risking money, and run quick market checks, through the Analyzer Finance pay-per-call API. Use this skill whenever the user wants to backtest a strategy or entry rule on crypto futures, tune stop-loss and take-profit levels, compare perpetual funding rates or open interest across venues (Binance, Bybit, OKX, Bitget, Hyperliquid, dYdX, Lighter), check a token, a wallet address or an x402 seller for risk before a payment, read DeFi yields, stablecoin pegs or network fees, scan closed-candle technical signals, or look for Polymarket and Kalshi price gaps, even if they do not name Analyzer. Validation and samples are free. Data and tests are paid per call in stablecoins.
 license: MIT
 ---
 
@@ -18,9 +18,13 @@ This skill tells you how to use it well: check for free, show the price, pay onl
 | `optimization` | The same strategy across 2 to 250 stop-loss and take-profit combinations, with every trial returned | $0.20 per day of history ($6.00 for 30 days), no fee per combination |
 | `signal` | The named patterns that fired on the latest closed candle | $0.02 |
 | `snapshot` | Technical, multi-timeframe and risk verdict for one symbol | $0.05 |
-| `derivatives` | Funding, open interest, basis and funding-rate gaps across 8 perpetual venues | $0.05 |
-| `token_security` | A PASS, CAUTION or BLOCK check for an EVM or Solana token before a swap | $0.02 |
+| `derivatives` | Funding, open interest, basis and funding-rate gaps across 7 perpetual venues | $0.05 |
+| `token_security` | A scam-risk check of an EVM, Arc or Solana token before a swap: a warning level (none, warning, severe) and each finding. It warns, and the buyer decides | $0.02 |
 | `prediction_arb` | Polymarket and Kalshi price gaps, search and 24-hour movers | $0.05 |
+| `address_risk`, `seller_check` | Flags of one EVM address, or a read of another x402 seller before a payment. Findings only | $0.01 |
+| `funding`, `indicators`, `movers`, `prediction_search`, `yields` | Funding of one coin on each venue, indicator values, market movers, prediction markets by text, DeFi pools by yield | $0.01 |
+| `correlation`, `market_regime` | Correlation and risk of 2 to 10 markets, or one read of the whole market | $0.02 |
+| `stablecoins`, `gas` | Stablecoin prices and peg deviation, or gas price and USD cost on 8 EVM chains | $0.005 |
 
 Prices can change. The live catalog is the source of truth, and the free validation call returns the exact price of a request. If a number in this file differs from the catalog, the catalog is right.
 
@@ -143,12 +147,23 @@ Optimization. The default grid is 5 stop-loss values by 5 take-profit values, ra
 Instant checks:
 
 ```text
-GET /x402/derivatives?symbol=BTC/USDT                         one pair across 8 venues
+GET /x402/derivatives?symbol=BTC/USDT                         one pair across 7 venues
 GET /x402/derivatives?mode=top_arb&limit=20                   the largest funding-rate gaps
 GET /x402/signal?timeframe=1h&symbol=BTC/USDT                 every pattern that fired on the latest closed 1h candle
 GET /x402/snapshot?symbol=BTC/USDT&timeframe=1h
 GET /x402/token-security?chain=base&token_address=0x...
 GET /x402/prediction-arb?mode=top_arb                         also mode=search&query=... and mode=movers
+GET /x402/funding?symbol=BTC/USDT                             funding of one coin on each venue
+GET /x402/indicators?symbol=BTC/USDT&timeframe=1h             RSI, MACD, EMA, ATR, bands, VWAP
+GET /x402/correlation?symbols=BTC,ETH,SOL                     correlation and risk of 2 to 10 markets
+GET /x402/movers?window=24h                                   gainers, losers, most traded
+GET /x402/market-regime                                       one read of the whole market
+GET /x402/prediction-search?query=fed+rate                    Polymarket and Kalshi markets by text
+GET /x402/yields?asset=USDC&chain=base                        DeFi pools by yield
+GET /x402/stablecoins                                         stablecoin prices and peg deviation
+GET /x402/gas                                                 gas price and USD cost on 8 EVM chains
+GET /x402/address-risk?chain=base&address=0x...               flags of one EVM address
+GET /x402/seller-check?url=https://...                        another x402 seller, read before a payment
 ```
 
 A market-wide signal scan that matches no symbol answers `409` and costs nothing.

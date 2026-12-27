@@ -14,13 +14,24 @@
 Permissionless **multi-network stablecoin (`x402 v2` across Base, Solana, BNB Smart Chain, Arbitrum, Polygon, Avalanche, Robinhood Chain, and Arc)**, **Streamable HTTP MCP**, and **A2A (`v1.0` & `v0.3`)** market intelligence API for autonomous AI agents:
 
 - **Market Technical, Behavioral & Verdict Snapshot** — `$0.05` per call (instant `200 OK`, 100% PostgreSQL TA/MTF/regime/verdict snapshot, never `409` on quiet candles)
-- **Cross-Venue Perp Funding, OI & Arbitrage Snapshot** — `$0.05` per call (instant `200 OK`, 8 venues: Binance USDT-M, Bybit, OKX, Bitget, Hyperliquid, dYdX, Orderly & Lighter — single-symbol or `top_arb` scanner)
-- **Pre-Trade Token Security & DEX Liquidity Audit** — `$0.02` per call (EVM & Solana; `PASS` / `CAUTION` / `BLOCK` decision with honeypot, impersonator, liquidity and volume checks; read-only)
+- **Cross-Venue Perp Funding, OI & Arbitrage Snapshot** — `$0.05` per call (instant `200 OK`, 7 venues: Binance USDT-M, Bybit, OKX, Bitget, Hyperliquid, dYdX & Lighter — single-symbol or `top_arb` scanner)
+- **Pre-Trade Token Scam-Risk Check with DEX Liquidity** — `$0.02` per call (EVM, Arc & Solana; a warning level of `none`, `warning` or `severe` with honeypot, impersonator, liquidity and volume findings; read-only, and the buyer decides)
 - **Polymarket & Kalshi Scanner** — `$0.05` per call (`top_arb` pricing gaps, `search`, and 24h `movers`)
 - **Closed-Candle Technical Signals** — `$0.02` per event (instant `200 OK` in ~2 seconds)
 - **Deterministic Historical Backtests** — `$0.02` per day (`$0.60`/30d, `$7.30`/365d; 4-field shorthand or full inline `strategy_plan`)
 - **Shared TP/SL Parameter Grid Optimization** — `$0.20` per day (`$6.00`/30d, `$73.00`/365d; 2 to 250 combos, zero per-trial fee; defaults to 25-combo symmetric TP/SL grid)
 - **Prepaid Credit Packs** — pay `$5`, `$25` or `$100` once, get `$5.50`, `$30` or `$130` of credit, then pay any call above with an `X-Credit-Token` header and no new on-chain payment
+- **Checks Before a Payment** — wallet address risk and x402 seller check, `$0.01` per call each (findings only)
+- **More One-Call Data** — funding for one coin, indicator values, market movers, prediction-market search and DeFi yields at `$0.01`; correlation matrix and market regime at `$0.02`; stablecoin pegs and network fees at `$0.005`
+- **Lend in a Morpho Vault** — a vault list and a position reading at `$0.01`, and the unsigned deposit and withdraw transactions at `$0.02`; your wallet signs, and the money goes from your wallet straight to the vault (Ethereum, Base, Arbitrum, Polygon, OP Mainnet, Robinhood Chain, Arc)
+- **Stocks, ETFs and Indexes** — a quote of 1 to 5 tickers at `$0.005`, indicator values at `$0.01` and a correlation matrix at `$0.02`, from Yahoo Finance candles
+- **Polymarket Order to Sign** — the unsigned order for one outcome with the EIP-712 message and the request to send, `$0.02` per call; your wallet signs and your agent sends it
+- **Perp Orders on Hyperliquid** — an order as a message for your own trading key (market, limit, stop, take-profit); free to build, the venue takes a builder fee from a fill; Analyzer holds no key and sends no order
+- **Alert Plan** — `$19` for 7 days or `$79` for 30 days: up to 50 rules on signals, prices, funding, stablecoins, tokens and hacks, with a signed webhook and an event feed
+- **Swap and Bridge with Token Check** — a free quote through Relay for your own wallet, with the token warnings in the same answer; one fixed fee inside the swap
+- **Free Tools** — the product list (`GET /products`) and a position size calculator (`POST /tools/position-size`)
+
+One page for each product, with inputs, a request and an example answer: <https://analyzer.finance/agents/products/>
 
 **No account, no API key, no manual spending mandate, and no custom x402 adapter required.** Standard `x402 v2` clients (`@x402/fetch`, `@x402/evm`, `@x402/svm`, `x402-axios`, `x402-python`, PayAI, Ultravioleta DAO, Coinbase Bazaar) work out of the box across all 8 mainnet chains with facilitator-sponsored gas. On Circle's Arc, buyers can also pay with a **Circle Gateway nanopayment** ([how](#pay-on-arc)).
 
@@ -107,8 +118,13 @@ Both options were paid and delivered on Arc mainnet on 2026-12-27 (our own test 
 | Product | Unit Price | 30 Days | 90 Days | 1 Year (365d) | Delivery |
 |---|---:|---:|---:|---:|---|
 | Market Snapshot | `$0.05 / call` | — | — | — | Instant `200 OK` (TA + behavioral + verdict) |
-| Derivatives & Funding Arb | `$0.05 / call` | — | — | — | Instant `200 OK` (8 venues) |
-| Token Security Audit | `$0.02 / call` | — | — | — | Instant `200 OK` (EVM & Solana) |
+| Derivatives & Funding Arb | `$0.05 / call` | — | — | — | Instant `200 OK` (7 venues) |
+| Token Scam-Risk Check | `$0.02 / call` | — | — | — | Instant `200 OK` (EVM, Arc & Solana) |
+| Correlation Matrix · Market Regime | `$0.02 / call` | — | — | — | Instant `200 OK` |
+| Funding for One Coin · Indicators · Movers · Prediction Search · Yields · Address Risk · Seller Check | `$0.01 / call` | — | — | — | Instant `200 OK` |
+| Stablecoin Peg · Network Fees | `$0.005 / call` | — | — | — | Instant `200 OK` |
+| Alert Plan | `$19 / 7 days` | `$79` | — | — | Starts when the payment settles |
+| Swap Quote · Position Size | Free | — | — | — | Instant `200 OK` |
 | Prediction-Market Scanner | `$0.05 / call` | — | — | — | Instant `200 OK` (Polymarket & Kalshi) |
 | Technical Pattern Signal | `$0.02 / event` | — | — | — | Instant `200 OK` (~2s) |
 | Historical Backtest | `$0.02 / day` | `$0.60` | `$1.80` | `$7.30` | Async (`202` + live `progress`) |
@@ -159,7 +175,7 @@ curl -H "X-Credit-Token: act_..." "https://analyzer.finance/api/v1/agent-sales/c
 
 ## Verified Mainnet Settlements & Live Directories
 
-Five of the seven paid products have a public Base mainnet settlement proof (gasless EIP-3009 USDC via PayAI):
+Five of the first seven paid products have a public Base mainnet settlement proof (gasless EIP-3009 USDC via PayAI):
 
 | Product | Paid Amount | Base Mainnet Proof | Free Verified Sample |
 |---|---|---|---|
@@ -246,9 +262,30 @@ POST https://analyzer.finance/api/v1/agent-sales/x402/token-security
 POST https://analyzer.finance/api/v1/agent-sales/x402/prediction-arb
 POST https://analyzer.finance/api/v1/agent-sales/x402/backtest
 POST https://analyzer.finance/api/v1/agent-sales/x402/optimization
+GET  https://analyzer.finance/api/v1/agent-sales/x402/address-risk?chain=base&address=0x...
+GET  https://analyzer.finance/api/v1/agent-sales/x402/seller-check?url=https://...
+GET  https://analyzer.finance/api/v1/agent-sales/x402/funding?symbol=BTC/USDT
+GET  https://analyzer.finance/api/v1/agent-sales/x402/indicators?symbol=BTC/USDT&timeframe=1h
+GET  https://analyzer.finance/api/v1/agent-sales/x402/correlation?symbols=BTC,ETH,SOL
+GET  https://analyzer.finance/api/v1/agent-sales/x402/movers?window=24h
+GET  https://analyzer.finance/api/v1/agent-sales/x402/market-regime
+GET  https://analyzer.finance/api/v1/agent-sales/x402/prediction-search?query=fed+rate
+GET  https://analyzer.finance/api/v1/agent-sales/x402/yields?asset=USDC&chain=base
+GET  https://analyzer.finance/api/v1/agent-sales/x402/stablecoins
+GET  https://analyzer.finance/api/v1/agent-sales/x402/gas
+GET  https://analyzer.finance/api/v1/agent-sales/x402/lend-vaults?chain=base&asset=USDC
+GET  https://analyzer.finance/api/v1/agent-sales/x402/lend-deposit?chain=base&vault=0x...&wallet=0x...&amount=5000000
+GET  https://analyzer.finance/api/v1/agent-sales/x402/lend-withdraw?chain=base&vault=0x...&wallet=0x...&amount=max
+GET  https://analyzer.finance/api/v1/agent-sales/x402/lend-position?chain=base&vault=0x...&wallet=0x...
+GET  https://analyzer.finance/api/v1/agent-sales/x402/stock-quote?symbols=AAPL,MSFT,SPY
+GET  https://analyzer.finance/api/v1/agent-sales/x402/stock-indicators?symbol=AAPL&timeframe=1d
+GET  https://analyzer.finance/api/v1/agent-sales/x402/stock-correlation?symbols=AAPL,MSFT,SPY
+GET  https://analyzer.finance/api/v1/agent-sales/x402/predict-order?token_id=...&side=buy&price=0.52&size=10&max_cost_usd=6&maker=0x...
+POST https://analyzer.finance/api/v1/agent-sales/perps/order    (free; the message for your own trading key)
+GET  https://analyzer.finance/api/v1/agent-sales/x402/alerts-plan?days=30
 ```
 
-`signal`, `snapshot`, `derivatives`, `token-security`, and `prediction-arb` also accept `GET` with query parameters.
+`signal`, `snapshot`, `derivatives`, `token-security`, and `prediction-arb` also accept `GET` with query parameters. The eleven products from `address-risk` to `gas` accept `GET` or `POST`. Alerts and swaps are described in the [guide](https://analyzer.finance/agents/docs/#alerts).
 
 Signals are always evaluated strictly on the **latest finalized closed candle** of the requested `timeframe` (`5m`, `15m`, `30m`, `1h`, `4h`, `1d`, `1w`) — no `max_age_seconds` parameter is used. Supply `timeframe` plus at least one of `symbol`, `pattern_id`, or boolean `pattern_expression` (`AND`, `OR`, `()`, `NOT`):
 - `symbol` + `pattern_id`: single closed-candle event.
@@ -301,9 +338,10 @@ Add the Streamable HTTP endpoint from [`mcp-config.json`](./mcp-config.json):
 }
 ```
 
-Available MCP tools (21 tools; negotiates `2025-11-25`, `2025-06-18`, `2025-03-26`, `2024-11-05` and echoes `MCP-Protocol-Version`):
+Available MCP tools (56 tools; negotiates `2025-11-25`, `2025-06-18`, `2025-03-26`, `2024-11-05` and echoes `MCP-Protocol-Version`):
 - Discovery & free validation: `list_offers`, `get_terms`, `get_sample`, `validate_input`, `validate_strategy`
-- Standard 1-step x402 v2 purchases (omit `payment_signature` for `402` challenge; resend with `PAYMENT-SIGNATURE`): `buy_signal`, `buy_snapshot`, `buy_derivatives`, `buy_token_security`, `buy_prediction_arb`, `buy_backtest`, `buy_optimization`
+- Standard 1-step x402 v2 purchases (omit `payment_signature` for `402` challenge; resend with `PAYMENT-SIGNATURE`): `buy_signal`, `buy_snapshot`, `buy_derivatives`, `buy_token_security`, `buy_prediction_arb`, `buy_backtest`, `buy_optimization`, `buy_funding`, `buy_prediction_search`, `buy_indicators`, `buy_correlation`, `buy_movers`, `buy_market_regime`, `buy_yields`, `buy_stablecoins`, `buy_address_risk`, `buy_gas`, `buy_seller_check`, `buy_lend_vaults`, `buy_lend_deposit`, `buy_lend_withdraw`, `buy_lend_position`, `buy_stock_quote`, `buy_stock_indicators`, `buy_stock_correlation`, `buy_predict_order`
+- Services: `list_products`, `position_size`, `quote_swap`, `get_swap_status`, `build_perp_order`, `build_perp_close`, `build_perp_cancel`, `build_perp_leverage`, `build_perp_fee_approval`, `get_perp_account`, `buy_alert_plan`, `get_alert_plan`, `add_alert_rule`, `delete_alert_rule`, `get_alert_events`, `set_alert_webhook`
 - Multi-step orders & results (accept `order_token` / `payment_signature` in tool arguments or HTTP headers): `create_quote`, `accept_quote`, `purchase`, `get_status`, `get_receipt`, `get_result`, `get_outcome`, `cancel_order`, `dispute`
 
 ---

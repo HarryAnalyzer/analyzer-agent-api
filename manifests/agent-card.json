@@ -1,6 +1,6 @@
 {
   "name": "Analyzer Finance Agent API",
-  "description": "Permissionless multi-network x402 v2 (Base, Solana, BNB Smart Chain, Arbitrum, Polygon, Avalanche, Robinhood Chain, and Arc), MCP (v1.3.0, 21 tools), and A2A trading intelligence service: closed-candle signals ($0.02/event), market TA/verdict snapshots ($0.05/call), 8-venue perp funding/carry/arb ($0.05/call), EVM/Solana token security & DEX liquidity audits ($0.02/call), Polymarket & Kalshi prediction-market arbitrage ($0.05/call), historical backtests ($0.02/day), and shared TP/SL grid optimization ($0.20/day). Prepaid credit packs ($5, $25, $100) pay any call with an X-Credit-Token header. No account or API key required.",
+  "description": "Permissionless multi-network x402 v2 (Base, Solana, BNB Smart Chain, Arbitrum, Polygon, Avalanche, Robinhood Chain, and Arc), MCP (v1.6.0, 56 tools), and A2A trading intelligence service: closed-candle signals ($0.02/event), market TA/verdict snapshots ($0.05/call), 7-venue perp funding/carry/arb ($0.05/call), EVM/Solana token scam-risk checks ($0.02/call), wallet address and x402 seller checks, funding for one coin, indicator values, market movers, prediction-market search and DeFi yields ($0.01/call), correlation matrix and market regime ($0.02/call), stablecoin pegs and network fees ($0.005/call), Morpho vault lending: a vault list and a position reading ($0.01/call) and unsigned deposit and withdraw transactions that the buyer signs ($0.02/call), stock, ETF and index data: a quote ($0.005/call), indicator values ($0.01/call) and a correlation matrix ($0.02/call), an unsigned Polymarket order that the buyer signs ($0.02/call), Polymarket & Kalshi prediction-market arbitrage ($0.05/call), historical backtests ($0.02/day), and shared TP/SL grid optimization ($0.20/day). Prepaid credit packs ($5, $25, $100) pay any call with an X-Credit-Token header. Over HTTP and MCP also: alert plans with a signed webhook ($19 for 7 days, $79 for 30 days) and free swap routes with a token check. Every check reports findings only. No account or API key required.",
   "version": "2.0.0",
   "protocolVersion": "0.3.0",
   "url": "https://analyzer.finance/api/v1/agent-sales/a2a",
@@ -184,8 +184,8 @@
     },
     {
       "id": "cross-venue-perp-derivatives",
-      "name": "8-Venue Perp Funding, OI, Spot-Perp Carry & Arbitrage Snapshot",
-      "description": "1-call perpetual futures derivatives snapshot ($0.05/call via x402 v2) across Binance USDT-M, Bybit, OKX, Bitget, Hyperliquid, dYdX, Orderly, and Lighter: mark/index price, basis bps, funding rates, annualized funding, open interest, 24h volume, spot-perp carry break-even, and funding-rate arbitrage spreads (single-symbol or top_arb scanner).",
+      "name": "7-Venue Perp Funding, OI, Spot-Perp Carry & Arbitrage Snapshot",
+      "description": "1-call perpetual futures derivatives snapshot ($0.05/call via x402 v2) across Binance USDT-M, Bybit, OKX, Bitget, Hyperliquid, dYdX, and Lighter: mark/index price, basis bps, funding rates, annualized funding, open interest, 24h volume, spot-perp carry break-even, and funding-rate arbitrage spreads (single-symbol or top_arb scanner).",
       "tags": [
         "crypto",
         "derivatives",
@@ -208,8 +208,8 @@
     },
     {
       "id": "token-security-audit",
-      "name": "Pre-Trade EVM & Solana Token Security & DEX Liquidity Audit",
-      "description": "1-call read-only pre-trade token security audit ($0.02/call via x402 v2) across Ethereum, Base, Arbitrum, BSC, Polygon, Optimism, Avalanche, Linea, Robinhood Chain, Arc, and Solana. Combines GoPlus + Honeypot.is (EVM), RugCheck (Solana), canonical/impersonator trust checks, and DexScreener/GeckoTerminal liquidity, 24h volume & FDV with PASS/CAUTION/BLOCK decision.",
+      "name": "Pre-Trade EVM, Arc & Solana Token Scam-Risk Check with DEX Liquidity",
+      "description": "1-call read-only pre-trade token scam-risk check ($0.02/call via x402 v2) across Ethereum, Base, Arbitrum, BSC, Polygon, Optimism, Avalanche, Linea, Robinhood Chain, Arc, and Solana. Combines GoPlus + Honeypot.is (EVM), RugCheck (Solana), canonical/impersonator trust checks, and DexScreener/GeckoTerminal liquidity, 24h volume & FDV with a warning level (none, warning or severe) and each finding. It reports findings only: the buyer decides.",
       "tags": [
         "crypto",
         "security",
@@ -289,6 +289,423 @@
       ],
       "examples": [
         "{\"action\":\"buy_optimization\",\"run\":{...},\"objective\":\"SHARPE\",\"constraints\":{},\"param_ranges\":[...]}"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    },
+    {
+      "id": "wallet-address-risk-check",
+      "name": "Wallet Address Risk Check",
+      "description": "1-call read-only check of one EVM address against the GoPlus address database before you send money to it ($0.01/call via x402 v2): sanctions, phishing, theft, mixers, money laundering and scam contracts. Findings only.",
+      "tags": [
+        "crypto",
+        "security",
+        "address",
+        "sanctions",
+        "phishing",
+        "goplus",
+        "x402"
+      ],
+      "examples": [
+        "{\"action\":\"buy_address_risk\",\"chain\":\"base\",\"address\":\"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913\"}"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    },
+    {
+      "id": "x402-seller-check",
+      "name": "x402 Seller Check",
+      "description": "1-call read of the unpaid x402 payment answer of another paid service before your agent pays it ($0.01/call via x402 v2): price, networks, receiving address with its risk flags, and faults in the answer. Findings only.",
+      "tags": [
+        "x402",
+        "security",
+        "seller",
+        "due-diligence",
+        "payments"
+      ],
+      "examples": [
+        "{\"action\":\"buy_seller_check\",\"url\":\"https://analyzer.finance/api/v1/agent-sales/x402/snapshot\"}"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    },
+    {
+      "id": "perp-funding-one-coin",
+      "name": "Perp Funding Rates for One Coin",
+      "description": "1-call current perpetual funding rate of one coin on every venue that lists it, as a yearly rate, with the lowest and the highest venue and the gap ($0.01/call via x402 v2).",
+      "tags": [
+        "crypto",
+        "derivatives",
+        "funding-rate",
+        "perpetuals",
+        "x402"
+      ],
+      "examples": [
+        "{\"action\":\"buy_funding\",\"symbol\":\"BTC/USDT\"}"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    },
+    {
+      "id": "technical-indicator-values",
+      "name": "Technical Indicator Values",
+      "description": "1-call RSI, MACD, EMA 20/50/200, ATR, Bollinger Bands, VWAP, volume and swing levels of one market on closed Binance USDT-M futures candles ($0.01/call via x402 v2). Numbers only.",
+      "tags": [
+        "crypto",
+        "technical-analysis",
+        "indicators",
+        "rsi",
+        "macd",
+        "x402"
+      ],
+      "examples": [
+        "{\"action\":\"buy_indicators\",\"symbol\":\"BTC/USDT\",\"timeframe\":\"1h\"}"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    },
+    {
+      "id": "correlation-risk-matrix",
+      "name": "Correlation and Risk Matrix",
+      "description": "1-call correlation of each pair, and volatility, return, largest drawdown and beta of 2 to 10 markets on closed candles ($0.02/call via x402 v2).",
+      "tags": [
+        "crypto",
+        "correlation",
+        "risk",
+        "portfolio",
+        "volatility",
+        "x402"
+      ],
+      "examples": [
+        "{\"action\":\"buy_correlation\",\"symbols\":[\"BTC\",\"ETH\",\"SOL\"],\"timeframe\":\"1h\",\"bars\":168}"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    },
+    {
+      "id": "perp-market-movers",
+      "name": "Perp Market Movers",
+      "description": "1-call ranking of the most traded perpetual markets by price change and volume over 1 hour, 4 hours or 24 hours of closed candles ($0.01/call via x402 v2).",
+      "tags": [
+        "crypto",
+        "movers",
+        "screener",
+        "volume",
+        "perpetuals",
+        "x402"
+      ],
+      "examples": [
+        "{\"action\":\"buy_movers\",\"window\":\"24h\",\"limit\":10}"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    },
+    {
+      "id": "market-regime-snapshot",
+      "name": "Crypto Market Regime Snapshot",
+      "description": "1-call read of the whole market: the trend of BTC, ETH and SOL on three timeframes, funding breadth, long and short signal balance and the largest stablecoin deviation ($0.02/call via x402 v2). A description, not advice.",
+      "tags": [
+        "crypto",
+        "market-regime",
+        "trend",
+        "breadth",
+        "risk",
+        "x402"
+      ],
+      "examples": [
+        "{\"action\":\"buy_market_regime\"}"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    },
+    {
+      "id": "prediction-market-search",
+      "name": "Prediction Market Search",
+      "description": "1-call text search of open Polymarket and Kalshi markets with the current YES and NO prices, 24-hour volume and liquidity ($0.01/call via x402 v2).",
+      "tags": [
+        "prediction-markets",
+        "polymarket",
+        "kalshi",
+        "search",
+        "x402"
+      ],
+      "examples": [
+        "{\"action\":\"buy_prediction_search\",\"query\":\"fed rate\",\"limit\":5}"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    },
+    {
+      "id": "defi-yield-finder",
+      "name": "DeFi Yield Finder",
+      "description": "1-call ranking of DeFi pools by current yield for one token or one chain, with pool size, base and reward rate, 30-day average and risk flags, from DefiLlama ($0.01/call via x402 v2). No deposit is made.",
+      "tags": [
+        "defi",
+        "yield",
+        "apy",
+        "stablecoins",
+        "defillama",
+        "x402"
+      ],
+      "examples": [
+        "{\"action\":\"buy_yields\",\"asset\":\"USDC\",\"chain\":\"base\",\"limit\":10}"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    },
+    {
+      "id": "stablecoin-peg-monitor",
+      "name": "Stablecoin Peg Monitor",
+      "description": "1-call price of USD stablecoins against one dollar, peg deviation in percent, supply and backing type, with the coins that are off their peg, from DefiLlama ($0.005/call via x402 v2).",
+      "tags": [
+        "stablecoins",
+        "depeg",
+        "risk",
+        "defillama",
+        "x402"
+      ],
+      "examples": [
+        "{\"action\":\"buy_stablecoins\",\"limit\":20}"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    },
+    {
+      "id": "network-fee-snapshot",
+      "name": "Network Fee Snapshot",
+      "description": "1-call current gas price on eight EVM chains and the USD cost of a transfer, a token transfer and a swap on each ($0.005/call via x402 v2).",
+      "tags": [
+        "gas",
+        "fees",
+        "evm",
+        "network",
+        "x402"
+      ],
+      "examples": [
+        "{\"action\":\"buy_gas\"}"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    },
+    {
+      "id": "morpho-vault-finder",
+      "name": "Morpho Vault Finder",
+      "description": "1-call list of the Morpho lending vaults for one token on one chain, with the vault address, size, rate of the last 7 and 30 days after fees, and fee ($0.01/call via x402 v2). No deposit is made.",
+      "tags": [
+        "defi",
+        "lending",
+        "morpho",
+        "vaults",
+        "yield",
+        "x402"
+      ],
+      "examples": [
+        "{\"action\":\"buy_lend_vaults\",\"chain\":\"base\",\"asset\":\"USDC\",\"limit\":5}"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    },
+    {
+      "id": "morpho-vault-deposit-builder",
+      "name": "Morpho Vault Deposit Builder",
+      "description": "1-call build of the unsigned approval and deposit transactions for one Morpho vault, with expected shares, rate, liquidity and warnings ($0.02/call via x402 v2). The buyer signs and sends them; Analyzer holds no key and no funds and takes no share of the yield. amount is in atomic units.",
+      "tags": [
+        "defi",
+        "lending",
+        "morpho",
+        "deposit",
+        "transactions",
+        "non-custodial",
+        "x402"
+      ],
+      "examples": [
+        "{\"action\":\"buy_lend_deposit\",\"chain\":\"base\",\"vault\":\"0x050cE30b927Da55177A4914EC73480238BAD56f0\",\"wallet\":\"0x1111111111111111111111111111111111111111\",\"amount\":\"5000000\"}"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    },
+    {
+      "id": "morpho-vault-withdraw-builder",
+      "name": "Morpho Vault Withdraw Builder",
+      "description": "1-call build of the unsigned transaction that takes an amount, or the whole position with amount max, out of one Morpho vault back to the wallet of the buyer, with a test run at the latest block and the liquidity ($0.02/call via x402 v2).",
+      "tags": [
+        "defi",
+        "lending",
+        "morpho",
+        "withdraw",
+        "transactions",
+        "non-custodial",
+        "x402"
+      ],
+      "examples": [
+        "{\"action\":\"buy_lend_withdraw\",\"chain\":\"base\",\"vault\":\"0x050cE30b927Da55177A4914EC73480238BAD56f0\",\"wallet\":\"0x000000000000000000000000000000000000dEaD\",\"amount\":\"max\"}"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    },
+    {
+      "id": "morpho-vault-position",
+      "name": "Morpho Vault Position",
+      "description": "1-call reading of the shares of one wallet in one Morpho vault and their value now, with the part that can leave the vault now and the rate of the last 7 and 30 days ($0.01/call via x402 v2). Read on the chain.",
+      "tags": [
+        "defi",
+        "lending",
+        "morpho",
+        "position",
+        "portfolio",
+        "x402"
+      ],
+      "examples": [
+        "{\"action\":\"buy_lend_position\",\"chain\":\"base\",\"vault\":\"0x050cE30b927Da55177A4914EC73480238BAD56f0\",\"wallet\":\"0x000000000000000000000000000000000000dEaD\"}"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    },
+    {
+      "id": "stock-quote",
+      "name": "Stock and ETF Quote",
+      "description": "1-call price of 1 to 5 stocks, ETFs or indexes with the change, the 52-week range, the returns of 5 sessions to 1 year and the volume against its average ($0.005/call via x402 v2). Yahoo Finance candles; prices can be delayed.",
+      "tags": [
+        "stocks",
+        "etf",
+        "equities",
+        "quote",
+        "market-data",
+        "x402"
+      ],
+      "examples": [
+        "{\"action\":\"buy_stock_quote\",\"symbols\":[\"AAPL\",\"MSFT\",\"SPY\"]}"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    },
+    {
+      "id": "stock-indicators",
+      "name": "Stock Technical Indicator Values",
+      "description": "1-call RSI, MACD, EMA 20/50/200, ATR, Bollinger Bands, VWAP, volume and swing levels of one stock, ETF or index on closed candles of 1 hour, 1 day or 1 week ($0.01/call via x402 v2). Numbers only.",
+      "tags": [
+        "stocks",
+        "etf",
+        "equities",
+        "technical-analysis",
+        "indicators",
+        "x402"
+      ],
+      "examples": [
+        "{\"action\":\"buy_stock_indicators\",\"symbol\":\"AAPL\",\"timeframe\":\"1d\"}"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    },
+    {
+      "id": "stock-correlation",
+      "name": "Stock Correlation and Risk Matrix",
+      "description": "1-call correlation of each pair and the volatility, return, largest drawdown and beta of 2 to 10 stocks, ETFs or indexes on closed daily or weekly candles ($0.02/call via x402 v2).",
+      "tags": [
+        "stocks",
+        "etf",
+        "correlation",
+        "beta",
+        "risk",
+        "portfolio",
+        "x402"
+      ],
+      "examples": [
+        "{\"action\":\"buy_stock_correlation\",\"symbols\":[\"AAPL\",\"MSFT\",\"SPY\"],\"timeframe\":\"1d\",\"bars\":120}"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    },
+    {
+      "id": "polymarket-order-builder",
+      "name": "Polymarket Order Builder",
+      "description": "1-call build of the unsigned Polymarket order for one outcome: the order amounts, the EIP-712 message for the wallet kind of the buyer and the request to send, with the best prices of the book and the warnings ($0.02/call via x402 v2). The buyer signs and sends it; Analyzer holds no key and sends no order.",
+      "tags": [
+        "prediction-markets",
+        "polymarket",
+        "orders",
+        "non-custodial",
+        "eip-712",
+        "x402"
+      ],
+      "examples": [
+        "{\"action\":\"buy_predict_order\",\"token_id\":\"6349038249650226718426900942104344803413105653564595362433352811865798195800\",\"side\":\"buy\",\"price\":\"0.001\",\"size\":\"5\",\"max_cost_usd\":1,\"maker\":\"0x1111111111111111111111111111111111111111\"}"
       ],
       "inputModes": [
         "application/json"
