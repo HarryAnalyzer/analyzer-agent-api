@@ -76,7 +76,7 @@ All prices are denominated in USD stablecoins (`USDC`, `USDT`, `USDT0`, `USD1`, 
 | Arc | `eip155:5042` | USDC, from a Circle Gateway balance | Circle Gateway nanopayment (`GatewayWalletBatched`, v1) | None on each call (one deposit) |
 | X Layer | `eip155:196` | USDG `0x4ae46a509F6b1D9056937BA4500cb143933D2dc8` (6d) | EIP-3009 `TransferWithAuthorization` (`Global Dollar`, v1) | None (gasless) |
 | X Layer | `eip155:196` | USDT0 `0x779Ded0c9e1022225f8E0630b35a9b54bE713736` (6d) | EIP-3009 `TransferWithAuthorization` (`USD₮0`, v1) | None (gasless) |
-| X Layer | `eip155:196` | USDC `0x74b7F16337b8972027F6196A17a631aC6dE26d22` (6d) | EIP-3009 `TransferWithAuthorization` (`USD Coin`, v2) | None (gasless) |
+| X Layer | `eip155:196` | USDC `0xB6CEceAB302E2E4948951eE7843FC24E92933061` (6d) | EIP-3009 `TransferWithAuthorization` (`USDC`, v2) | None (gasless) |
 
 **Client signing notes (mainnet-verified):**
 - **Zero-gas rails:** Base, Arbitrum, Polygon (native USDC — not bridged `USDC.e`), Avalanche, BSC `USD1`, Robinhood Chain `USDG` (`Global Dollar`, v1), Arc `USDC` (`USDC`, v2), X Layer (`USDG`, `USDT0`, `USDC`), and Solana require **no native gas token** in the buyer wallet — only `>= $0.005` of the selected stablecoin.
