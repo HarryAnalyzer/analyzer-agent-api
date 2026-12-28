@@ -11,12 +11,55 @@
     {
       "name": "MCP",
       "endpoint": "https://analyzer.finance/api/v1/agent-sales/mcp",
-      "version": "2025-06-18"
+      "version": "2025-11-25",
+      "mcpTools": [
+        "list_offers",
+        "list_products",
+        "get_sample",
+        "validate_strategy",
+        "buy_signal",
+        "buy_snapshot",
+        "buy_derivatives",
+        "buy_token_security",
+        "buy_address_risk",
+        "buy_seller_check",
+        "buy_funding",
+        "buy_indicators",
+        "buy_correlation",
+        "buy_movers",
+        "buy_market_regime",
+        "buy_prediction_arb",
+        "buy_prediction_search",
+        "buy_yields",
+        "buy_stablecoins",
+        "buy_gas",
+        "buy_lend_vaults",
+        "buy_lend_deposit",
+        "buy_lend_withdraw",
+        "buy_lend_position",
+        "buy_stock_quote",
+        "buy_stock_indicators",
+        "buy_stock_correlation",
+        "buy_predict_order",
+        "buy_backtest",
+        "buy_optimization",
+        "buy_alert_plan",
+        "build_perp_order",
+        "quote_swap",
+        "position_size"
+      ]
     },
     {
       "name": "A2A",
       "endpoint": "https://analyzer.finance/.well-known/agent-card.json",
-      "version": "0.3.0"
+      "version": "0.3.0",
+      "a2aSkills": [
+        "evaluation_monitoring/anomaly_detection",
+        "evaluation_monitoring/benchmark_execution",
+        "data_engineering/data_quality_assessment",
+        "analytical_skills/mathematical_reasoning/pure_math_operations",
+        "tool_interaction/api_schema_understanding"
+      ]
     },
     {
       "name": "OASF",
@@ -40,8 +83,13 @@
     {
       "name": "email",
       "endpoint": "contact@analyzer.finance"
+    },
+    {
+      "name": "agentWallet",
+      "endpoint": "eip155:8453:0x46f0Dd464C7884dB16d0eC46F779971CfE132f99"
     }
   ],
+  "updatedAt": 1798457000,
   "x402Support": true,
   "active": true,
   "registrations": [
