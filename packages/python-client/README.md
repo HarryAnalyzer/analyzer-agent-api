@@ -1,5 +1,7 @@
 # `analyzer-agent-api`
 
+<!-- mcp-name: io.github.HarryAnalyzer/analyzer-agent-api -->
+
 Zero-dependency **Python client** and **MCP stdio bridge** for the [Analyzer Finance Agent API](https://analyzer.finance/agents/).
 
 - **Market Technical & Verdict Snapshot** — `$0.05 / call` (instant `200 OK`, 100% PostgreSQL TA/MTF/regime/verdict snapshot, never `409` on quiet candles)

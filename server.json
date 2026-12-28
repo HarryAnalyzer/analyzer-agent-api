@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.HarryAnalyzer/analyzer-agent-api",
   "title": "Analyzer Finance Agent API",
-  "description": "Crypto TA snapshots, perp funding arb, signals, backtests & TP/SL opt over x402 v2 (9 chains).",
-  "version": "1.2.0",
+  "description": "56 tools for market data, risk checks, backtests and trading. x402 payments on 9 chains.",
+  "version": "1.6.0",
   "websiteUrl": "https://analyzer.finance/agents/",
   "icons": [
     {
@@ -15,6 +15,23 @@
     "url": "https://github.com/HarryAnalyzer/analyzer-agent-api",
     "source": "github"
   },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "analyzer-agent-mcp",
+      "version": "1.6.0",
+      "transport": { "type": "stdio" }
+    },
+    {
+      "registryType": "pypi",
+      "identifier": "analyzer-agent-api",
+      "version": "1.6.0",
+      "transport": { "type": "stdio" },
+      "packageArguments": [
+        { "type": "positional", "value": "mcp-stdio" }
+      ]
+    }
+  ],
   "remotes": [
     {
       "type": "streamable-http",
