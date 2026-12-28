@@ -89,7 +89,7 @@
       "endpoint": "eip155:8453:0x46f0Dd464C7884dB16d0eC46F779971CfE132f99"
     }
   ],
-  "updatedAt": 1798457000,
+  "updatedAt": 1798460600,
   "x402Support": true,
   "active": true,
   "registrations": [
@@ -120,6 +120,10 @@
     {
       "agentId": 505193,
       "agentRegistry": "eip155:5042:0x8004A169FB4a3325136EB29fA0ceB6D2e539a432"
+    },
+    {
+      "agentId": 16586,
+      "agentRegistry": "eip155:196:0x8004A169FB4a3325136EB29fA0ceB6D2e539a432"
     }
   ],
   "supportedTrust": [
