@@ -59,7 +59,7 @@ The stdio MCP bridge reads `ANALYZER_CREDIT_TOKEN` too, so MCP hosts that cannot
 ## CLI & MCP Stdio Bridge
 
 ```bash
-# Inspect live catalog, free samples, or 21 MCP tools
+# Inspect live catalog, free samples, or 56 MCP tools
 analyzer-agent-api catalog
 analyzer-agent-api samples
 analyzer-agent-api tools

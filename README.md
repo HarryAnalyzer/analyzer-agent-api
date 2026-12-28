@@ -126,12 +126,18 @@ Both options were paid and delivered on Arc mainnet on 2026-12-27 (our own test 
 | Correlation Matrix · Market Regime | `$0.02 / call` | — | — | — | Instant `200 OK` |
 | Funding for One Coin · Indicators · Movers · Prediction Search · Yields · Address Risk · Seller Check | `$0.01 / call` | — | — | — | Instant `200 OK` |
 | Stablecoin Peg · Network Fees | `$0.005 / call` | — | — | — | Instant `200 OK` |
-| Alert Plan | `$19 / 7 days` | `$79` | — | — | Starts when the payment settles |
-| Swap Quote · Position Size | Free | — | — | — | Instant `200 OK` |
+| Morpho Vaults · Vault Position | `$0.01 / call` | — | — | — | Instant `200 OK` (7 EVM chains) |
+| Morpho Deposit · Withdraw Tx Builder | `$0.02 / call` | — | — | — | Instant `200 OK` (unsigned ERC-4626 txs, zero custody) |
+| Stock / ETF / Index Quote (1–5 tickers) | `$0.005 / call` | — | — | — | Instant `200 OK` (Yahoo Finance candles) |
+| Stock / ETF Technical Indicators | `$0.01 / call` | — | — | — | Instant `200 OK` (`1h`, `1d`, `1w`) |
+| Stock / ETF Correlation Matrix (2–10 tickers) | `$0.02 / call` | — | — | — | Instant `200 OK` (`1d`, `1w`) |
+| Polymarket Unsigned Order Builder | `$0.02 / call` | — | — | — | Instant `200 OK` (EIP-712 + CLOB body, buyer signs) |
 | Prediction-Market Scanner | `$0.05 / call` | — | — | — | Instant `200 OK` (Polymarket & Kalshi) |
 | Technical Pattern Signal | `$0.02 / event` | — | — | — | Instant `200 OK` (~2s) |
 | Historical Backtest | `$0.02 / day` | `$0.60` | `$1.80` | `$7.30` | Async (`202` + live `progress`) |
 | Shared-TP/SL Optimization | `$0.20 / day` | `$6.00` | `$18.00` | `$73.00` | Async grid (2–250 combos, no per-trial fee) |
+| Alert Plan | `$19 / 7 days` | `$79` | — | — | Starts when the payment settles (50 rules, signed webhook) |
+| Hyperliquid Perp Order Builders · Relay Swap Quote · Position Size | Free | — | — | — | Instant `200 OK` (unsigned; `0.025%` perp fill fee, `35 bps` swap fee) |
 
 **4-field shorthand for backtest & optimization** (no nested AST required — full `run: {...}` still supported):
 
@@ -191,7 +197,7 @@ Five of the first seven paid products have a public Base mainnet settlement proo
 
 Live directories & marketplaces:
 - **x402:** [x402scan](https://www.x402scan.com/server/analyzer.finance) · [PayAI Bazaar](https://facilitator.payai.network/discovery/resources) · [Poncho](https://tryponcho.com/m/analyzer.finance) · [Agent402](https://agent402.tools/marketplace/tools?q=analyzer.finance)
-- **Agent Commerce:** [Virtuals Protocol ACP](https://app.virtuals.io/acp/agents/01a28506-399d-7b05-b84d-4c68c01ad031?tab=acp) (`cryptoTradingSignal`, `cryptoStrategyBacktest`, `cryptoStrategyOptimization`)
+- **Agent Commerce:** [Virtuals Protocol ACP](https://app.virtuals.io/acp/agents/01a28506-399d-7b05-b84d-4c68c01ad031?tab=acp) (26 paid offerings & 10 resources)
 - **MCP:** [Official MCP Registry](https://registry.modelcontextprotocol.io) · [Glama](https://glama.ai/mcp/connectors/io.github.HarryAnalyzer/analyzer-agent-api) · [MCPTRY](https://mcptry.com/servers/io.github.HarryAnalyzer/analyzer-agent-api)
 - **On-Chain Backtest Proof Registry (BNB Smart Chain):** [`0x3b41Bc373203829e63d4b8a595883837Cf0c7134`](https://bscscan.com/address/0x3b41Bc373203829e63d4b8a595883837Cf0c7134) — MIT zero-custody SHA-256 registry verified on [Sourcify (`exact_match`)](https://sourcify.dev/#/lookup/0x3b41Bc373203829e63d4b8a595883837Cf0c7134) with 3 live sample proofs anchored ([source & ABI](./contracts/))
 
@@ -356,7 +362,7 @@ Available MCP tools (56 tools; negotiates `2025-11-25`, `2025-06-18`, `2025-03-2
 - **Supported Methods:**
   - A2A `v1.0`: `SendMessage`, `GetTask`, `CancelTask` (header `A2A-Version: 1.0`)
   - A2A `v0.3`: `message/send`, `tasks/get`, `tasks/cancel`
-- **Structured `data` part actions:** `catalog`, `terms`, `samples`, `get_sample`, `preflight`, `strategy_preflight`, `buy_signal`, `buy_snapshot`, `buy_derivatives`, `buy_token_security`, `buy_prediction_arb`, `buy_backtest`, `buy_optimization`, `get_status`, `get_result`, `get_receipt`, `get_outcome`. Plain-text messages return the live catalog/samples/terms.
+- **Structured `data` part actions (27 A2A skills):** `catalog`, `terms`, `samples`, `get_sample`, `preflight`, `strategy_preflight`, all 26 `buy_<product>` actions (`buy_signal`, `buy_snapshot`, `buy_derivatives`, `buy_token_security`, `buy_prediction_arb`, `buy_backtest`, `buy_optimization`, `buy_address_risk`, `buy_seller_check`, `buy_funding`, `buy_indicators`, `buy_correlation`, `buy_movers`, `buy_market_regime`, `buy_prediction_search`, `buy_yields`, `buy_stablecoins`, `buy_gas`, `buy_lend_vaults`, `buy_lend_deposit`, `buy_lend_withdraw`, `buy_lend_position`, `buy_stock_quote`, `buy_stock_indicators`, `buy_stock_correlation`, `buy_predict_order`), `get_status`, `get_result`, `get_receipt`, `get_outcome`. Plain-text messages return the live catalog/samples/terms.
 - Paid requests return `TASK_STATE_INPUT_REQUIRED` (`input-required`) with a standard `PAYMENT-REQUIRED` header until retried with `PAYMENT-SIGNATURE`; async compute orders return a task ID pollable with `GetTask` / `tasks/get` and `X-Order-Token`.
 
 ```bash
