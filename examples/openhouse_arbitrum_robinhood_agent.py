@@ -62,6 +62,7 @@ CHAINS: dict[str, dict[str, Any]] = {
         "asset": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
         "rpc": "https://rpc.mainnet.chain.robinhood.com",
         "explorer": "https://robinhoodchain.blockscout.com",
+        "registry": "0x615a643c712F5E1f45424273A5df98BF4e88fA13",
         "erc8004_id": 27075,
     },
     "arbitrum": {
@@ -72,6 +73,7 @@ CHAINS: dict[str, dict[str, Any]] = {
         "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
         "rpc": "https://arb1.arbitrum.io/rpc",
         "explorer": "https://arbiscan.io",
+        "registry": "0xdc0fD3CD9038e91357aD2baEecfe9763058A50d2",
         "erc8004_id": 1733,
     },
 }
@@ -290,11 +292,10 @@ def main() -> None:
         for n in (catalog.get("networks") or [])
     )
 
-    registry_check = None
-    if args.registry:
-        registry_check = verify_official_proof_rpc(
-            cfg["rpc"], args.registry.strip(), OFFICIAL_BACKTEST_SAMPLE_SHA256
-        )
+    registry_addr = args.registry.strip() or cfg["registry"]
+    registry_check = verify_official_proof_rpc(
+        cfg["rpc"], registry_addr, OFFICIAL_BACKTEST_SAMPLE_SHA256
+    )
 
     if not args.pay:
         quotes = []
@@ -380,11 +381,11 @@ def main() -> None:
                 rec if isinstance(rec, dict) else {},
                 res if isinstance(res, dict) else {},
             )
-            if args.anchor_receipt and args.registry:
+            if args.anchor_receipt:
                 anchor_info = _anchor_onchain(
                     cfg["rpc"],
                     cfg["chain_id"],
-                    args.registry.strip(),
+                    registry_addr,
                     private_key,
                     str(order_id),
                     rep_bytes,

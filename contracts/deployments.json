@@ -40,5 +40,86 @@
       "reportSha256": "0xcadeab54a734a8fc09ad44d64547b8b965ff6d5588871ba96979c6b0aefd663c"
     }
   ],
-  "deployedAtUtc": "2026-12-26T09:37:30.133Z"
+  "deployedAtUtc": "2026-12-26T09:37:30.133Z",
+  "deployments": {
+    "eip155:56": {
+      "network": "BNB Smart Chain Mainnet",
+      "chainId": 56,
+      "address": "0x3b41Bc373203829e63d4b8a595883837Cf0c7134",
+      "owner": "0x46f0Dd464C7884dB16d0eC46F779971CfE132f99",
+      "deployer": "0xd5e1d51aeb31a9C1b0DBF9A762654aDF1E53B836",
+      "deployTxHash": "0x15066ae1d0e4f0fc3dadfe19c0e223f46aadf25d221eb31c005d0f82d4bf677f",
+      "deployBlock": 141577628,
+      "seedTxHash": "0x02187d386ebbc2f4b2b1d48fc13c646bf202962c2aaa0b29ab88114838b33f6c",
+      "seedBlock": 141577663,
+      "explorerUrl": "https://bscscan.com/address/0x3b41Bc373203829e63d4b8a595883837Cf0c7134",
+      "deployTxUrl": "https://bscscan.com/tx/0x15066ae1d0e4f0fc3dadfe19c0e223f46aadf25d221eb31c005d0f82d4bf677f",
+      "seedTxUrl": "https://bscscan.com/tx/0x02187d386ebbc2f4b2b1d48fc13c646bf202962c2aaa0b29ab88114838b33f6c",
+      "sourcifyUrl": "https://sourcify.dev/#/lookup/0x3b41Bc373203829e63d4b8a595883837Cf0c7134",
+      "sourcifyStatus": "exact_match",
+      "sourcifyVerificationId": "d634fc9a-adc8-45f9-91d9-7421f3f78c53",
+      "officialProofsAnchored": 3,
+      "deployedAtUtc": "2026-12-26T09:37:30.133Z"
+    },
+    "eip155:4663": {
+      "network": "Robinhood Chain Mainnet",
+      "chainId": 4663,
+      "address": "0x615a643c712F5E1f45424273A5df98BF4e88fA13",
+      "owner": "0x46f0Dd464C7884dB16d0eC46F779971CfE132f99",
+      "deployer": "0xd5e1d51aeb31a9C1b0DBF9A762654aDF1E53B836",
+      "deployTxHash": "0x4b34f5de14dfc6f7dcdfe67cdc60db2c643d402d28b34dc7a0119b917f6612c6",
+      "deployBlock": 148713041,
+      "seedTxHash": "0x260effee4632bec210ca7a9aa8b6cec51bdeab82edf60307b50e49ef451a95e1",
+      "seedBlock": 148713067,
+      "explorerUrl": "https://robinhoodchain.blockscout.com/address/0x615a643c712F5E1f45424273A5df98BF4e88fA13",
+      "deployTxUrl": "https://robinhoodchain.blockscout.com/tx/0x4b34f5de14dfc6f7dcdfe67cdc60db2c643d402d28b34dc7a0119b917f6612c6",
+      "seedTxUrl": "https://robinhoodchain.blockscout.com/tx/0x260effee4632bec210ca7a9aa8b6cec51bdeab82edf60307b50e49ef451a95e1",
+      "sourcifyUrl": "https://sourcify.dev/#/lookup/0x615a643c712F5E1f45424273A5df98BF4e88fA13",
+      "sourcifyStatus": "exact_match",
+      "sourcifyVerificationId": "655f3b55-e4c7-4e86-af32-d44b03b4deb2",
+      "officialProofsAnchored": 3,
+      "liveReceiptAnchor": {
+        "orderId": "bc705da6-dc04-4c0e-8d62-52b9622d4d04",
+        "product": "backtest",
+        "x402TxHash": "0x53106457db1c72369183f78281a389bd23f79dd11c86ce1f65d5b555f521b68d",
+        "reportSha256": "0xcfae0c3dbd46cc3c566e3ea02a13d227116331f5ea418255a67758008c0c7230",
+        "orderHash": "0x552abd9ea2de8bdcb0efb87e2ecb6a2d572fb7eda9f954841ef881b6714ebc41",
+        "anchorTxHash": "0x528e28203bf8fe68095f445bb6a3b1728c2bb6ad3ced24cd065d885539fb9f74",
+        "anchorBlock": 148713217,
+        "anchorTxUrl": "https://robinhoodchain.blockscout.com/tx/0x528e28203bf8fe68095f445bb6a3b1728c2bb6ad3ced24cd065d885539fb9f74",
+        "verified": true
+      },
+      "verifiedAtUtc": "2026-12-29T00:13:31Z"
+    },
+    "eip155:42161": {
+      "network": "Arbitrum One Mainnet",
+      "chainId": 42161,
+      "address": "0xdc0fD3CD9038e91357aD2baEecfe9763058A50d2",
+      "owner": "0x46f0Dd464C7884dB16d0eC46F779971CfE132f99",
+      "deployer": "0xd5e1d51aeb31a9C1b0DBF9A762654aDF1E53B836",
+      "deployTxHash": "0x8c8f3c25bc3dc2b0fc17ec959846d28a9eac3bfacdb230b735ff71742d41c6b2",
+      "deployBlock": 537589568,
+      "seedTxHash": "0x3c023091dfb40c1058cdadfaec5d5628ee21dabb6d962fd2dd55f899f28e97da",
+      "seedBlock": 537590671,
+      "explorerUrl": "https://arbiscan.io/address/0xdc0fD3CD9038e91357aD2baEecfe9763058A50d2",
+      "deployTxUrl": "https://arbiscan.io/tx/0x8c8f3c25bc3dc2b0fc17ec959846d28a9eac3bfacdb230b735ff71742d41c6b2",
+      "seedTxUrl": "https://arbiscan.io/tx/0x3c023091dfb40c1058cdadfaec5d5628ee21dabb6d962fd2dd55f899f28e97da",
+      "sourcifyUrl": "https://sourcify.dev/#/lookup/0xdc0fD3CD9038e91357aD2baEecfe9763058A50d2",
+      "sourcifyStatus": "exact_match",
+      "sourcifyVerificationNote": "runtimeMatch and creationMatch both exact_match",
+      "officialProofsAnchored": 3,
+      "liveReceiptAnchor": {
+        "orderId": "50049b89-a155-4275-b14a-a089b2d3dca3",
+        "product": "backtest",
+        "x402TxHash": "0xbbd10a7debd71789862016e6ce5420ccfc79d08a8b83499af3226ccb6512775a",
+        "reportSha256": "0xfcf394d4968d3ef4ff2f2f4dc26c5603f7cc531fca36af4f755de1330f17aa13",
+        "orderHash": "0x3a18404b10a0cb374a251d8eba373a02e533f32341ccdce103a6a2ed527407ff",
+        "anchorTxHash": "0xcf17373934e56445c99cfb571ebef3e310c13791b4161a8c300d8e116d1b306e",
+        "anchorBlock": 537590749,
+        "anchorTxUrl": "https://arbiscan.io/tx/0xcf17373934e56445c99cfb571ebef3e310c13791b4161a8c300d8e116d1b306e",
+        "verified": true
+      },
+      "verifiedAtUtc": "2026-12-29T00:18:33Z"
+    }
+  }
 }
