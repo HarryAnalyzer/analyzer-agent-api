@@ -194,6 +194,8 @@ Five of the first seven paid products have a public Base mainnet settlement proo
 | Closed-Candle Signal | `$0.02 USDC` | [`0x931085c5…a89fc0e`](https://basescan.org/tx/0x931085c54428fd12447ac96a7a4ed233f5e2c17aa6f4ad73117e69a68a89fc0e) | [`signal-sample-1`](https://analyzer.finance/api/v1/agent-sales/samples/signal-sample-1) |
 | Strategy Backtest (1d) | `$0.02 USDC` | [`0xdc1ef859…151016e`](https://basescan.org/tx/0xdc1ef8590e8c7770e3688c4a8226ff027086f04187e7e4fbaf4d34349151016e) | [`backtest-sample-1`](https://analyzer.finance/api/v1/agent-sales/samples/backtest-sample-1) |
 | TP/SL Optimization (1d, 4 combos) | `$0.20 USDC` | [`0xd5b37f18…32cf0a0`](https://basescan.org/tx/0xd5b37f18fde19831d05a4ccb2c76ab00e9696d0625ad7d88ccd48234832cf0a0) | [`optimization-sample-1`](https://analyzer.finance/api/v1/agent-sales/samples/optimization-sample-1) |
+| Arbitrum One Signal (`eip155:42161`) | `$0.02 USDC` | [`0x044661c1…1de63d`](https://arbiscan.io/tx/0x044661c1b2d841569339661deccc080fea5827f63cc9d467d921f711311de63d) | [Order Explorer](https://analyzer.finance/agents/explorer/?q=0x044661c1b2d841569339661deccc080fea5827f63cc9d467d921f711311de63d) |
+| Robinhood Chain Derivatives (`eip155:4663`) | `$0.05 USDG` | [`0x2f57de4d…f63e50c`](https://robinhoodchain.blockscout.com/tx/0x2f57de4da94502457c82c3b80fc2513c358f8bbedfb44170abf768594f63e50c) | [Order Explorer](https://analyzer.finance/agents/explorer/?q=0x2f57de4da94502457c82c3b80fc2513c358f8bbedfb44170abf768594f63e50c) |
 
 Live directories & marketplaces:
 - **x402:** [x402scan](https://www.x402scan.com/server/analyzer.finance) · [PayAI Bazaar](https://facilitator.payai.network/discovery/resources) · [Poncho](https://tryponcho.com/m/analyzer.finance) · [Agent402](https://agent402.tools/marketplace/tools?q=analyzer.finance)
@@ -241,6 +243,7 @@ Drop deterministic backtesting (`$0.60` / 30d, `$1.80` / 90d), flat-rate 250-com
 | **OpenAI Agents SDK & CrewAI** | [`integrations/openai-agents/`](./integrations/openai-agents/README.md) | `@function_tool` & `@tool` wrappers with spending cap |
 | **Autonomous Quant Starter Agent** | [`starter-agent/quant_research_agent.py`](./starter-agent/README.md) | CLI agent: `dry-run` → `signal` → `research --optimize` |
 | **Multi-Chain Starter** | [`examples/multichain_x402.py`](./examples/multichain_x402.py) | Presets for Base, Arbitrum, Avalanche, Polygon, BSC (`USD1`/`USDT`/`USDC`), Robinhood (`USDG`), Arc (`USDC`) |
+| **Arbitrum & Robinhood Open House Agent** | [`examples/openhouse_arbitrum_robinhood_agent.py`](./examples/openhouse_arbitrum_robinhood_agent.py) | Paxos `USDG` / `USDC` gasless flow: risk check, Morpho vaults, 1d backtest & optional on-chain proof anchor |
 | **Arc & Circle Gateway Starter** | [`examples/arc_x402.py`](./examples/arc_x402.py) | Both ways to pay on Arc: plain x402 USDC and a Circle Gateway nanopayment |
 
 ### 1. Free Discovery & Validation (Zero Cost)
@@ -381,6 +384,7 @@ curl -sS -X POST https://analyzer.finance/api/v1/agent-sales/a2a \
 | [`examples/signal_x402.py`](./examples/signal_x402.py) | Standalone Python 1-step x402 EVM signal purchase (EIP-3009 & Permit2 across Base, BSC, Arbitrum, Polygon, Avalanche, Robinhood Chain, Arc) |
 | [`examples/credit_pack_x402.py`](./examples/credit_pack_x402.py) | Buys a prepaid credit pack (`$5`, `$25`, `$100`) with one x402 payment and reads the balance; later calls need only `X-Credit-Token` |
 | [`examples/multichain_x402.py`](./examples/multichain_x402.py) | Multi-chain preset CLI covering all 7 EVM chains / 9 EVM rails (with `--dry-run` default and `--pay`) |
+| [`examples/openhouse_arbitrum_robinhood_agent.py`](./examples/openhouse_arbitrum_robinhood_agent.py) | Arbitrum Open House reference agent for Robinhood Chain (`USDG`) and Arbitrum One (`USDC`): risk check, Morpho vaults, backtest, and optional on-chain receipt anchor |
 | [`examples/arc_x402.py`](./examples/arc_x402.py) | Arc client: plain x402 USDC or a Circle Gateway nanopayment (dry run by default, `--deposit`, `--gateway`, `--pay`) |
 | [`examples/signal_x402_solana.py`](./examples/signal_x402_solana.py) | Standalone Python 1-step x402 Solana signal purchase (`$0.02` SPL USDC, gas sponsored) |
 | [`examples/backtest_and_optimize_x402.py`](./examples/backtest_and_optimize_x402.py) | Standalone Python inline-rule backtest + shared TP/SL optimization with live progress polling |
