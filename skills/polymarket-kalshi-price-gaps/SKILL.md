@@ -1,6 +1,6 @@
 ---
 name: polymarket-kalshi-price-gaps
-description: Search open Polymarket and Kalshi markets ($0.01), scan cross-venue price gaps, YES+NO mispricings and 24-hour movers ($0.05), and build unsigned Polymarket CLOB EIP-712 orders ($0.02) via Analyzer Finance. Zero custody: the buyer signs and submits orders directly. Paid calls settle over x402 v2 (9 mainnet chains) or X-Credit-Token.
+description: "Search open Polymarket and Kalshi markets ($0.01), scan cross-venue price gaps, YES+NO mispricings and 24-hour movers ($0.05), and build unsigned Polymarket CLOB EIP-712 orders ($0.02) via Analyzer Finance. Zero custody: the buyer signs and submits orders directly. Paid calls settle over x402 v2 (9 mainnet chains) or X-Credit-Token."
 license: MIT
 ---
 
