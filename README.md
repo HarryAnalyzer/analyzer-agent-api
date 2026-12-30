@@ -223,17 +223,27 @@ pip install analyzer-agent-api
 pip install "analyzer-agent-api[evm]"
 ```
 
-### Agent Skill (One File)
+### Agent Skills (7 Installable Skills)
 
 ```bash
-# Claude Code and other agents that the open `skills` CLI supports
+# Install all 7 skills (full umbrella skill + 6 focused task skills)
 npx skills add HarryAnalyzer/analyzer-agent-api
 
-# Or copy the folder by hand for Claude Code
-cp -r skills/analyzer-finance ~/.claude/skills/
+# Or copy one focused skill by hand for Claude Code
+cp -r skills/crypto-strategy-backtest ~/.claude/skills/
 ```
 
-[`skills/analyzer-finance/SKILL.md`](./skills/analyzer-finance/SKILL.md) teaches an agent the whole flow: validate for free, show the exact price, ask before it pays, and report a losing result as it is. It also states the limits up front (Binance USDT-M futures candles only, named patterns only, historical tests and not advice).
+| Skill | Job | Routes Covered |
+|---|---|---|
+| [`skills/analyzer-finance/`](./skills/analyzer-finance/SKILL.md) | All 31 products & services together | Full catalog |
+| [`skills/crypto-token-risk-check/`](./skills/crypto-token-risk-check/SKILL.md) | Token, wallet & x402 seller risk checks + swap quote | `token_security`, `address_risk`, `seller_check`, `swap/quote` |
+| [`skills/crypto-strategy-backtest/`](./skills/crypto-strategy-backtest/SKILL.md) | Historical backtests & 250-combo TP/SL sweeps | `backtest`, `optimization`, `strategy-preflight` |
+| [`skills/perp-funding-rate-scanner/`](./skills/perp-funding-rate-scanner/SKILL.md) | 7-venue perp funding, OI, basis & carry spreads | `derivatives`, `funding` |
+| [`skills/polymarket-kalshi-price-gaps/`](./skills/polymarket-kalshi-price-gaps/SKILL.md) | Polymarket & Kalshi spreads + unsigned order builder | `prediction_arb`, `prediction_search`, `predict_order` |
+| [`skills/morpho-vault-lending/`](./skills/morpho-vault-lending/SKILL.md) | Morpho V1/V2 vaults & unsigned ERC-4626 txs (7 chains) | `lend_vaults`, `lend_position`, `lend_deposit`, `lend_withdraw` |
+| [`skills/hyperliquid-perp-order-builder/`](./skills/hyperliquid-perp-order-builder/SKILL.md) | Free SDK-verified unsigned Hyperliquid perp orders | `perps/*`, `tools/position-size` |
+
+Every skill follows the same rule: validate for free, show the exact price before spending, never request private keys in chat, and report losses or warnings honestly. For one-shot Cline MCP setup, see [`llms-install.md`](./llms-install.md).
 
 ### AI Framework Integrations & Starter Agent
 
@@ -397,7 +407,9 @@ curl -sS -X POST https://analyzer.finance/api/v1/agent-sales/a2a \
 | [`examples/mcp_client.py`](./examples/mcp_client.py) | Zero-dependency Python MCP discovery & tool inspection client |
 | [`examples/a2a_client.py`](./examples/a2a_client.py) | Zero-dependency Python A2A (`v1.0` & `v0.3`) discovery & preflight client |
 | [`examples/payloads/`](./examples/payloads/) | Ready-to-use JSON payloads for `signal`, `backtest`, and `optimization` |
-| [`skills/analyzer-finance/SKILL.md`](./skills/analyzer-finance/SKILL.md) | Installable agent skill (`npx skills add HarryAnalyzer/analyzer-agent-api`): workflow, limits, request shapes and reporting rules |
+| [`skills/`](./skills/) | 7 installable agent skills (`npx skills add HarryAnalyzer/analyzer-agent-api`): umbrella `analyzer-finance` + 6 focused per-task skills |
+| [`llms-install.md`](./llms-install.md) | One-shot MCP installation & verification guide for Cline and other AI coding agents |
+| [`assets/logo-400x400.png`](./assets/logo-400x400.png) | 400×400 PNG server icon for MCP marketplaces |
 | [`integrations/claude-cursor/`](./integrations/claude-cursor/README.md) | MCP setup guide & 5 copy-paste quant prompts for Claude Desktop, Claude Code, Cursor & Windsurf |
 | [`integrations/elizaos/`](./integrations/elizaos/README.md) | TypeScript ElizaOS plugin (`analyzerFinancePlugin`) with 4 budget-guarded x402 actions |
 | [`integrations/langchain/`](./integrations/langchain/README.md) | LangChain / LangGraph `StructuredTool` suite (5 preflight-checked tools) |
