@@ -23,10 +23,10 @@ Permissionless **multi-network stablecoin (`x402 v2` across Base, Solana, BNB Sm
 - **Prepaid Credit Packs** — pay `$5`, `$25` or `$100` once, get `$5.50`, `$30` or `$130` of credit, then pay any call above with an `X-Credit-Token` header and no new on-chain payment
 - **Checks Before a Payment** — wallet address risk and x402 seller check, `$0.01` per call each (findings only)
 - **More One-Call Data** — funding for one coin, indicator values, market movers, prediction-market search and DeFi yields at `$0.01`; correlation matrix and market regime at `$0.02`; stablecoin pegs and network fees at `$0.005`
-- **Lend in a Morpho Vault** — a vault list and a position reading at `$0.01`, and the unsigned deposit and withdraw transactions at `$0.02`; your wallet signs, and the money goes from your wallet straight to the vault (Ethereum, Base, Arbitrum, Polygon, OP Mainnet, Robinhood Chain, Arc)
+- **Lend in a Morpho or Kamino Vault** — a vault list and a position reading at `$0.01`, and the unsigned deposit and withdraw transactions at `$0.02`; your wallet signs, and the money goes from your wallet straight to the vault (Morpho: Ethereum, Base, Arbitrum, Polygon, OP Mainnet, Robinhood Chain, Arc; Kamino Earn: Solana with `chain=solana`, one unsigned transaction that Kamino builds and Analyzer checks)
 - **Stocks, ETFs and Indexes** — a quote of 1 to 5 tickers at `$0.005`, indicator values at `$0.01` and a correlation matrix at `$0.02`, from Yahoo Finance candles
 - **Polymarket Order to Sign** — the unsigned order for one outcome with the EIP-712 message and the request to send, `$0.02` per call; your wallet signs and your agent sends it
-- **Perp Orders on Hyperliquid** — an order as a message for your own trading key (market, limit, stop, take-profit); free to build, the venue takes a builder fee from a fill; Analyzer holds no key and sends no order
+- **Perp Orders on Hyperliquid and on Pacifica (Solana)** — an order as a message for your own trading key (market, limit, stop, take-profit); `venue` is `hyperliquid` (default) or `pacifica` with a Solana wallet; free to build, the venue takes a builder fee from a fill when the answer shows one; Analyzer holds no key and sends no order
 - **Alert Plan** — `$19` for 7 days or `$79` for 30 days: up to 50 rules on signals, prices, funding, stablecoins, tokens and hacks, with a signed webhook and an event feed
 - **Swap and Bridge with Token Check** — a free quote through Relay for your own wallet, with the token warnings in the same answer; one fixed fee inside the swap
 - **Free Tools** — the product list (`GET /products`) and a position size calculator (`POST /tools/position-size`)
@@ -126,8 +126,8 @@ Both options were paid and delivered on Arc mainnet on 2026-12-27 (our own test 
 | Correlation Matrix · Market Regime | `$0.02 / call` | — | — | — | Instant `200 OK` |
 | Funding for One Coin · Indicators · Movers · Prediction Search · Yields · Address Risk · Seller Check | `$0.01 / call` | — | — | — | Instant `200 OK` |
 | Stablecoin Peg · Network Fees | `$0.005 / call` | — | — | — | Instant `200 OK` |
-| Morpho Vaults · Vault Position | `$0.01 / call` | — | — | — | Instant `200 OK` (7 EVM chains) |
-| Morpho Deposit · Withdraw Tx Builder | `$0.02 / call` | — | — | — | Instant `200 OK` (unsigned ERC-4626 txs, zero custody) |
+| Morpho & Kamino Vaults · Vault Position | `$0.01 / call` | — | — | — | Instant `200 OK` (7 EVM chains + Solana) |
+| Morpho & Kamino Deposit · Withdraw Tx Builder | `$0.02 / call` | — | — | — | Instant `200 OK` (unsigned ERC-4626 txs; one checked unsigned transaction on Solana; zero custody) |
 | Stock / ETF / Index Quote (1–5 tickers) | `$0.005 / call` | — | — | — | Instant `200 OK` (Yahoo Finance candles) |
 | Stock / ETF Technical Indicators | `$0.01 / call` | — | — | — | Instant `200 OK` (`1h`, `1d`, `1w`) |
 | Stock / ETF Correlation Matrix (2–10 tickers) | `$0.02 / call` | — | — | — | Instant `200 OK` (`1d`, `1w`) |
@@ -137,7 +137,7 @@ Both options were paid and delivered on Arc mainnet on 2026-12-27 (our own test 
 | Historical Backtest | `$0.02 / day` | `$0.60` | `$1.80` | `$7.30` | Async (`202` + live `progress`) |
 | Shared-TP/SL Optimization | `$0.20 / day` | `$6.00` | `$18.00` | `$73.00` | Async grid (2–250 combos, no per-trial fee) |
 | Alert Plan | `$19 / 7 days` | `$79` | — | — | Starts when the payment settles (50 rules, signed webhook) |
-| Hyperliquid Perp Order Builders · Relay Swap Quote · Position Size | Free | — | — | — | Instant `200 OK` (unsigned; `0.025%` perp fill fee, `35 bps` swap fee) |
+| Perp Order Builders (Hyperliquid, Pacifica on Solana) · Relay Swap Quote · Position Size | Free | — | — | — | Instant `200 OK` (unsigned; `0.025%` perp fill fee, `35 bps` swap fee) |
 
 **4-field shorthand for backtest & optimization** (no nested AST required — full `run: {...}` still supported):
 
@@ -218,9 +218,10 @@ Live directories & marketplaces:
 # Stdio MCP bridge for Claude Desktop / Cursor / Windsurf (zero dependencies)
 npx -y analyzer-agent-mcp
 
-# Python client & CLI (zero core deps; add [evm] for automatic 1-step x402 signing)
+# Python client & CLI (zero core deps; add [evm] or [solana] for automatic 1-step x402 signing)
 pip install analyzer-agent-api
 pip install "analyzer-agent-api[evm]"
+pip install "analyzer-agent-api[solana]"   # pay with SPL USDC: AnalyzerAgentClient(network="solana"), SOLANA_PRIVATE_KEY
 ```
 
 ### Agent Skills (7 Installable Skills)
@@ -240,8 +241,8 @@ cp -r skills/crypto-strategy-backtest ~/.claude/skills/
 | [`skills/crypto-strategy-backtest/`](./skills/crypto-strategy-backtest/SKILL.md) | Historical backtests & 250-combo TP/SL sweeps | `backtest`, `optimization`, `strategy-preflight` |
 | [`skills/perp-funding-rate-scanner/`](./skills/perp-funding-rate-scanner/SKILL.md) | 7-venue perp funding, OI, basis & carry spreads | `derivatives`, `funding` |
 | [`skills/polymarket-kalshi-price-gaps/`](./skills/polymarket-kalshi-price-gaps/SKILL.md) | Polymarket & Kalshi spreads + unsigned order builder | `prediction_arb`, `prediction_search`, `predict_order` |
-| [`skills/morpho-vault-lending/`](./skills/morpho-vault-lending/SKILL.md) | Morpho V1/V2 vaults & unsigned ERC-4626 txs (7 chains) | `lend_vaults`, `lend_position`, `lend_deposit`, `lend_withdraw` |
-| [`skills/hyperliquid-perp-order-builder/`](./skills/hyperliquid-perp-order-builder/SKILL.md) | Free SDK-verified unsigned Hyperliquid perp orders | `perps/*`, `tools/position-size` |
+| [`skills/morpho-vault-lending/`](./skills/morpho-vault-lending/SKILL.md) | Morpho V1/V2 vaults & unsigned ERC-4626 txs (7 chains), Kamino Earn vaults on Solana | `lend_vaults`, `lend_position`, `lend_deposit`, `lend_withdraw` |
+| [`skills/hyperliquid-perp-order-builder/`](./skills/hyperliquid-perp-order-builder/SKILL.md) | Free unsigned perp orders: Hyperliquid (SDK-verified) and Pacifica on Solana | `perps/*`, `tools/position-size` |
 
 Every skill follows the same rule: validate for free, show the exact price before spending, never request private keys in chat, and report losses or warnings honestly. For one-shot Cline MCP setup, see [`llms-install.md`](./llms-install.md).
 
@@ -401,7 +402,7 @@ curl -sS -X POST https://analyzer.finance/api/v1/agent-sales/a2a \
 | [`examples/multichain_x402.py`](./examples/multichain_x402.py) | Multi-chain preset CLI covering all 7 EVM chains / 9 EVM rails (with `--dry-run` default and `--pay`) |
 | [`examples/openhouse_arbitrum_robinhood_agent.py`](./examples/openhouse_arbitrum_robinhood_agent.py) | Arbitrum Open House reference agent for Robinhood Chain (`USDG`) and Arbitrum One (`USDC`): risk check, Morpho vaults, backtest, and optional on-chain receipt anchor |
 | [`examples/arc_x402.py`](./examples/arc_x402.py) | Arc client: plain x402 USDC or a Circle Gateway nanopayment (dry run by default, `--deposit`, `--gateway`, `--pay`) |
-| [`examples/signal_x402_solana.py`](./examples/signal_x402_solana.py) | Standalone Python 1-step x402 Solana signal purchase (`$0.02` SPL USDC, gas sponsored) |
+| [`examples/signal_x402_solana.py`](./examples/signal_x402_solana.py) | Standalone Python 1-step x402 Solana signal purchase (`$0.02` SPL USDC, gas sponsored); prints the settlement transaction |
 | [`examples/backtest_and_optimize_x402.py`](./examples/backtest_and_optimize_x402.py) | Standalone Python inline-rule backtest + shared TP/SL optimization with live progress polling |
 | [`examples/signal_x402.ts`](./examples/signal_x402.ts) | Minimal TypeScript `@x402/fetch` multi-network client example (`@x402/evm` + optional `@x402/svm`) |
 | [`examples/mcp_client.py`](./examples/mcp_client.py) | Zero-dependency Python MCP discovery & tool inspection client |

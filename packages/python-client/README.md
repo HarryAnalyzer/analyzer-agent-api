@@ -21,6 +21,9 @@ pip install analyzer-agent-api
 
 # Include automatic 1-step x402 v2 EVM signing (EIP-3009 & Permit2)
 pip install "analyzer-agent-api[evm]"
+
+# Include automatic 1-step x402 v2 Solana signing (SPL USDC, the facilitator pays the network fee)
+pip install "analyzer-agent-api[solana]"
 ```
 
 ## Quick Start
@@ -44,6 +47,22 @@ print(arb["derivatives"]["arbitrage"])
 
 order = paid_client.buy_signal(timeframe="15m", symbol="BTC/USDT")
 print(order["signal"])
+```
+
+## Pay on Solana
+
+Give the client the Base58 text of a Solana keypair (or set `SOLANA_PRIVATE_KEY`) and choose the Solana network. The wallet needs SPL USDC only, no SOL. The client reads one recent blockhash from `SOLANA_RPC_URL` (default: the public mainnet RPC). This is in the source of this repository; it is on PyPI from the first release after `1.6.0`.
+
+```python
+from analyzer_agent_api import AnalyzerAgentClient
+
+client = AnalyzerAgentClient(solana_private_key="<base58 keypair>", network="solana")
+snap = client.buy_snapshot(symbol="SOL/USDT", timeframe="1h")
+print(client.last_payment)            # network and transaction of the settlement
+
+# Any instant product by the last part of its route (GET /products lists them):
+vaults = client.buy_product("lend-vaults", {"chain": "solana", "asset": "USDC"})
+risk = client.buy_product("address-risk", {"chain": "solana", "address": "<Solana address>"})
 ```
 
 ## Prepaid Credit (No Wallet per Call)

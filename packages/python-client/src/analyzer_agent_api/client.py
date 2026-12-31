@@ -14,6 +14,11 @@ from typing import Any
 
 DEFAULT_BASE_URL = "https://analyzer.finance/api/v1/agent-sales"
 DEFAULT_NETWORK = "eip155:8453"
+SOLANA_NETWORK = "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp"
+DEFAULT_SOLANA_RPC = "https://api.mainnet-beta.solana.com"
+_SPL_TOKEN_PROGRAM = "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+_ASSOCIATED_TOKEN_PROGRAM = "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
+_COMPUTE_BUDGET_PROGRAM = "ComputeBudget111111111111111111111111111111"
 PERMIT2_ADDRESS = "0x000000000022D473030F116dDEE9F6B43aC78BA3"
 X402_EXACT_PERMIT2_PROXY = "0x402085c248EeA27D92E8b30b2C58ed07f9E20001"
 DEFAULT_MCP_VERSION = "2025-06-18"
@@ -192,8 +197,141 @@ def build_evm_payment_signature(
     return base64.b64encode(json.dumps(x402_payload, separators=(",", ":")).encode()).decode()
 
 
+def _is_solana_network(network: str | None) -> bool:
+    return str(network or "").strip().lower().startswith("solana")
+
+
+def _select_solana_option(challenge: dict[str, Any], preferred_network: str = SOLANA_NETWORK) -> dict[str, Any]:
+    accepts = challenge.get("accepts") or []
+    for opt in accepts:
+        if opt.get("network") == preferred_network:
+            return opt
+    for opt in accepts:
+        if str(opt.get("network", "")).startswith("solana:"):
+            return opt
+    raise ValueError(f"No Solana payment option found in accepts: {accepts}")
+
+
+def _solana_recent_blockhash(rpc_url: str, timeout: float) -> str:
+    req = urllib.request.Request(
+        rpc_url,
+        data=json.dumps({
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "getLatestBlockhash",
+            "params": [{"commitment": "finalized"}],
+        }).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    return data["result"]["value"]["blockhash"]
+
+
+def _sign_solana_transfer(private_key: str, accepted: dict[str, Any], rpc_url: str, timeout: float) -> dict[str, Any]:
+    """Build the x402 "exact" Solana payload: a partially signed SPL TransferChecked transaction.
+
+    The facilitator is the fee payer (``accepted["extra"]["feePayer"]``) and adds its own signature, so the
+    paying wallet needs the token only and no SOL. The wallet signs one transfer of ``accepted["amount"]`` to
+    the token account of ``accepted["payTo"]`` and nothing else.
+    """
+    try:
+        from solders.hash import Hash
+        from solders.instruction import AccountMeta, Instruction
+        from solders.keypair import Keypair
+        from solders.message import MessageV0, to_bytes_versioned
+        from solders.pubkey import Pubkey
+        from solders.signature import Signature
+        from solders.transaction import VersionedTransaction
+    except ImportError as exc:
+        raise ImportError(
+            "Install Solana signing support with: pip install 'analyzer-agent-api[solana]'"
+        ) from exc
+
+    keypair = Keypair.from_base58_string(private_key.strip())
+    extra = accepted.get("extra") or {}
+    if not extra.get("feePayer"):
+        raise ValueError("The Solana payment option has no extra.feePayer")
+    amount = int(accepted["amount"])
+    if amount <= 0:
+        raise ValueError("The Solana payment option has no positive amount")
+    decimals = int(extra.get("decimals", 6))
+    token_program = Pubkey.from_string(_SPL_TOKEN_PROGRAM)
+    ata_program = Pubkey.from_string(_ASSOCIATED_TOKEN_PROGRAM)
+    compute_budget = Pubkey.from_string(_COMPUTE_BUDGET_PROGRAM)
+    fee_payer = Pubkey.from_string(extra["feePayer"])
+    mint = Pubkey.from_string(accepted["asset"])
+    recipient = Pubkey.from_string(accepted["payTo"])
+
+    def token_account(owner: Pubkey) -> Pubkey:
+        return Pubkey.find_program_address([bytes(owner), bytes(token_program), bytes(mint)], ata_program)[0]
+
+    instructions = [
+        # The compute budget that x402 facilitators expect: a limit of 20,000 units and a price of 1 micro-lamport.
+        Instruction(compute_budget, bytes([2]) + (20_000).to_bytes(4, "little"), []),
+        Instruction(compute_budget, bytes([3]) + (1).to_bytes(8, "little"), []),
+        Instruction(
+            token_program,
+            bytes([12]) + amount.to_bytes(8, "little") + bytes([decimals]),
+            [
+                AccountMeta(token_account(keypair.pubkey()), is_signer=False, is_writable=True),
+                AccountMeta(mint, is_signer=False, is_writable=False),
+                AccountMeta(token_account(recipient), is_signer=False, is_writable=True),
+                AccountMeta(keypair.pubkey(), is_signer=True, is_writable=False),
+            ],
+        ),
+    ]
+    message = MessageV0.try_compile(
+        payer=fee_payer,
+        instructions=instructions,
+        address_lookup_table_accounts=[],
+        recent_blockhash=Hash.from_string(_solana_recent_blockhash(rpc_url, timeout)),
+    )
+    buyer_signature = keypair.sign_message(to_bytes_versioned(message))
+    # The first signature place belongs to the fee payer. The facilitator fills it in.
+    transaction = VersionedTransaction.populate(message, [Signature.default(), buyer_signature])
+    return {"transaction": base64.b64encode(bytes(transaction)).decode()}
+
+
+def build_solana_payment_signature(
+    challenge: dict[str, Any],
+    private_key: str,
+    network: str = SOLANA_NETWORK,
+    rpc_url: str = "",
+    timeout: float = 15.0,
+) -> str:
+    """Build a Base64 x402 v2 PAYMENT-SIGNATURE header for the Solana rail (SPL USDC, fee paid by the facilitator)."""
+    accepted = _select_solana_option(challenge, network if str(network).startswith("solana:") else SOLANA_NETWORK)
+    x402_payload: dict[str, Any] = {
+        "x402Version": 2,
+        "resource": challenge["resource"],
+        "accepted": accepted,
+        "payload": _sign_solana_transfer(private_key, accepted, rpc_url or DEFAULT_SOLANA_RPC, timeout),
+    }
+    if challenge.get("extensions"):
+        x402_payload["extensions"] = challenge["extensions"]
+    return base64.b64encode(json.dumps(x402_payload, separators=(",", ":")).encode()).decode()
+
+
+def decode_payment_response(headers: dict[str, str]) -> dict[str, Any] | None:
+    """The settlement that the PAYMENT-RESPONSE header of a paid answer reports, or None when there is none."""
+    encoded = _header_get(headers, "PAYMENT-RESPONSE")
+    if not encoded:
+        return None
+    try:
+        parsed = json.loads(base64.b64decode(encoded.strip() + "=" * (-len(encoded.strip()) % 4)))
+    except (ValueError, TypeError):
+        return None
+    return parsed if isinstance(parsed, dict) else None
+
+
 class AnalyzerAgentClient:
-    """Zero-dependency client for Analyzer Finance Agent API (x402 v2, MCP, A2A)."""
+    """Zero-dependency client for Analyzer Finance Agent API (x402 v2, MCP, A2A).
+
+    Paid calls sign with ``evm_private_key`` on an EVM network, or with ``solana_private_key`` when ``network``
+    is the Solana network (``SOLANA_NETWORK``, or the short name "solana").
+    """
 
     def __init__(
         self,
@@ -202,6 +340,8 @@ class AnalyzerAgentClient:
         api_key: str | None = None,
         credit_token: str | None = None,
         evm_private_key: str | None = None,
+        solana_private_key: str | None = None,
+        solana_rpc_url: str | None = None,
         network: str = DEFAULT_NETWORK,
         asset: str = "",
         timeout: float = 30.0,
@@ -218,10 +358,19 @@ class AnalyzerAgentClient:
             if evm_private_key is not None
             else (os.getenv("EVM_PRIVATE_KEY") or os.getenv("BASE_PRIVATE_KEY") or "").strip()
         )
-        self.network = network
+        # Base58 text of the 64-byte Solana keypair. Used only when the payment network is Solana.
+        self.solana_private_key = (
+            solana_private_key if solana_private_key is not None else os.getenv("SOLANA_PRIVATE_KEY", "").strip()
+        )
+        self.solana_rpc_url = (
+            solana_rpc_url if solana_rpc_url is not None else os.getenv("SOLANA_RPC_URL", "").strip()
+        ) or DEFAULT_SOLANA_RPC
+        self.network = SOLANA_NETWORK if str(network).strip().lower() in ("solana", "sol") else network
         self.asset = asset
         self.timeout = timeout
         self.mcp_protocol_version = mcp_protocol_version
+        # The settlement of the last paid call (network, transaction, payer), from its PAYMENT-RESPONSE header.
+        self.last_payment: dict[str, Any] | None = None
 
     def request_json(
         self,
@@ -313,11 +462,13 @@ class AnalyzerAgentClient:
         extra_headers: dict[str, str] | None = None,
     ) -> dict[str, Any]:
         headers = dict(extra_headers or {})
+        self.last_payment = None
         if payment_signature:
             headers["PAYMENT-SIGNATURE"] = payment_signature
             st, hdrs, data = self.request_json("POST", path, body, headers)
             if st not in (200, 202):
                 raise AnalyzerApiError(st, data, hdrs)
+            self.last_payment = decode_payment_response(hdrs)
             return data
 
         st, hdrs, data = self.request_json("POST", path, body, headers)
@@ -326,25 +477,65 @@ class AnalyzerAgentClient:
         if st != 402:
             raise AnalyzerApiError(st, data, hdrs)
 
-        key = (evm_private_key or self.evm_private_key or "").strip()
-        if not key:
-            raise ValueError("Pass payment_signature or configure evm_private_key / EVM_PRIVATE_KEY.")
+        wanted_network = network or self.network
+        if str(wanted_network).strip().lower() in ("solana", "sol"):
+            wanted_network = SOLANA_NETWORK
+        on_solana = _is_solana_network(wanted_network)
+        if on_solana:
+            key = (self.solana_private_key or "").strip()
+            if not key:
+                raise ValueError("Pass payment_signature or configure solana_private_key / SOLANA_PRIVATE_KEY.")
+        else:
+            key = (evm_private_key or self.evm_private_key or "").strip()
+            if not key:
+                raise ValueError("Pass payment_signature or configure evm_private_key / EVM_PRIVATE_KEY.")
 
         pr_b64 = _header_get(hdrs, "PAYMENT-REQUIRED")
         if not pr_b64:
             raise AnalyzerApiError(st, data, hdrs)
         challenge = json.loads(base64.b64decode(pr_b64))
-        sig_header = build_evm_payment_signature(
-            challenge,
-            key,
-            network=network or self.network,
-            asset=asset if asset is not None else self.asset,
-        )
+        if on_solana:
+            sig_header = build_solana_payment_signature(
+                challenge, key, network=wanted_network, rpc_url=self.solana_rpc_url, timeout=self.timeout,
+            )
+        else:
+            sig_header = build_evm_payment_signature(
+                challenge,
+                key,
+                network=wanted_network,
+                asset=asset if asset is not None else self.asset,
+            )
         headers["PAYMENT-SIGNATURE"] = sig_header
         st2, hdrs2, data2 = self.request_json("POST", path, body, headers)
         if st2 not in (200, 202):
             raise AnalyzerApiError(st2, data2, hdrs2)
+        self.last_payment = decode_payment_response(hdrs2)
         return data2
+
+    def buy_product(
+        self,
+        slug: str,
+        params: dict[str, Any] | None = None,
+        *,
+        payment_signature: str | None = None,
+        evm_private_key: str | None = None,
+        network: str | None = None,
+        asset: str | None = None,
+    ) -> dict[str, Any]:
+        """Buy any instant product by the last part of its route, for example "lend-vaults" or "address-risk".
+
+        ``GET /products`` lists every product with its slug and its inputs. Example:
+        ``client.buy_product("lend-vaults", {"chain": "solana", "asset": "USDC"})``.
+        """
+        clean = urllib.parse.quote(str(slug).strip().strip("/"), safe="-")
+        return self._pay_x402_post(
+            f"/x402/{clean}",
+            dict(params or {}),
+            payment_signature=payment_signature,
+            evm_private_key=evm_private_key,
+            network=network,
+            asset=asset,
+        )
 
     def buy_snapshot(
         self,

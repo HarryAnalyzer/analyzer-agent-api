@@ -3,6 +3,7 @@
 from .client import (
     DEFAULT_BASE_URL,
     DEFAULT_NETWORK,
+    SOLANA_NETWORK,
     AnalyzerAgentClient,
     AnalyzerApiError,
 )
@@ -13,5 +14,6 @@ __all__ = [
     "AnalyzerApiError",
     "DEFAULT_BASE_URL",
     "DEFAULT_NETWORK",
+    "SOLANA_NETWORK",
     "__version__",
 ]

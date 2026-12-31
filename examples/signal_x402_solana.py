@@ -6,6 +6,10 @@ Requirements:
 Usage:
     export SOLANA_PRIVATE_KEY=<base58-64-byte-keypair>  # Wallet holding >= 0.02 USDC on Solana mainnet (no SOL required)
     python examples/signal_x402_solana.py
+
+The script prints the result and the Solana transaction that settled the payment, with a link to an explorer.
+The Python client does the same in one call:
+    AnalyzerAgentClient(network="solana").buy_signal(timeframe="15m", symbol="BTC/USDT")
 """
 import base64
 import json
@@ -137,9 +141,25 @@ def main():
         x402_payload["extensions"] = challenge["extensions"]
     encoded_sig = base64.b64encode(json.dumps(x402_payload, separators=(",", ":")).encode()).decode()
 
-    status2, _, result = request_json("POST", "/x402/signal", payload, {"PAYMENT-SIGNATURE": encoded_sig})
+    status2, headers2, result = request_json("POST", "/x402/signal", payload, {"PAYMENT-SIGNATURE": encoded_sig})
     print("HTTP:", status2)
     print(json.dumps(result, indent=2))
+
+    # The settlement: the answer names the transaction, and the PAYMENT-RESPONSE header holds the same record.
+    settlement = None
+    receipt_b64 = next((value for name, value in (headers2 or {}).items() if name.lower() == "payment-response"), None)
+    if receipt_b64:
+        try:
+            settlement = json.loads(base64.b64decode(receipt_b64))
+        except ValueError:
+            settlement = None
+    tx = (result or {}).get("settlement_tx") if isinstance(result, dict) else None
+    tx = tx or (settlement or {}).get("transaction")
+    if tx:
+        print("Solana settlement transaction:", tx)
+        print("Explorer: https://solscan.io/tx/" + str(tx))
+    else:
+        print("No settlement transaction in the answer (HTTP %s)." % status2)
 
 
 if __name__ == "__main__":

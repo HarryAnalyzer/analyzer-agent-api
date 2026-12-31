@@ -5,7 +5,8 @@ A ready-to-run Python CLI agent that discovers live closed-candle inventory, val
 ## 60-Second Quick Start
 
 ```bash
-pip install "analyzer-agent-api[evm]"
+pip install "analyzer-agent-api[evm]"       # pay on an EVM network
+pip install "analyzer-agent-api[solana]"    # pay on Solana (SPL USDC)
 ```
 
 ### 1. Free Dry-Run (`$0.00` spent — safe default)
@@ -49,4 +50,19 @@ EVM_PRIVATE_KEY=0x... python starter-agent/quant_research_agent.py \
   --max-usd 7.00
 ```
 
-Supported `--network` values: `eip155:8453` (Base), `eip155:42161` (Arbitrum), `eip155:56` (BSC), `eip155:137` (Polygon), `eip155:43114` (Avalanche), `eip155:4663` (Robinhood Chain), `eip155:5042` (Arc). For Solana SPL USDC, see [`../examples/signal_x402_solana.py`](../examples/signal_x402_solana.py).
+Supported `--network` values: `eip155:8453` (Base), `eip155:42161` (Arbitrum), `eip155:56` (BSC), `eip155:137` (Polygon), `eip155:43114` (Avalanche), `eip155:4663` (Robinhood Chain), `eip155:5042` (Arc), and `solana` (Solana mainnet, SPL USDC).
+
+### 4. Pay on Solana
+
+Set `SOLANA_PRIVATE_KEY` to the Base58 text of the keypair and pass `--network solana`. The wallet needs USDC only: the payment facilitator pays the Solana network fee. `SOLANA_RPC_URL` is optional (the public mainnet RPC is the default; it is used for one `getLatestBlockhash` call).
+
+```bash
+SOLANA_PRIVATE_KEY=<base58 keypair> python starter-agent/quant_research_agent.py \
+  --mode signal \
+  --network solana \
+  --symbol "" \
+  --timeframe 15m \
+  --expression "RSI Oversold AND Bullish Engulfing"
+```
+
+The same builder as a single file, without the client package: [`../examples/signal_x402_solana.py`](../examples/signal_x402_solana.py).

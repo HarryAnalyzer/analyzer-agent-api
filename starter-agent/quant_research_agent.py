@@ -3,7 +3,8 @@
 Zero signup. Zero API key. Built-in budget ceiling (--max-usd) and free preflight checks.
 
 Install:
-    pip install "analyzer-agent-api[evm]"
+    pip install "analyzer-agent-api[evm]"       # pay on an EVM network (EVM_PRIVATE_KEY)
+    pip install "analyzer-agent-api[solana]"    # pay on Solana with SPL USDC (SOLANA_PRIVATE_KEY, no SOL needed)
 
 Examples:
     # 1. Free dry-run ($0.00): live catalog + boolean strategy preflight + exact USD quotes
@@ -14,6 +15,9 @@ Examples:
 
     # 3. Autonomous Backtest -> conditional Shared TP/SL Grid Optimization
     EVM_PRIVATE_KEY=0x... python starter-agent/quant_research_agent.py --mode research --symbol BTC/USDT --timeframe 15m --days 30 --optimize --max-usd 7.00
+
+    # 4. The same signal purchase paid on Solana (SPL USDC; the facilitator pays the network fee)
+    SOLANA_PRIVATE_KEY=<base58 keypair> python starter-agent/quant_research_agent.py --mode signal --network solana --timeframe 15m --expression "RSI Oversold AND Bullish Engulfing"
 """
 
 from __future__ import annotations
@@ -150,12 +154,13 @@ def run_signal(client: AnalyzerAgentClient, args: argparse.Namespace) -> dict[st
         pattern_expression=args.expression or None,
         market="binance_futures",
     )
+    payment = client.last_payment or {}
     return {
         "mode": "signal",
         "order_id": order.get("order_id"),
         "order_token": order.get("order_token"),
-        "network": order.get("network"),
-        "settlement_tx": order.get("settlement_tx"),
+        "network": order.get("network") or payment.get("network"),
+        "settlement_tx": order.get("settlement_tx") or payment.get("transaction"),
         "signal": order.get("signal"),
     }
 
@@ -240,7 +245,11 @@ def run_research(client: AnalyzerAgentClient, args: argparse.Namespace) -> dict[
 def main() -> None:
     parser = argparse.ArgumentParser(description="Analyzer Finance Autonomous Quant Research Starter Agent")
     parser.add_argument("--mode", choices=["dry-run", "signal", "research"], default="dry-run")
-    parser.add_argument("--network", default=os.getenv("X402_NETWORK", "eip155:8453"))
+    parser.add_argument(
+        "--network",
+        default=os.getenv("X402_NETWORK", "eip155:8453"),
+        help="Payment network: an EVM id such as eip155:8453 (EVM_PRIVATE_KEY), or solana (SOLANA_PRIVATE_KEY).",
+    )
     parser.add_argument("--asset", default=os.getenv("X402_ASSET", ""))
     parser.add_argument("--timeframe", default="15m", choices=["5m", "15m", "30m", "1h", "4h", "1d", "1w"])
     parser.add_argument("--symbol", default="BTC/USDT", help="Symbol e.g. BTC/USDT. Pass '' with --expression for market-wide scan.")
