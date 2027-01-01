@@ -5,8 +5,8 @@ Requirements:
 
 Usage:
     export EVM_PRIVATE_KEY=0x...         # Wallet with >= $0.25 stablecoin (or BASE_PRIVATE_KEY)
-    export X402_NETWORK=eip155:8453      # Optional: eip155:8453, eip155:56, eip155:42161, eip155:137, eip155:43114, eip155:4663, eip155:5042
-    export X402_ASSET=0x...              # Optional token address for multi-asset chains (e.g. BSC USDT/USDC/USD1)
+    export X402_NETWORK=eip155:8453      # Optional: eip155:8453, eip155:56, eip155:42161, eip155:137, eip155:43114, eip155:4663, eip155:5042, eip155:196
+    export X402_ASSET=0x...              # Optional token address for multi-asset chains (e.g. BSC or X Layer)
     python examples/backtest_and_optimize_x402.py
 """
 import base64

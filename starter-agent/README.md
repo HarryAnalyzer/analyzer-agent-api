@@ -50,7 +50,7 @@ EVM_PRIVATE_KEY=0x... python starter-agent/quant_research_agent.py \
   --max-usd 7.00
 ```
 
-Supported `--network` values: `eip155:8453` (Base), `eip155:42161` (Arbitrum), `eip155:56` (BSC), `eip155:137` (Polygon), `eip155:43114` (Avalanche), `eip155:4663` (Robinhood Chain), `eip155:5042` (Arc), and `solana` (Solana mainnet, SPL USDC).
+Supported `--network` values: `eip155:8453` (Base), `eip155:42161` (Arbitrum), `eip155:56` (BSC), `eip155:137` (Polygon), `eip155:43114` (Avalanche), `eip155:4663` (Robinhood Chain), `eip155:5042` (Arc, plain USDC), `eip155:196` (X Layer), and `solana` (Solana mainnet, SPL USDC).
 
 ### 4. Pay on Solana
 

@@ -1,21 +1,24 @@
-"""Multi-chain x402 v2 starter covering all 7 EVM chains / 9 EVM stablecoin rails.
+"""Multi-chain x402 v2 starter covering all 8 EVM chains / 12 plain EVM stablecoin rails.
 
-For a Circle Gateway nanopayment on Arc, run:
+For Circle Gateway nanopayments on Arc (the 13th EVM option, extra.name == "GatewayWalletBatched"), run:
     python examples/arc_x402.py --gateway
 
 For Solana SPL USDC (solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp), run:
     python examples/signal_x402_solana.py
 
 Presets:
-    base       -> eip155:8453  USDC (EIP-3009, gasless)
-    arbitrum   -> eip155:42161 USDC (EIP-3009, gasless)
-    avalanche  -> eip155:43114 USDC (EIP-3009, gasless)
-    polygon    -> eip155:137   Native USDC (EIP-3009, gasless)
-    bsc-usd1   -> eip155:56    USD1 (EIP-3009, gasless)
-    bsc-usdt   -> eip155:56    USDT (Permit2, one-time approve)
-    bsc-usdc   -> eip155:56    USDC (Permit2, one-time approve)
-    robinhood  -> eip155:4663  USDG (EIP-3009, gasless)
-    arc        -> eip155:5042  USDC (EIP-3009, gasless)
+    base         -> eip155:8453  USDC (EIP-3009, gasless)
+    arbitrum     -> eip155:42161 USDC (EIP-3009, gasless)
+    avalanche    -> eip155:43114 USDC (EIP-3009, gasless)
+    polygon      -> eip155:137   Native USDC (EIP-3009, gasless)
+    bsc-usd1     -> eip155:56    USD1 (EIP-3009, gasless)
+    bsc-usdt     -> eip155:56    USDT (Permit2, one-time approve)
+    bsc-usdc     -> eip155:56    USDC (Permit2, one-time approve)
+    robinhood    -> eip155:4663  USDG (EIP-3009, gasless)
+    arc          -> eip155:5042  USDC (EIP-3009, gasless; plain transfer, not GatewayWalletBatched)
+    xlayer-usdg  -> eip155:196   USDG (EIP-3009, gasless)
+    xlayer-usdt0 -> eip155:196   USDT0 (EIP-3009, gasless)
+    xlayer-usdc  -> eip155:196   USDC (EIP-3009, gasless)
 
 Install:
     pip install eth-account
@@ -89,6 +92,21 @@ CHAIN_PRESETS: dict[str, dict[str, str]] = {
         "network": "eip155:5042",
         "asset": "0x3600000000000000000000000000000000000000",
         "label": "Arc USDC (EIP-3009, gasless)",
+    },
+    "xlayer-usdg": {
+        "network": "eip155:196",
+        "asset": "0x4ae46a509F6b1D9056937BA4500cb143933D2dc8",
+        "label": "X Layer USDG (EIP-3009, gasless)",
+    },
+    "xlayer-usdt0": {
+        "network": "eip155:196",
+        "asset": "0x779Ded0c9e1022225f8E0630b35a9b54bE713736",
+        "label": "X Layer USDT0 (EIP-3009, gasless)",
+    },
+    "xlayer-usdc": {
+        "network": "eip155:196",
+        "asset": "0xB6CEceAB302E2E4948951eE7843FC24E92933061",
+        "label": "X Layer USDC (EIP-3009, gasless)",
     },
 }
 

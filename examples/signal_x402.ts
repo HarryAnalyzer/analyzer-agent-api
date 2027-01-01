@@ -1,6 +1,7 @@
 /**
- * Minimal standard x402 v2 client example using @x402/fetch across EVM chains
- * (Base, BNB Smart Chain, Arbitrum, Polygon, Avalanche, Robinhood Chain, Arc) and optionally Solana via @x402/svm.
+ * Minimal standard x402 v2 client example using @x402/fetch across all 8 EVM chains
+ * (Base, BNB Smart Chain, Arbitrum, Polygon, Avalanche, Robinhood Chain, Arc, X Layer) and optionally Solana via @x402/svm.
+ * For Circle Gateway nanopayments on Arc (extra.name == "GatewayWalletBatched"), also register BatchEvmScheme from @circle-fin/x402-batching.
  *
  * Install:
  *   npm install @x402/fetch @x402/evm viem
@@ -21,7 +22,7 @@ async function main() {
 
   const account = privateKeyToAccount(key);
   const client = new x402Client();
-  // Automatically supports Base, BSC (Permit2/EIP-3009), Arbitrum, Polygon, Avalanche, Robinhood Chain (USDG), and Arc (USDC) from accepts[]
+  // Automatically supports Base, BSC (Permit2/EIP-3009), Arbitrum, Polygon, Avalanche, Robinhood Chain (USDG), Arc (plain USDC), and X Layer (USDG/USDT0/USDC) from accepts[]
   registerExactEvmScheme(client, { signer: account });
   const fetchWithPayment = wrapFetchWithPayment(fetch, client);
 

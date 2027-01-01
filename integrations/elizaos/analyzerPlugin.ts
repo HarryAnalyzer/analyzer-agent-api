@@ -73,7 +73,7 @@ function buildPaidFetch(runtime: ElizaRuntimeLike): typeof fetch {
   }
   const account = privateKeyToAccount(key);
   const client = new x402Client();
-  // Automatically supports Base, BSC (Permit2/EIP-3009), Arbitrum, Polygon, Avalanche, Robinhood Chain (USDG), and Arc (USDC)
+  // Automatically supports Base, BSC (Permit2/EIP-3009), Arbitrum, Polygon, Avalanche, Robinhood Chain (USDG), Arc (plain USDC), and X Layer (USDG/USDT0/USDC)
   registerExactEvmScheme(client, { signer: account });
   return wrapFetchWithPayment(fetch, client);
 }
@@ -251,7 +251,7 @@ export const analyzerBuyOptimizationAction: ElizaActionLike = {
 export const analyzerFinancePlugin = {
   name: "analyzer-finance-x402",
   description:
-    "Permissionless x402 v2 crypto trading signals, deterministic backtests, and 250-combo shared TP/SL optimization across 8 mainnet chains.",
+    "Permissionless x402 v2 crypto trading signals, deterministic backtests, and 250-combo shared TP/SL optimization across 9 mainnet chains (14 payment options).",
   actions: [
     analyzerFreeCatalogAction,
     analyzerBuySignalAction,

@@ -1,6 +1,6 @@
 # ElizaOS Plugin (`analyzerFinancePlugin`)
 
-Give any ElizaOS agent zero-signup access to **Analyzer Finance Agent API** via standard `x402 v2` stablecoin payments across **8 mainnet chains (11 payment options)**: Base, Solana, BNB Smart Chain (`USDT`, `USDC`, `USD1`), Arbitrum One, Polygon, Avalanche C-Chain, Robinhood Chain (`USDG`), and Arc (`USDC`).
+Give any ElizaOS agent zero-signup access to **Analyzer Finance Agent API** via standard `x402 v2` stablecoin payments across **9 mainnet chains (14 payment options)**: Base, Solana, BNB Smart Chain (`USDT`, `USDC`, `USD1`), Arbitrum One, Polygon, Avalanche C-Chain, Robinhood Chain (`USDG`), Arc (`USDC` plain EIP-3009 or Circle Gateway `GatewayWalletBatched`), and X Layer (`USDG`, `USDT0`, `USDC`).
 
 ## Install Dependencies
 
@@ -11,7 +11,7 @@ npm install @x402/fetch @x402/evm viem
 ## Configure Environment
 
 ```bash
-export EVM_PRIVATE_KEY=0x...         # Wallet holding USDC/USD1/USDG (or BSC Permit2 USDT/USDC)
+export EVM_PRIVATE_KEY=0x...         # Wallet holding USDC/USD1/USDG/USDT0 (or BSC Permit2 USDT/USDC)
 export ANALYZER_MAX_ORDER_USD=2.00   # Hard per-order spending ceiling (default: 2.00)
 ```
 
@@ -39,3 +39,5 @@ export const agentConfig = {
 - Outputs are licensed for internal analysis only.
 - Pre-payment checks fail with `409`/`422` before issuing a `402` challenge. Once settled on-chain, all sales are final (`final_sale: true`).
 - For Solana SPL USDC payments, install `@x402/svm @solana/kit` and register the SVM scheme on `x402Client` alongside `registerExactEvmScheme`.
+- For Circle Gateway nanopayments on Arc (`extra.name == "GatewayWalletBatched"`), register `BatchEvmScheme` from `@circle-fin/x402-batching`; plain Arc `USDC` (`extra.name == "USDC"`) works with `registerExactEvmScheme`.
+- On calls with input, `PAYMENT-REQUIRED` carries the same 14 `accepts[]` options as the JSON body while `extensions.bazaar` stays in the JSON body only.

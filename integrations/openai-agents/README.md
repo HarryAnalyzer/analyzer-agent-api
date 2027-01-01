@@ -16,7 +16,7 @@ pip install crewai
 
 ```bash
 export EVM_PRIVATE_KEY=0x...         # Buyer wallet with stablecoins
-export X402_NETWORK=eip155:8453      # Base, BSC (eip155:56), Arbitrum (eip155:42161), Polygon (eip155:137), Avalanche (eip155:43114), Robinhood (eip155:4663), Arc (eip155:5042)
+export X402_NETWORK=eip155:8453      # Base, BSC (eip155:56), Arbitrum (eip155:42161), Polygon (eip155:137), Avalanche (eip155:43114), Robinhood (eip155:4663), Arc (eip155:5042), X Layer (eip155:196)
 export ANALYZER_MAX_ORDER_USD=2.00   # Hard per-order spending ceiling
 ```
 

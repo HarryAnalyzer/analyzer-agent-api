@@ -21,7 +21,7 @@ This repository hosts **MIT-licensed open-source client tooling** for the [Analy
 - [x] Dual-version A2A (`v1.0` & `v0.3`) + ERC-8004 on-chain identities across all 7 EVM chains
 - [x] AI framework integrations (`Claude`/`Cursor`, `ElizaOS`, `LangChain`, `OpenAI Agents SDK`, `CrewAI`)
 - [x] Autonomous quant research starter agent with dry-run & hard budget caps (`starter-agent/quant_research_agent.py`)
-- [x] Dedicated multi-chain starter covering all 7 EVM chains / 9 EVM rails (`examples/multichain_x402.py`)
+- [x] Dedicated multi-chain starter covering all 8 EVM chains / 12 plain EVM rails (`examples/multichain_x402.py`)
 - [x] Circle's Arc (`eip155:5042`): gasless EIP-3009 USDC and Circle Gateway nanopayments (`examples/arc_x402.py`)
 - [x] OKX X Layer (`eip155:196`): gasless EIP-3009 `USDG`, `USDT0`, and `USDC`
 

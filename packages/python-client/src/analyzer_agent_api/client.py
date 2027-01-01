@@ -42,8 +42,15 @@ def _header_get(headers: dict[str, str], name: str) -> str | None:
     return None
 
 
+def _is_gateway_option(opt: dict[str, Any]) -> bool:
+    extra = opt.get("extra") or {}
+    return extra.get("name") == "GatewayWalletBatched" or extra.get("verifyingContract") is not None
+
+
 def _select_evm_option(challenge: dict[str, Any], preferred_network: str, preferred_asset: str = "") -> dict[str, Any]:
-    accepts = challenge.get("accepts") or []
+    # Skip Circle Gateway nanopayment entries (extra.name == "GatewayWalletBatched"), which share
+    # network/asset/amount with plain Arc USDC but require Gateway signing.
+    accepts = [opt for opt in (challenge.get("accepts") or []) if not _is_gateway_option(opt)]
     asset_lc = preferred_asset.strip().lower()
     if asset_lc:
         for opt in accepts:

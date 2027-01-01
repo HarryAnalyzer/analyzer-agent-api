@@ -1,15 +1,16 @@
 """Buy one closed-candle technical pattern signal via 1-step x402 v2 ($0.02 on any supported EVM chain).
 
-Supports both EIP-3009 (Base, Arbitrum, Polygon, Avalanche and Arc USDC, BSC USD1, and Robinhood Chain USDG) and
-canonical Permit2 (BSC USDT/USDC after one-time ERC-20 approval to Permit2).
+Supports both EIP-3009 (Base, Arbitrum, Polygon, Avalanche, Arc USDC, BSC USD1, Robinhood Chain USDG, and X Layer
+USDG/USDT0/USDC) and canonical Permit2 (BSC USDT/USDC after one-time ERC-20 approval to Permit2). For Circle Gateway
+nanopayments on Arc (`GatewayWalletBatched`), use `examples/arc_x402.py --gateway`.
 
 Requirements:
     pip install eth-account
 
 Usage:
     export EVM_PRIVATE_KEY=0x...         # Wallet holding >= $0.02 stablecoin (or BASE_PRIVATE_KEY)
-    export X402_NETWORK=eip155:8453      # Optional: eip155:8453, eip155:56, eip155:42161, eip155:137, eip155:43114, eip155:4663, eip155:5042
-    export X402_ASSET=0x...              # Optional token address when a chain offers multiple assets (e.g. BSC USDT/USDC/USD1)
+    export X402_NETWORK=eip155:8453      # Optional: eip155:8453, eip155:56, eip155:42161, eip155:137, eip155:43114, eip155:4663, eip155:5042, eip155:196
+    export X402_ASSET=0x...              # Optional token address when a chain offers multiple assets (e.g. BSC or X Layer)
     python examples/signal_x402.py
 """
 import base64
@@ -148,8 +149,15 @@ def sign_evm_payment(private_key: str, accepted: dict) -> dict:
     return sign_eip3009(private_key, accepted)
 
 
+def _is_gateway_option(option: dict) -> bool:
+    extra = option.get("extra") or {}
+    return extra.get("name") == "GatewayWalletBatched" or extra.get("verifyingContract") is not None
+
+
 def select_evm_option(challenge: dict, preferred_network: str, preferred_asset: str = "") -> dict:
-    accepts = challenge.get("accepts") or []
+    # Filter out Circle Gateway nanopayments (extra.name == "GatewayWalletBatched"), which share
+    # network/asset/amount with plain Arc USDC but require Gateway signing (see examples/arc_x402.py).
+    accepts = [opt for opt in (challenge.get("accepts") or []) if not _is_gateway_option(opt)]
     asset_lc = preferred_asset.strip().lower()
     if asset_lc:
         for option in accepts:
