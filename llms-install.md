@@ -29,7 +29,7 @@ Add the following entry to your Cline `cline_mcp_settings.json` file under `mcpS
 }
 ```
 
-- **No authentication is required** to connect, list all 56 tools, inspect live prices/samples, validate strategies, calculate position sizes, quote swaps, or build free unsigned Hyperliquid perp orders.
+- **No authentication is required** to connect, list all 56 tools, inspect live prices/samples, validate strategies, calculate position sizes, quote swaps, or build free unsigned perp orders (Hyperliquid and Pacifica on Solana).
 - Paid tools (`buy_*`, `buy_alert_plan`, `purchase`) return a standard HTTP `402 PAYMENT-REQUIRED` challenge when called without a payment signature or prepaid credit token, so they never spend funds unexpectedly.
 - Optional prepaid credit header (if the user already bought a credit pack at `https://analyzer.finance/agents/products/credits/`):
 
@@ -67,7 +67,7 @@ If the user prefers a local stdio transport (Node.js 18+ required, zero external
 }
 ```
 
-Leave `ANALYZER_CREDIT_TOKEN` empty (or omit `env`) for free discovery, validation, samples, position sizing, swap quotes, and free unsigned Hyperliquid perp order builders.
+Leave `ANALYZER_CREDIT_TOKEN` empty (or omit `env`) for free discovery, validation, samples, position sizing, swap quotes, and free unsigned perp order builders (Hyperliquid and Pacifica on Solana).
 
 ## Verify Installation (Free, Zero Cost)
 

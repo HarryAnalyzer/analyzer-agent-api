@@ -27,6 +27,6 @@ tools = get_analyzer_tools(
 |---|---|---|
 | `analyzer_live_catalog` | Free | Live inventory count, active chains, and pricing |
 | `analyzer_validate_strategy` | Free | Full `/strategy-preflight` candle coverage and exact USD quote |
-| `analyzer_buy_signal` | `$0.02 / event` | Latest closed candle only; 5 modes + uppercase `AND`/`OR`/`()`/`NOT` |
+| `analyzer_buy_signal` | `$0.02 / call` | Latest closed candle only; 5 modes + uppercase `AND`/`OR`/`()`/`NOT` (`matched: false` on quiet candles) |
 | `analyzer_buy_backtest` | `$0.02 / day` | Runs free preflight first; refuses if quote exceeds `max_order_usd` |
 | `analyzer_buy_optimization` | `$0.20 / day` | Flat-rate 2–250 shared TP/SL combos; refuses if quote exceeds `max_order_usd` |

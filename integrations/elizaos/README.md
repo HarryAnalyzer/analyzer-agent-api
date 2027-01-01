@@ -30,7 +30,7 @@ export const agentConfig = {
 | Action | Cost | Safety Behavior |
 |---|---|---|
 | `ANALYZER_FREE_CATALOG` | Free | Reads live closed-candle inventory, active chains, and pricing |
-| `ANALYZER_BUY_SIGNAL` | `$0.02 / event` | Rejects if `0.02 > ANALYZER_MAX_ORDER_USD`; supports 5 lookup modes + uppercase `AND`/`OR`/`()`/`NOT` |
+| `ANALYZER_BUY_SIGNAL` | `$0.02 / call` | Rejects if `0.02 > ANALYZER_MAX_ORDER_USD`; supports 5 lookup modes + uppercase `AND`/`OR`/`()`/`NOT` (`matched: false` on quiet candles) |
 | `ANALYZER_BUY_BACKTEST` | `$0.02 / day` | Calls free `/strategy-preflight` first; refuses to pay if quote exceeds `ANALYZER_MAX_ORDER_USD` |
 | `ANALYZER_BUY_OPTIMIZATION` | `$0.20 / day` | Calls free `/strategy-preflight` first; 2–250 shared TP/SL combos; refuses to pay over cap |
 

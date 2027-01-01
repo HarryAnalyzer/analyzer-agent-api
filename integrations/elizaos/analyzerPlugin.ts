@@ -3,7 +3,7 @@
  *
  * Exposes 4 actions:
  *   - ANALYZER_FREE_CATALOG     (free live closed-candle inventory & prices)
- *   - ANALYZER_BUY_SIGNAL       ($0.02/event closed-candle signal or boolean market scan)
+ *   - ANALYZER_BUY_SIGNAL       ($0.02/call closed-candle signal or boolean market scan)
  *   - ANALYZER_BUY_BACKTEST     ($0.02/day inline strategy backtest, preflight-checked)
  *   - ANALYZER_BUY_OPTIMIZATION ($0.20/day shared TP/SL grid sweep, 2-250 combos, preflight-checked)
  *

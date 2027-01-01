@@ -28,7 +28,7 @@ Permissionless **multi-network stablecoin (`x402 v2` across Base, Solana, BNB Sm
 - **Polymarket Order to Sign** — the unsigned order for one outcome with the EIP-712 message and the request to send, `$0.02` per call; your wallet signs and your agent sends it
 - **Perp Orders on Hyperliquid and on Pacifica (Solana)** — an order as a message for your own trading key (market, limit, stop, take-profit); `venue` is `hyperliquid` (default) or `pacifica` with a Solana wallet; free to build, the venue takes a builder fee from a fill when the answer shows one; Analyzer holds no key and sends no order
 - **Alert Plan** — `$19` for 7 days or `$79` for 30 days: up to 50 rules on signals, prices, funding, stablecoins, tokens and hacks, with a signed webhook and an event feed
-- **Swap and Bridge with Token Check** — a free quote through Relay for your own wallet, with the token warnings in the same answer; one fixed fee inside the swap
+- **Swap and Bridge with Token Check** — a free quote through LI.FI for your own wallet, with the token warnings in the same answer; one fixed fee inside the swap (Relay is temporarily paused)
 - **Free Tools** — the product list (`GET /products`) and a position size calculator (`POST /tools/position-size`)
 
 One page for each product, with inputs, a request and an example answer: <https://analyzer.finance/agents/products/>
@@ -133,11 +133,11 @@ Both options were paid and delivered on Arc mainnet on 2026-12-27 (our own test 
 | Stock / ETF Correlation Matrix (2–10 tickers) | `$0.02 / call` | — | — | — | Instant `200 OK` (`1d`, `1w`) |
 | Polymarket Unsigned Order Builder | `$0.02 / call` | — | — | — | Instant `200 OK` (EIP-712 + CLOB body, buyer signs) |
 | Prediction-Market Scanner | `$0.05 / call` | — | — | — | Instant `200 OK` (Polymarket & Kalshi) |
-| Technical Pattern Signal | `$0.02 / event` | — | — | — | Instant `200 OK` (~2s) |
+| Technical Pattern Signal | `$0.02 / call` | — | — | — | Instant `200 OK` (~2s; `matched: false` on quiet candles) |
 | Historical Backtest | `$0.02 / day` | `$0.60` | `$1.80` | `$7.30` | Async (`202` + live `progress`) |
 | Shared-TP/SL Optimization | `$0.20 / day` | `$6.00` | `$18.00` | `$73.00` | Async grid (2–250 combos, no per-trial fee) |
 | Alert Plan | `$19 / 7 days` | `$79` | — | — | Starts when the payment settles (50 rules, signed webhook) |
-| Perp Order Builders (Hyperliquid, Pacifica on Solana) · Relay Swap Quote · Position Size | Free | — | — | — | Instant `200 OK` (unsigned; `0.025%` perp fill fee, `35 bps` swap fee) |
+| Perp Order Builders (Hyperliquid, Pacifica on Solana) · LI.FI Swap Quote · Position Size | Free | — | — | — | Instant `200 OK` (unsigned; `0.025%` perp fill fee, `35 bps` swap fee; Relay paused) |
 
 **4-field shorthand for backtest & optimization** (no nested AST required — full `run: {...}` still supported):
 
