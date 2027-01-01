@@ -51,7 +51,7 @@ print(order["signal"])
 
 ## Pay on Solana
 
-Give the client the Base58 text of a Solana keypair (or set `SOLANA_PRIVATE_KEY`) and choose the Solana network. The wallet needs SPL USDC only, no SOL. The client reads one recent blockhash from `SOLANA_RPC_URL` (default: the public mainnet RPC). This is in the source of this repository; it is on PyPI from the first release after `1.6.0`.
+Give the client the Base58 text of a Solana keypair (or set `SOLANA_PRIVATE_KEY`) and choose the Solana network. The wallet needs SPL USDC only, no SOL. The client reads one recent blockhash from `SOLANA_RPC_URL` (default: the public mainnet RPC). Requires version `1.6.1` or later on PyPI.
 
 ```python
 from analyzer_agent_api import AnalyzerAgentClient

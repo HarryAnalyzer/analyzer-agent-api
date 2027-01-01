@@ -388,7 +388,7 @@ class AnalyzerAgentClient:
     ) -> tuple[int, dict[str, str], Any]:
         req_headers = {
             "Accept": "application/json",
-            "User-Agent": "analyzer-agent-api/1.6.0",
+            "User-Agent": "analyzer-agent-api/1.6.1",
         }
         if self.api_key:
             req_headers["X-API-Key"] = self.api_key

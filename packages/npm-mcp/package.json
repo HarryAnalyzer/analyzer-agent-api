@@ -1,6 +1,6 @@
 {
   "name": "analyzer-agent-mcp",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "mcpName": "io.github.HarryAnalyzer/analyzer-agent-api",
   "description": "Zero-dependency MCP stdio bridge and JS client for Analyzer Finance: 56 tools for market data, risk checks, backtests and trading with x402 payments on 9 chains.",
   "license": "MIT",

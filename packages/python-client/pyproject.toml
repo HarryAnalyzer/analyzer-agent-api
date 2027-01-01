@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "analyzer-agent-api"
-version = "1.6.0"
+version = "1.6.1"
 description = "Zero-dependency Python client and MCP stdio bridge for Analyzer Finance: 56 tools for market data, risk checks, backtests and trading with x402 payments on 9 chains."
 readme = "README.md"
 license = "MIT"
